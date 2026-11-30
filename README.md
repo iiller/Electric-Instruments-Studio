@@ -79,9 +79,12 @@ Node 包含两套原始五度圈 / 采样器的全部断言，并补充状态隔
 python -m pip install -r requirements-build.txt
 python build_desktop.py --mode onedir
 python build_desktop.py --mode onefile
+python tests/verify_packages.py
 ```
 
 默认 `python build_desktop.py` 即 onedir。脚本输出绝对路径、总体积、文件数和耗时。PE 产品名、描述、内部名、原始文件名与版本 1.0.0.0 由 `version_info.txt` 统一设置，绑定源贝斯图标，打包全部前端代码、字体和两份采样及署名。
+
+`verify_packages.py` 核对两种 EXE 的 PE 版本、中文描述、图标，并逐字节比对目录版资源与单文件内嵌资源；需先完成两种打包。
 
 | 方式 | 输出 | 启动与分发 |
 |---|---|---|

@@ -1,0 +1,90 @@
+(async () => {
+  const checks = [];
+  const assert = (value, message) => { if (!value) throw Error(message); checks.push(message); };
+  const change = (id, value) => { const el = document.getElementById(id); el.value = value; el.dispatchEvent(new Event('change')); };
+  try {
+    assert(testErrors.length === 0, 'No startup errors');
+    assert(document.querySelectorAll('.cof-wedge').length === 36, 'Circle mounted');
+    assert(!window.alphaTab && !document.querySelector('script[src*="alphaTab"]'), 'alphaTab absent from startup path');
+    assert(!performance.getEntriesByType('resource').some(e => e.name.includes('guitar-electric')), 'Guitar samples stay lazy');
+    assert(window.getInstrumentTuning().names.length === 5, 'Bass starts with five strings');
+    window.applyTuning('DADG');
+    change('key', 'D');
+    change('uiFretSpan', '12');
+    change('uiTheme', 'midnight');
+    document.querySelector('[data-style="root5"]').click();
+    change('fxPresetSelect', 'funk');
+    const bassChain = StudioStorage.get('fx.live');
+    change('instrumentMode', 'guitar');
+    assert(window.getInstrumentTuning().names.length === 6, 'Live switch updates six-string geometry');
+    assert(getStudioCircleState().rootPc === 4, 'First guitar switch uses independent E key');
+    assert(document.querySelector('#uiDefaultTuning').options.length === 4, 'Guitar tuning menu rebuilt');
+    assert(document.querySelector('#uiTheme').value === 'midnight', 'Theme shared');
+    assert(document.querySelector('[data-style="shell"]'), 'Guitar styles mounted');
+    assert(document.querySelector('.studio-rack h2').textContent.includes('4×12'), 'Guitar cabinet selected');
+    window.applyTuning('DADGBE');
+    change('key', 'G');
+    document.querySelector('[data-style="shell"]').click();
+    change('fxPresetSelect', 'metal');
+    const guitarChain = StudioStorage.get('fx.live');
+    change('instrumentMode', 'bass');
+    assert(window.getInstrumentTuning().id === 'DADG', 'Bass tuning isolated');
+    assert(getStudioCircleState().rootPc === 2, 'Bass key isolated');
+    assert(document.querySelector('#uiFretSpan').value === '12', 'Bass fret span isolated');
+    assert(getStudioCircleState().bassStyle === 'root5', 'Bass walking style isolated');
+    assert(StudioStorage.get('fx.live') === bassChain, 'Bass effect chain isolated');
+    change('instrumentMode', 'guitar');
+    assert(window.getInstrumentTuning().id === 'DADGBE', 'Guitar tuning isolated');
+    assert(getStudioCircleState().rootPc === 7, 'Guitar key isolated');
+    assert(getStudioCircleState().guitarStyle === 'shell', 'Guitar shell style isolated');
+    assert(StudioStorage.get('fx.live') === guitarChain, 'Guitar effect chain isolated');
+    document.querySelector('#guideButton').click();
+    assert(document.querySelectorAll('#guideNav button').length >= 10, 'Full guitar handbook retained');
+    document.querySelector('#closeGuide').click();
+    const results = await InstrumentSampleEngine.preload();
+    assert(results.every(result => result.status === 'fulfilled'), 'All guitar MP3 files decoded offline');
+    change('instrumentMode', 'bass');
+    assert((await InstrumentSampleEngine.preload()).every(result => result.status === 'fulfilled'), 'All bass MP3 files decoded offline');
+    document.querySelector('[data-view="score"]').click();
+    const scoreApi = await ensureStudioScore();
+    assert(Boolean(window.alphaTab), 'alphaTab loaded on score demand');
+    await new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(Error('Score render timeout')), 8000);
+      scoreApi.postRenderFinished.on(() => { clearTimeout(timer); resolve(); });
+      scoreApi.tex("\\title 'Offline test' . 3.3.4");
+    });
+    for (let i = 0; i < 40 && !document.querySelector('#gtpRender svg, #gtpRender canvas, #gtpRender img'); i++) await new Promise(resolve => setTimeout(resolve, 50));
+    assert(document.querySelector('#gtpRender svg, #gtpRender canvas, #gtpRender img'), 'Offline score rendered with local Bravura font');
+    document.querySelector('#gtpNightBtn').click();
+    assert(document.querySelector('#gtpScore').classList.contains('night-score'), 'Night score preserved');
+    document.querySelector('#gtpFocusBtn').click();
+    assert(document.body.classList.contains('score-focus-mode'), 'Score focus preserved');
+    document.querySelector('#gtpFocusBtn').click();
+    // Exercise all effects against the real browser audio implementation, without opening a microphone or speakers.
+    const audio = new OfflineAudioContext(1, 2048, 48000);
+    const input = audio.createOscillator();
+    input.start();
+    window.basslineInput = { context: audio, source: input };
+    window.dispatchEvent(new Event('basslineinputready'));
+    for (const id of ['bass', 'guitar']) {
+      change('instrumentMode', id);
+      document.querySelector('#fxClear').click();
+      const pedals = [...document.querySelectorAll('[data-effect]')];
+      assert(pedals.length === 12, `${id}: all 12 effect types retained`);
+      pedals.forEach(button => button.click());
+      assert(JSON.parse(StudioStorage.get('fx.live')).length === 12, `${id}: all effect graphs build`);
+      document.querySelector('#fxBypass').click();
+      document.querySelector('#fxBypass').click();
+    }
+    window.dispatchEvent(new Event('basslineinputstopped'));
+    delete window.basslineInput;
+    assert(studioLatencyText({ baseLatency: .005, outputLatency: .007 }) === '延迟约 12 ms', 'Latency sums base and output');
+    assert(studioLatencyText({}) === '延迟估算不可用', 'Missing latency API degrades safely');
+    assert(document.querySelector('#drumV2Preset').options.length === 7, 'All seven drum presets retained');
+    change('drumV2Preset', 'blues');
+    window.dispatchEvent(new Event('studiobeforebackup'));
+    assert(JSON.parse(StudioStorage.export().global.drum).preset === 'blues', 'Drum pattern included in complete backup');
+    assert(!testErrors.length, 'Switching produces no runtime errors');
+    return { ok: true, checks, errors: testErrors };
+  } catch (error) { return { ok: false, checks, error: error.stack, errors: testErrors }; }
+})()

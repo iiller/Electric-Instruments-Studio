@@ -36,11 +36,12 @@ function boot(allMissing = false) {
       return source;
     }
   }
+  const events = new Map();
   const window = {};
   vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_profiles.js'), 'utf8'), { window });
 window.InstrumentProfile = window.InstrumentProfiles.guitar;
 window.createStudioAudioContext = () => new AudioContext({ latencyHint: 'interactive' });
-window.addEventListener = () => {};
+window.addEventListener = (name, fn) => events.set(name, fn);
 vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 'utf8'), {
     window, AudioContext,
     document: { addEventListener(_event, fn) { firstClick = fn; } },
@@ -51,7 +52,7 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 
       return { ok: !allMissing && !url.endsWith('/E2.mp3'), async arrayBuffer() { return url; } };
     }
   });
-  return { sampler: window.InstrumentSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
+  return { window, events, sampler: window.InstrumentSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
 }
 
 (async () => {
@@ -60,6 +61,7 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 
   const play = (stringIndex, fret, midi, options) => sampler.playNote({
     stringIndex, fret, midi, frequency: 440 * 2 ** ((midi - 69) / 12), duration: 0.85
   }, options);
+  assert.equal(requests.length, 0, 'No sample request before preload or unlock');
   app.firstClick();
   assert.equal(sampler.context.state, 'running');
   assert.equal(new Set(requests).size, 17);
@@ -106,5 +108,18 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 
   assert.deepEqual(offline.sources.map(s => s.kind), ['synth', 'synth']);
   // Manifest and delivered assets must agree.
   for (const url of requests) assert(fs.statSync(require.resolve('../' + url.slice(2))).size > 1000, url);
+  const context = sampler.context;
+  app.events.get('instrumentwillchange')();
+  assert(sources.every(source => source.end <= context.currentTime + .035), 'Switch releases every scheduled voice');
+  app.window.InstrumentProfile = app.window.InstrumentProfiles.bass;
+  app.events.get('instrumentchange')();
+  await sampler.preload();
+  assert.equal(requests.length, 34, 'Switch lazily loads second bank once');
+  app.events.get('instrumentwillchange')();
+  app.window.InstrumentProfile = app.window.InstrumentProfiles.guitar;
+  app.events.get('instrumentchange')();
+  await sampler.preload();
+  assert.equal(requests.length, 34, 'Returning to cached bank does not refetch');
+  assert.equal(sampler.context, context, 'Switch reuses audio context');
   console.log('guitar_sampler.test.cjs: preload, nearest pitch, string muting and fallback passed');
 })().catch(error => { console.error(error); process.exitCode = 1; });
