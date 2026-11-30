@@ -386,7 +386,7 @@
       effectDefaults: {"gate": {"name": "NOISE GATE", "values": {"threshold": -48.0, "attack": 8.0, "release": 160.0}}, "compressor": {"name": "COMPRESSOR", "values": {"threshold": -24.0, "ratio": 4.0, "attack": 10.0, "release": 250.0}}, "drive": {"name": "GUITAR DRIVE", "values": {"drive": 34.0, "tone": 2800.0, "level": 80.0}}, "fuzz": {"name": "GUITAR FUZZ", "values": {"sustain": 48.0, "tone": 2000.0, "level": 65.0}}, "eq": {"name": "4-BAND EQ", "values": {"bass": 0.0, "lowmid": 0.0, "highmid": 0.0, "treble": 0.0}}, "chorus": {"name": "GUITAR CHORUS", "values": {"rate": 1.1, "depth": 7.0, "mix": 28.0}}, "autowah": {"name": "AUTO WAH", "values": {"rate": 1.4, "sweep": 1200.0, "resonance": 7.0, "mix": 65.0}}, "phaser": {"name": "PHASER", "values": {"rate": 0.8, "depth": 520.0, "mix": 45.0}}, "tremolo": {"name": "TREMOLO", "values": {"rate": 4.0, "depth": 55.0}}, "delay": {"name": "DELAY", "values": {"time": 280.0, "feedback": 30.0, "mix": 22.0}}, "reverb": {"name": "ROOM REVERB", "values": {"decay": 1.5, "mix": 18.0}}, "amp": {"name": "GUITAR AMP 412", "values": {"gain": 3.5, "bass": 1.5, "mid": 0.5, "treble": 1.0, "presence": 0.0, "master": 55.0}}},
       id: 'guitar', label: '电吉他（Guitar）',
       shortLabel: '电吉他', defaultTuning: 'EADGBE',
-      frets: 24, minFrequency: 65, maxFrequency: 1400,
+      frets: 24, minFrequency: 50, maxFrequency: 1400,
       boardHeight: 390, boardTop: 50, boardBottom: 332,
       clef: 'treble', cabinet: '4×12',
       tunings: {
@@ -396,6 +396,20 @@
           freqs: [329.63, 246.94, 196.0, 146.83, 110.0, 82.41],
           title: '6 弦标准 · E Standard',
           toggle: '切换为 Drop D'
+        },
+        BEADGBE: {
+          names: ['e', 'B', 'G', 'D', 'A', 'E', 'B'],
+          indices: [4, 11, 7, 2, 9, 4, 11],
+          freqs: [329.63, 246.94, 196.0, 146.83, 110.0, 82.41, 61.74],
+          title: '7 弦标准 · BEADGBE',
+          boardHeight: 446, boardBottom: 388
+        },
+        AEADGBE: {
+          names: ['e', 'B', 'G', 'D', 'A', 'E', 'A'],
+          indices: [4, 11, 7, 2, 9, 4, 9],
+          freqs: [329.63, 246.94, 196.0, 146.83, 110.0, 82.41, 55.0],
+          title: '7 弦 Drop A · AEADGBE',
+          boardHeight: 446, boardBottom: 388
         },
         DADGBE: {
           names: ['e', 'B', 'G', 'D', 'A', 'D'],
@@ -714,7 +728,7 @@
     [48, 'C3'], [51, 'Ds3'], [54, 'Fs3'], [57, 'A3'],
     [60, 'C4'], [63, 'Ds4'], [66, 'Fs4'], [69, 'A4'],
     [72, 'C5'], [75, 'Ds5'], [78, 'Fs5'], [81, 'A5'], [84, 'C6']
-  ], sampleOffset: 0.024, cutoffByString: [10000, 9000, 8000, 7000, 6000, 5400],
+  ], sampleOffset: 0.024, cutoffByString: [10000, 9000, 8000, 7000, 6000, 5400, 4800],
       duration: 0.85, fallbackQ: 1.4, fallbackCutoff: 5400,
       fallbackAttack: 11, fallbackFloor: 420, fallbackDecay: 2.8,
       fallbackTime: 0.72, fallbackMix: [["triangle", 0.56], ["sawtooth", 0.34]], fallbackPeak: 0.26,

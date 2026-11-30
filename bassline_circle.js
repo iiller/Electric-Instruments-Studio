@@ -542,12 +542,12 @@
     '11:7': [null, 2, 1, 2, 0, 2]
   };
 
-  // Playable 6-string guitar chord voicing generator (supports EADGBE / DADGBE / Eb / D Standard)
+  // Keep curated six-string grips; movable voicings use the tuning's two lowest strings.
   function buildGuitarChordVoicing(chord, style = 'strum', tuningInput) {
     const tuning = tuningInput || { names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
     const midis = tuning.midis || [64, 59, 55, 50, 45, 40]; // idx 0 = high e (str 1), idx 5 = low E (str 6)
 
-    const standard = [64, 59, 55, 50, 45, 40].every((midi, i) => midis[i] === midi);
+    const standard = midis.length === 6 && [64, 59, 55, 50, 45, 40].every((midi, i) => midis[i] === midi);
     const fromFrets = frets => {
       const notes = frets.flatMap((fret, i) => {
         if (fret === null) return [];
@@ -570,12 +570,12 @@
         : [null, r5, r5 + 1, r5, r5 + 1, null]);
     }
 
-    // Pick lowest comfortable root on string 6 (idx 5) or string 5 (idx 4)
-    const root6 = ((chord.rootPc - (midis[5] % 12)) + 12) % 12;
-    const root5 = ((chord.rootPc - (midis[4] % 12)) + 12) % 12;
-    const useStr5 = root5 <= 7 && (root6 > 5 || root5 < root6);
-    const bassIdx = useStr5 ? 4 : 5;
-    const bassFret = useStr5 ? root5 : root6;
+    const lowest = midis.length - 1;
+    const lowRoot = ((chord.rootPc - (midis[lowest] % 12)) + 12) % 12;
+    const nextRoot = ((chord.rootPc - (midis[lowest - 1] % 12)) + 12) % 12;
+    const useNext = nextRoot <= 7 && (lowRoot > 5 || nextRoot < lowRoot);
+    const bassIdx = useNext ? lowest - 1 : lowest;
+    const bassFret = useNext ? nextRoot : lowRoot;
     const bassMidi = midis[bassIdx] + bassFret;
 
     const findStringFret = (strIdx, targetPc, minFret, maxFret) => {
@@ -603,8 +603,8 @@
       if (f8 !== null) notes.push({ stringIndex: bassIdx - 1, fret: f8, midi: midis[bassIdx - 2] + f8, role: '8' });
     } else if (style === 'shell') {
       // Classic 3-note guitar shell voicing: Bass Root + 7th/6th + 3rd on middle strings
-      const sA = bassIdx === 5 ? 3 : 3;
-      const sB = bassIdx === 5 ? 2 : 2;
+      const sA = lowest - 2;
+      const sB = lowest - 3;
       const pcA = hasSeventh ? seventhPc : fifthPc;
       const roleA = hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : (chord.fifthInterval === 6 ? '♭5' : '5');
       const fA = findStringFret(sA, pcA, winMin, winMax);
@@ -613,26 +613,19 @@
       if (fB !== null) notes.push({ stringIndex: sB + 1, fret: fB, midi: midis[sB] + fB, role: chord.thirdInterval === 4 ? '3' : '♭3' });
     } else {
       // Full playable guitar voicing (4-5 strings) for Strum & Arpeggio
-      const targets = bassIdx === 5
-        ? [
-            [4, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5'],
-            [3, hasSeventh ? seventhPc : chord.rootPc, hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8'],
-            [2, thirdPc, chord.thirdInterval === 4 ? '3' : '♭3'],
-            [1, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5']
-          ]
-        : [
-            [3, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5'],
-            [2, hasSeventh ? seventhPc : chord.rootPc, hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8'],
-            [1, thirdPc, chord.thirdInterval === 4 ? '3' : '♭3'],
-            [0, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5']
-          ];
+      const targets = [
+        [bassIdx - 1, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5'],
+        [bassIdx - 2, hasSeventh ? seventhPc : chord.rootPc, hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8'],
+        [bassIdx - 3, thirdPc, chord.thirdInterval === 4 ? '3' : '♭3'],
+        [bassIdx - 4, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5']
+      ];
       targets.forEach(([sIdx, pc, role]) => {
         const f = findStringFret(sIdx, pc, winMin, winMax + 1);
         if (f !== null) notes.push({ stringIndex: sIdx + 1, fret: f, midi: midis[sIdx] + f, role });
       });
     }
 
-    // Sort low-to-high string order (str 6 -> str 1) for natural down-strum
+    // Physical string numbers descend for a natural low-to-high down-strum.
     notes.sort((a, b) => b.stringIndex - a.stringIndex);
     return {
       bassString: bassIdx + 1,
@@ -2091,7 +2084,7 @@
     padToggle.parentElement.hidden = isGuitar();
     staffSvg.setAttribute('aria-label', isGuitar() ? '高音谱号调号五线谱' : '低音谱号调号五线谱');
     panel.querySelector('.card-subtitle').textContent = isGuitar() ? '七大教会调式 · 高音谱号调号 · 和弦指型 · 扫弦 / 琶音 / 强力 / 壳式和弦' : '七大教会调式 · 低音谱号调号 · 和声功能映射 · Walking Bass 走线生成';
-    panel.querySelector('#cofTabHint').textContent = isGuitar() ? '播放时同步高亮六弦指板的和弦内音' : 'Beat 4 橙标 = 半音趋近音（Chromatic Approach）';
+    panel.querySelector('#cofTabHint').textContent = isGuitar() ? '播放时同步高亮当前指板的和弦内音' : 'Beat 4 橙标 = 半音趋近音（Chromatic Approach）';
     bindStyleButtons();
   }
   window.addEventListener('instrumentwillchange', () => { stopProgression(); saveState(); });

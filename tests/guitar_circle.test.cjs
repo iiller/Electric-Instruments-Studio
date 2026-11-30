@@ -277,14 +277,16 @@ for (const [symbol, shape] of Object.entries(openShapes)) {
 }
 const ebTuning = { ...stdTuning, id: 'EB', midis: stdTuning.midis.map(m => m - 1) };
 const dTuning = { ...stdTuning, id: 'DGCFAD', midis: stdTuning.midis.map(m => m - 2) };
+const sevenTunings = ['BEADGBE', 'AEADGBE'].map(id => ({ id, ...windowObj.InstrumentProfiles.guitar.tunings[id] }));
 const halfDimBassStrings = new Set();
 for (const chord of chords) {
   for (const style of ['strum', 'arpeggio', 'power', 'shell']) {
-    for (const tuning of [stdTuning, dropDTuning, ebTuning, dTuning]) {
+    for (const tuning of [stdTuning, dropDTuning, ebTuning, dTuning, ...sevenTunings]) {
       const v = engine.buildGuitarChordVoicing(chord, style, tuning);
       assert(v.notes.length >= 2, `${chord.symbol} ${style} ${tuning.id}`);
       assert.equal(new Set(v.notes.map(n => n.stringIndex)).size, v.notes.length);
       for (const n of v.notes) {
+        assert(n.stringIndex >= 1 && n.stringIndex <= tuning.midis.length);
         assert(n.fret >= 0 && n.fret <= 15);
         assert.equal(tuning.midis[n.stringIndex - 1] + n.fret, n.midi);
       }
@@ -299,6 +301,17 @@ for (const chord of chords) {
   }
 }
 assert.deepEqual([...halfDimBassStrings].sort(), [5, 6]);
+for (const tuning of sevenTunings) {
+  const root = tuning.id === 'BEADGBE' ? 'B' : 'A';
+  const ctx = engine.getDiatonicContext(root, 'minor', { seventh: true });
+  for (const style of ['strum', 'arpeggio', 'power', 'shell']) {
+    const bars = engine.generateGuitarBars(ctx, [{ d: 0 }], style, tuning);
+    assert.equal(bars[0].voicing.bassString, 7, `${tuning.id} ${style}: use low seventh string`);
+    assert.equal(bars[0].voicing.bassFret, 0);
+    assert.equal(bars[0].voicing.notes[0].midi, tuning.midis[6]);
+    assert.equal(engine.mapGuitarBarsToTab(bars, style, tuning).text.split('\n').length, 8, 'Header plus seven TAB rows');
+  }
+}
 
 // 3. DOM checks: 36 wedges, pluck audition, chord mapping, CCW/CW Dorian, BPM cycling
 const circleSection = main.querySelector('.circle-fifths');

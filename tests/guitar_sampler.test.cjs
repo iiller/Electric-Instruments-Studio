@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 function boot(allMissing = false) {
-  const sources = [], requests = [], envelopes = [];
+  const sources = [], requests = [], envelopes = [], filters = [];
   let releaseLoading, firstClick;
   const gate = new Promise(resolve => { releaseLoading = resolve; });
   const param = () => ({
@@ -24,7 +24,7 @@ function boot(allMissing = false) {
       return { duration: 5, url };
     }
     createGain() { const gain = param(); envelopes.push(gain); return { ...node(), gain }; }
-    createBiquadFilter() { return { ...node(), frequency: param(), Q: param() }; }
+    createBiquadFilter() { const filter = { ...node(), frequency: param(), Q: param() }; filters.push(filter); return filter; }
     createOscillator() { return this.createSource('synth'); }
     createBufferSource() { return this.createSource('recording'); }
     createSource(kind) {
@@ -52,7 +52,7 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 
       return { ok: !allMissing && !url.endsWith('/E2.mp3'), async arrayBuffer() { return url; } };
     }
   });
-  return { window, events, sampler: window.InstrumentSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
+  return { window, events, sampler: window.InstrumentSampleEngine, sources, requests, envelopes, filters, releaseLoading, firstClick };
 }
 
 (async () => {
@@ -106,6 +106,31 @@ vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 
   await offline.sampler.unlock();
   offline.sampler.playNote({ stringIndex: 6, fret: 0, midi: 40, frequency: 82.4 });
   assert.deepEqual(offline.sources.map(s => s.kind), ['synth', 'synth']);
+  const seven = boot();
+  seven.releaseLoading();
+  await seven.sampler.preload();
+  await seven.sampler.unlock();
+  const profile = seven.window.InstrumentProfile;
+  assert.equal(profile.minFrequency, 50);
+  for (const id of ['BEADGBE', 'AEADGBE']) {
+    const tuning = profile.tunings[id];
+    const frequency = tuning.freqs[6];
+    seven.sampler.playNote({ stringIndex: 7, fret: 0, midi: tuning.midis[6], frequency });
+    const previous = seven.sources.at(-1);
+    assert.equal(previous.kind, 'recording', `${id}: low string uses real guitar sample`);
+    assert(previous.buffer.url.endsWith('/Cs2.mp3'));
+    assert(Math.abs(previous.playbackRate.value - frequency / (440 * 2 ** ((37 - 69) / 12))) < 1e-10, `${id}: correct B1/A1 pitch`);
+    assert.equal(seven.filters.at(-1).frequency.value, 4800, 'Seventh string has its own lowpass cutoff');
+    seven.sampler.context.currentTime += .1;
+    seven.sampler.playNote({ stringIndex: 6, fret: 3, midi: 43, frequency: 98 });
+    assert(seven.filters.at(-1).frequency.value > seven.filters.at(-2).frequency.value);
+    assert(previous.end > seven.sampler.context.currentTime + .035, 'Sixth string does not mute seventh');
+    seven.sampler.playNote({ stringIndex: 7, fret: 2, midi: tuning.midis[6] + 2, frequency: frequency * 2 ** (2 / 12) });
+    assert.equal(previous.end, seven.sampler.context.currentTime + .035, 'Seventh string steals its previous voice');
+  }
+  offline.sampler.playNote({ stringIndex: 7, fret: 0, midi: 33, frequency: 55 });
+  assert.equal(offline.sources.at(-1).kind, 'synth', 'Low A1 retains synth fallback');
+  assert.equal(offline.sources.at(-1).frequency.value, 55);
   // Manifest and delivered assets must agree.
   for (const url of requests) assert(fs.statSync(require.resolve('../' + url.slice(2))).size > 1000, url);
   const context = sampler.context;

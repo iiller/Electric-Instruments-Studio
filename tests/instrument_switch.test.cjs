@@ -57,6 +57,27 @@ for (const invalid of [null, {}, { version: 1, activeInstrument: '__proto__' }, 
   assert.equal(JSON.stringify(state.export().instruments), JSON.stringify(JSON.parse(beforeBad).instruments));
 }
 assert.throws(() => state.switchInstrument('__proto__'));
+state.switchInstrument('guitar');
+for (const [id, lowestMidi] of [['BEADGBE', 35], ['AEADGBE', 33]]) {
+  const tuning = window.InstrumentProfile.tunings[id];
+  assert.equal(tuning.names.length, 7);
+  assert.equal(tuning.midis[6], lowestMidi);
+  assert(tuning.freqs[6] >= window.InstrumentProfile.minFrequency, 'Low string passes tuner gate');
+  state.savePreferences({ ...state.preferences({}), defaultTuning: id });
+  state.switchInstrument('bass');
+  assert.equal(state.preferences({}).defaultTuning, 'DADG', 'Seven-string choice leaves bass tuning intact');
+  state.switchInstrument('guitar');
+  assert.equal(state.preferences({}).defaultTuning, id);
+  const restored = boot().StudioStorage;
+  assert.equal(restored.activeInstrument, 'guitar');
+  assert.equal(restored.preferences({}).defaultTuning, id, 'Seven-string tuning survives reload');
+  const bundle = state.export();
+  state.savePreferences({ ...state.preferences({}), defaultTuning: 'EADGBE' });
+  state.import(bundle);
+  assert.equal(state.preferences({}).defaultTuning, id, 'Backup restores seven-string tuning');
+}
+state.savePreferences({ ...state.preferences({}), defaultTuning: 'EADGBE' });
+assert.equal(boot().StudioStorage.preferences({}).defaultTuning, 'EADGBE', 'Switch back to six strings persists');
 const denied = boot(true).StudioStorage;
 denied.switchInstrument('guitar'); denied.set('fx.live', '[]');
 assert.equal(denied.activeInstrument, 'guitar');

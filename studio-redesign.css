@@ -4222,5 +4222,5 @@ input[type="range"]:active::-webkit-slider-thumb {
 .instrument-switch { display:flex; align-items:center; gap:8px; font-weight:700; color:var(--accent); }
 .instrument-switch select { border:2px solid var(--accent); font-weight:700; min-height:36px; }
 [data-audio-latency] { font-size:12px; color:var(--muted); white-space:nowrap; }
-body[data-instrument="guitar"] .board canvas { aspect-ratio:1180 / 390; }
+#fretboard { aspect-ratio:1180 / var(--fretboard-height, 350); }
 .brand-name { font-size:clamp(18px,2vw,27px); }

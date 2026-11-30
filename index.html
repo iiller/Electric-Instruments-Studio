@@ -1012,9 +1012,14 @@
         stringNames = [...tuning.names];
         openNoteIndex = [...tuning.indices];
         openFreqs = [...tuning.freqs];
+        LOGICAL_H = tuning.boardHeight ?? profile.boardHeight;
+        boardBottom = tuning.boardBottom ?? profile.boardBottom;
         stringGap = (boardBottom - boardTop) / (stringCount - 1);
+        canvas.style.setProperty('--fretboard-height', LOGICAL_H);
+        canvas.setAttribute('aria-label', `横向互动${stringCount}弦${profile.shortLabel}指板`);
         titleNode.textContent = tuning.title;
-        toggleStrings.textContent = tuning.toggle;
+        const ids = Object.keys(tunings);
+        toggleStrings.textContent = `切换为${tunings[ids[(ids.indexOf(preset) + 1) % ids.length]].title}`;
         selected = null;
         detected = null;
         renderScale();
