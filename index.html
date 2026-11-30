@@ -1,0 +1,1989 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bassline Studio · 贝斯练习与乐理工作台</title>
+  <link rel="icon" href="bassline-studio-icon.png" type="image/png">
+  <link rel="stylesheet" href="studio-redesign.css?v=12">
+  <script src="vendor/studio_ui_kit.js"></script>
+</head>
+<body>
+  <main id="studioMain">
+    <!-- Top Sticky Studio Console Header -->
+    <header class="app-brand">
+      <div class="brand-top-row">
+        <div class="brand-identity" title="实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看">
+          <img src="bassline-studio-icon.png" alt="Bassline Studio" class="brand-logo">
+          <div>
+            <div class="brand-name">Bassline Studio</div>
+            <div class="brand-tag">实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看</div>
+          </div>
+        </div>
+        <div class="brand-status-bar">
+          <button type="button" id="metroPill" class="status-pill clickable-pill" title="点击快速启停节拍器（空格键）">
+            <i class="dot"></i>
+            <span id="metroPillText">100 BPM · 4/4</span>
+          </button>
+          <button type="button" id="audioPill" class="status-pill clickable-pill" title="点击快速开关调音台收音">
+            <i class="dot"></i>
+            <span id="audioPillText">未收音</span>
+          </button>
+          <h1 id="title" class="clickable-pill" role="button" tabindex="0" title="点击快速切换常用贝斯调弦">5 弦 Low-B · BEADG</h1>
+        </div>
+      </div>
+      <div class="brand-nav-row">
+        <nav class="workspace-tabs" role="tablist" aria-label="工作台视图切换">
+          <button type="button" class="workspace-tab active" data-view="all" aria-selected="true">全部工作台</button>
+          <button type="button" class="workspace-tab" data-view="rhythm" aria-selected="false">节奏与调音</button>
+          <button type="button" class="workspace-tab" data-view="theory" aria-selected="false">指板与乐理</button>
+          <button type="button" class="workspace-tab" data-view="fx" aria-selected="false">效果器机架</button>
+          <button type="button" class="workspace-tab" data-view="score" aria-selected="false">谱面查看器</button>
+        </nav>
+        <div class="brand-quick-actions">
+          <button type="button" id="guideButton">📖 乐理与器材手册</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Rhythm Engine & Precision Tuner Workbench -->
+    <div class="workbench" data-workspace="rhythm">
+      <section class="workflow-card metronome-card">
+        <div class="card-head">
+          <div>
+            <span class="workflow-kicker">RHYTHM &amp; GROOVE ENGINE</span>
+            <h2>数字节拍器与律动鼓机</h2>
+            <p class="card-subtitle">按空格键快速启停；点击拍点方块切换「强拍 / 普通 / 静音」</p>
+          </div>
+          <div class="metro-preset-chips" aria-label="常用速度快捷选择">
+            <button type="button" data-bpm="75">75</button>
+            <button type="button" data-bpm="95">95</button>
+            <button type="button" data-bpm="115">115</button>
+            <button type="button" data-bpm="135">135</button>
+          </div>
+        </div>
+
+        <div class="metro-transport">
+          <button type="button" id="metroPlay" class="metro-play" aria-pressed="false">▶ 开始</button>
+          <div class="metro-bpm-box">
+            <button type="button" id="metroMinus5" title="速度减 5">−5</button>
+            <button type="button" id="metroMinus" aria-label="速度减 1">−</button>
+            <label>BPM <input id="metroBpm" type="number" min="20" max="400" value="100" inputmode="numeric"></label>
+            <button type="button" id="metroPlus" aria-label="速度加 1">＋</button>
+            <button type="button" id="metroPlus5" title="速度加 5">+5</button>
+          </div>
+          <button type="button" id="metroTap">Tap 测速</button>
+        </div>
+
+        <div class="metro-readout-row">
+          <div id="metroBeats" class="metro-beats" aria-label="逐拍重音设置"></div>
+          <div id="metroReadout" class="metro-readout" role="status">100 BPM · 4/4 · 四分</div>
+        </div>
+
+        <div class="metro-settings">
+          <label>
+            拍号
+            <select id="metroTop" aria-label="每小节拍数">
+              <option>1</option><option>2</option><option>3</option><option selected>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8</option>
+              <option>9</option><option>10</option><option>11</option><option>12</option><option>13</option>
+            </select>
+            /
+            <select id="metroBottom" aria-label="以几分音符为一拍">
+              <option>2</option><option selected>4</option><option>8</option><option>16</option>
+            </select>
+          </label>
+          <label>
+            细分
+            <select id="metroSub">
+              <option value="1">四分</option>
+              <option value="2">八分</option>
+              <option value="3">三连音</option>
+              <option value="4">十六分</option>
+            </select>
+          </label>
+          <label>
+            音色
+            <select id="metroSound">
+              <option value="electronic">电子脉冲</option>
+              <option value="wood">清脆木鱼</option>
+              <option value="studio">录音室 Click</option>
+            </select>
+          </label>
+          <label>
+            音量
+            <input id="metroVolume" type="range" min="0" max="100" value="72">
+          </label>
+        </div>
+
+        <details class="metro-practice-details">
+          <summary>进阶速度与内化稳拍训练（预备拍 · 阶梯提速 · 随机静音小节）</summary>
+          <div class="metro-practice">
+            <label>
+              预备拍
+              <select id="metroCountIn">
+                <option value="0">关闭</option>
+                <option value="1" selected>1 小节</option>
+                <option value="2">2 小节</option>
+                <option value="4">4 小节</option>
+              </select>
+            </label>
+            <label><input id="metroRamp" type="checkbox"> 自动阶梯提速</label>
+            <label>
+              每
+              <select id="metroRampEvery">
+                <option>2</option><option selected>4</option><option>8</option>
+              </select>
+              小节
+            </label>
+            <label>＋ <input id="metroRampStep" type="number" min="1" max="20" value="2"> BPM</label>
+            <label>目标 <input id="metroRampTarget" type="number" min="20" max="400" value="140"> BPM</label>
+            <label>
+              随机静音
+              <select id="metroMuteChance">
+                <option value="0">关闭</option>
+                <option value="25">25%</option>
+                <option value="50">50%</option>
+                <option value="75">75%</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+
+      <section class="utility-card">
+        <div class="utility-head">
+          <div>
+            <span class="workflow-kicker">PRECISION CHROMATIC TUNER</span>
+            <h2>实时收音与贝斯调音台</h2>
+          </div>
+          <div class="utility-mic-actions">
+            <button type="button" id="startMic">🎙 开始收音</button>
+            <button type="button" id="stopMic" disabled>停止</button>
+            <button type="button" id="refToneBtn" aria-pressed="false" title="播放当前目标弦标准参考音">🔊 参考音</button>
+          </div>
+        </div>
+
+        <div class="utility-content">
+          <div class="tuner-panel">
+            <div class="tuner-top">
+              <div class="tuner-note-group">
+                <div id="tunerNote" class="tuner-note">—</div>
+                <div id="tunerState" class="tuner-state" role="status" aria-live="polite">等待输入单音…</div>
+              </div>
+              <div id="tunerReadout" class="tuner-readout">— Hz<br>— cents · 置信度 —</div>
+            </div>
+            <div class="tuner-meter" aria-label="音分偏差表：左侧偏低，中央准确，右侧偏高">
+              <div class="tuner-track"></div>
+              <div class="tuner-zero" title="标准音准 0 cents"></div>
+              <div id="tunerNeedle" class="tuner-needle"></div>
+            </div>
+            <div class="tuner-scale">
+              <span>−50 偏低</span>
+              <span>−25</span>
+              <span>0 准确</span>
+              <span>+25</span>
+              <span>+50 偏高</span>
+            </div>
+            <div class="tuner-controls">
+              <span class="tuner-mode" role="group" aria-label="调音模式">
+                <button type="button" data-mode="auto" aria-pressed="true">自动半音</button>
+                <button type="button" data-mode="string" aria-pressed="false">锁定单弦</button>
+              </span>
+              <label>目标弦 <select id="tunerString"></select></label>
+            </div>
+            <div id="tuningCards" class="tuning-cards" role="group" aria-label="常用调弦预设"></div>
+          </div>
+
+          <div class="mic-status-bar">
+            <span id="pitchStatus" class="mic-status">未收音 · 支持声卡 DI 直入或麦克风拾音</span>
+            <meter id="micLevelMeter" class="mic-level-meter" min="0" max="0.35" value="0" title="实时输入电平"></meter>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Section 3: Interactive HiDPI Fretboard Zone -->
+    <section class="practice-zone" data-workspace="theory">
+      <div class="section-heading">
+        <div>
+          <span class="section-kicker">INTERACTIVE FRETBOARD LAB</span>
+          <h2>互动贝斯指板工作台</h2>
+          <p>支持 0 品空弦至 24 品全把位点击试听、调式音阶分布、同音异弦对比与盲测训练</p>
+        </div>
+        <div class="practice-header-actions">
+          <button type="button" id="soundToggle" aria-pressed="true" title="点击指板品格时播放贝斯合成参考音">🔊 点击发声</button>
+          <button type="button" id="toggleStrings">切换为四弦 EADG</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="names" aria-pressed="true">隐藏所有音名</button>
+        <label>
+          调性
+          <select id="key">
+            <option>C</option><option>C#</option><option>D</option><option>D#</option>
+            <option>E</option><option>F</option><option>F#</option><option>G</option>
+            <option>G#</option><option>A</option><option>A#</option><option>B</option>
+          </select>
+        </label>
+        <label>
+          调式
+          <select id="mode">
+            <option value="major">Ionian（自然大调）</option>
+            <option value="dorian">Dorian（多利亚）</option>
+            <option value="phrygian">Phrygian（弗里吉亚）</option>
+            <option value="lydian">Lydian（利底亚）</option>
+            <option value="mixolydian">Mixolydian（混合利底亚）</option>
+            <option value="minor">Aeolian（自然小调）</option>
+            <option value="locrian">Locrian（洛克里亚）</option>
+            <option value="pentatonic">大调五声音阶</option>
+            <option value="minorPentatonic">小调五声音阶</option>
+            <option value="blues">布鲁斯音阶</option>
+          </select>
+        </label>
+        <label>
+          标注
+          <select id="fretDisplay">
+            <option value="note">音名 (C D E)</option>
+            <option value="solfege">首调唱名</option>
+            <option value="interval">音程度数 (1 ♭3 5)</option>
+          </select>
+        </label>
+        <label>
+          把位
+          <select id="fretFocus" aria-label="指板把位聚焦框">
+            <option value="all">全指板</option>
+            <option value="0-5">0–5 品（开放把位）</option>
+            <option value="5-9">5–9 品（中低把位）</option>
+            <option value="7-12">7–12 品（中把位）</option>
+            <option value="12-17">12–17 品（高把位）</option>
+          </select>
+        </label>
+        <span class="divider" aria-hidden="true"></span>
+        <button type="button" id="fretQuiz" aria-pressed="false">🎯 盲测定位训练</button>
+        <button type="button" id="fretInterval" aria-pressed="false">📏 双音音程测算</button>
+        <button type="button" id="clearChordBtn" hidden>清除和弦高亮</button>
+        <span id="quizStatus" class="mic-status"></span>
+      </div>
+
+      <div class="scale-bar">
+        <div id="scaleInfo" class="scale-info"></div>
+        <div class="fret-legend" aria-label="指板标记图例">
+          <span><i class="lg-root"></i>主音 Root</span>
+          <span><i class="lg-scale"></i>调内音 Scale</span>
+          <span><i class="lg-chord-root"></i>和弦根音</span>
+          <span><i class="lg-chord"></i>和弦音 Chord</span>
+          <span><i class="lg-live"></i>收音匹配 Live</span>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="board">
+          <canvas id="fretboard" width="1180" height="350" aria-label="横向互动贝斯指板"></canvas>
+        </div>
+        <aside id="info">
+          <div>
+            <h2>把位详情</h2>
+            <div class="muted">点击指板上任意空弦（0 品）或 1–24 品格查看频率、音程与同音异弦把位。</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Unified Music Theory & Gear Handbook Dialog -->
+    <dialog id="bassGuide" class="guide">
+      <div class="guide-head">
+        <strong>贝斯乐理、练琴与器材实战手册</strong>
+        <button type="button" id="closeGuide">关闭</button>
+      </div>
+      <div class="guide-body">
+        <nav id="guideNav" class="guide-nav" aria-label="手册章节导航"></nav>
+        <article id="guideContent" class="guide-content"></article>
+      </div>
+    </dialog>
+  </main>
+
+  <script src="bassline_sampler.js"></script>
+  <script>
+    (() => {
+      // ==========================================
+      // 1. Core Music Constants
+      // ==========================================
+      const notes = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      const scales = {
+        major: [0, 2, 4, 5, 7, 9, 11],
+        dorian: [0, 2, 3, 5, 7, 9, 10],
+        phrygian: [0, 1, 3, 5, 7, 8, 10],
+        lydian: [0, 2, 4, 6, 7, 9, 11],
+        mixolydian: [0, 2, 4, 5, 7, 9, 10],
+        minor: [0, 2, 3, 5, 7, 8, 10],
+        locrian: [0, 1, 3, 5, 6, 8, 10],
+        pentatonic: [0, 2, 4, 7, 9],
+        minorPentatonic: [0, 3, 5, 7, 10],
+        blues: [0, 3, 5, 6, 7, 10]
+      };
+      const degrees = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+      const intervalNames = ['纯一度', '小二度', '大二度', '小三度', '大三度', '纯四度', '增四度 / 减五度', '纯五度', '小六度', '大六度', '小七度', '大七度'];
+      const solfege = ['Do', 'Di', 'Re', 'Ri', 'Mi', 'Fa', 'Fi', 'Sol', 'Si', 'La', 'Li', 'Ti'];
+      const intervalShort = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'];
+
+      const tunings = {
+        EADG: {
+          names: ['G', 'D', 'A', 'E'],
+          indices: [7, 2, 9, 4],
+          freqs: [98.0, 73.42, 55.0, 41.2],
+          title: '4 弦标准 · EADG',
+          toggle: '切换为五弦 Low-B'
+        },
+        BEADG: {
+          names: ['G', 'D', 'A', 'E', 'B'],
+          indices: [7, 2, 9, 4, 11],
+          freqs: [98.0, 73.42, 55.0, 41.2, 30.87],
+          title: '5 弦 Low-B · BEADG',
+          toggle: '切换为四弦 EADG'
+        },
+        DADG: {
+          names: ['G', 'D', 'A', 'D'],
+          indices: [7, 2, 9, 2],
+          freqs: [98.0, 73.42, 55.0, 36.71],
+          title: '4 弦 Drop D · DADG',
+          toggle: '切换为五弦 Low-B'
+        },
+        DGCF: {
+          names: ['F', 'C', 'G', 'D'],
+          indices: [5, 0, 7, 2],
+          freqs: [87.31, 65.41, 49.0, 36.71],
+          title: '4 弦降全音 · DGCF',
+          toggle: '切换为五弦 Low-B'
+        }
+      };
+
+      let currentTuningId = 'BEADG';
+      let stringCount = 5;
+      let openNoteIndex = [...tunings.BEADG.indices];
+      let openFreqs = [...tunings.BEADG.freqs];
+      let stringNames = [...tunings.BEADG.names];
+
+      let soundOnClick = true;
+
+      // ==========================================
+      // 2. Top Status Pills
+      // ==========================================
+      const metroPill = document.querySelector('#metroPill');
+      const metroPillText = document.querySelector('#metroPillText');
+      const audioPill = document.querySelector('#audioPill');
+      const audioPillText = document.querySelector('#audioPillText');
+
+      let fxMonitoringActive = false;
+
+      function refreshAudioPill(extraLabel = '') {
+        if (fxMonitoringActive) {
+          audioPill.classList.add('live');
+          audioPillText.textContent = 'FX 实时监听中';
+        } else if (listening) {
+          audioPill.classList.add('live');
+          audioPillText.textContent = extraLabel ? `收音中 · ${extraLabel}` : '收音调音中';
+        } else {
+          audioPill.classList.remove('live');
+          audioPillText.textContent = '未收音';
+        }
+      }
+
+      window.addEventListener('basslinefxmonitor', e => {
+        fxMonitoringActive = Boolean(e.detail?.monitoring);
+        refreshAudioPill();
+      });
+
+      // Clickable Top Status Pills (DAW Transport Shortcuts)
+      metroPill?.addEventListener('click', () => document.querySelector('#metroPlay')?.click());
+      audioPill?.addEventListener('click', () => {
+        const stopBtn = document.querySelector('#stopMic');
+        const startBtn = document.querySelector('#startMic');
+        if (stopBtn && !stopBtn.disabled) stopBtn.click();
+        else startBtn?.click();
+      });
+      const titleBadge = document.querySelector('#title');
+      const cycleTuning = () => {
+        const ids = Object.keys(tunings);
+        const next = ids[(ids.indexOf(currentTuningId) + 1) % ids.length];
+        window.applyTuning?.(next);
+      };
+      titleBadge?.addEventListener('click', cycleTuning);
+      titleBadge?.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          cycleTuning();
+        }
+      });
+
+      // ==========================================
+      // 3. HiDPI Interactive Fretboard Canvas
+      // ==========================================
+      const canvas = document.querySelector('#fretboard');
+      const ctx = canvas.getContext('2d');
+      const info = document.querySelector('#info');
+      const namesButton = document.querySelector('#names');
+      const keySelect = document.querySelector('#key');
+      const modeSelect = document.querySelector('#mode');
+      const fretDisplay = document.querySelector('#fretDisplay');
+      const fretFocus = document.querySelector('#fretFocus');
+      fretFocus?.addEventListener('change', () => draw());
+      const quizButton = document.querySelector('#fretQuiz');
+      const intervalButton = document.querySelector('#fretInterval');
+      const clearChordBtn = document.querySelector('#clearChordBtn');
+      const quizStatus = document.querySelector('#quizStatus');
+      const soundToggle = document.querySelector('#soundToggle');
+      const toggleStrings = document.querySelector('#toggleStrings');
+      const titleNode = document.querySelector('#title');
+
+      const LOGICAL_W = 1180;
+      const LOGICAL_H = 350;
+      const openColX = 58;
+      const nutX = 96;
+      const boardEnd = 1152;
+      const boardTop = 52;
+      const boardBottom = 292;
+      const frets = 24;
+      const fretGap = (boardEnd - nutX) / frets;
+
+      let stringGap = (boardBottom - boardTop) / (stringCount - 1);
+      let showNames = true;
+      let selected = null;
+      let hovered = null;
+      let quizActive = false;
+      let quizTarget = '';
+      let quizHits = 0;
+      let quizAttempts = 0;
+      let showNamesBeforeQuiz = true;
+      let intervalActive = false;
+      let intervalStart = null;
+      let activeChordTones = [];
+      let activeChordRoot = '';
+      let activeChordIntervals = {};
+      let activeChordLabel = '';
+      let detected = null;
+
+      const flatMap = { 'C#': 'D♭', 'D#': 'E♭', 'F#': 'G♭', 'G#': 'A♭', 'A#': 'B♭' };
+      const getSettings = () => window.basslineSettings || { accidental: 'sharp', fretSpan: 24, leftHanded: false, a4: 440, tunerTolerance: 5, shortcuts: true, visualFlash: true, audioDeviceId: '' };
+      const formatNote = note => (getSettings().accidental === 'flat' ? (flatMap[note] || note) : note);
+      const a4Ratio = () => (getSettings().a4 || 440) / 440;
+      const visibleFrets = () => (getSettings().fretSpan === 12 ? 12 : frets);
+      const currentFretGap = () => (boardEnd - nutX) / visibleFrets();
+      const mapX = x => (getSettings().leftHanded ? LOGICAL_W - x : x);
+
+      const noteAt = (string, fret) => notes[(openNoteIndex[string - 1] + fret) % 12];
+      const freqAt = (string, fret) => openFreqs[string - 1] * a4Ratio() * Math.pow(2, fret / 12);
+      const midiAt = (string, fret) => Math.round(69 + 12 * Math.log2((openFreqs[string - 1] * Math.pow(2, fret / 12)) / 440));
+      const noteWithOctave = (string, fret) => {
+        const midi = midiAt(string, fret);
+        return `${formatNote(notes[((midi % 12) + 12) % 12])}${Math.floor(midi / 12) - 1}`;
+      };
+      const fretX = fret => mapX(fret === 0 ? openColX : nutX + (fret - 0.5) * currentFretGap());
+
+      const intervalName = note => intervalNames[(notes.indexOf(note) - notes.indexOf(keySelect.value) + 12) % 12];
+      const intervalBetween = (from, to) => intervalNames[(notes.indexOf(to) - notes.indexOf(from) + 12) % 12];
+
+      function fretLabel(note) {
+        const rel = (notes.indexOf(note) - notes.indexOf(keySelect.value) + 12) % 12;
+        if (fretDisplay.value === 'solfege') return solfege[rel];
+        if (fretDisplay.value === 'interval') return intervalShort[rel];
+        return formatNote(note);
+      }
+
+      function scaleDegree(note) {
+        const root = notes.indexOf(keySelect.value);
+        const scale = scales[modeSelect.value] || scales.major;
+        const index = scale.indexOf((notes.indexOf(note) - root + 12) % 12);
+        return index < 0 ? null : degrees[index] || `${index + 1}`;
+      }
+
+      function renderScale() {
+        const modeText = modeSelect.options[modeSelect.selectedIndex].text;
+        const root = notes.indexOf(keySelect.value);
+        const scale = scales[modeSelect.value] || scales.major;
+        const scaleNotes = scale.map(step => formatNote(notes[(root + step) % 12])).join(' · ');
+        document.querySelector('#scaleInfo').textContent = `${formatNote(keySelect.value)} ${modeText}：${scaleNotes}`;
+      }
+
+      function syncCanvasHiDPI() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+        const targetW = Math.round(LOGICAL_W * dpr);
+        const targetH = Math.round(LOGICAL_H * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function getCssVar(name, fallback) {
+        const val = getComputedStyle(document.body).getPropertyValue(name).trim();
+        return val || fallback;
+      }
+
+      function draw() {
+        syncCanvasHiDPI();
+        const accent = getCssVar('--accent', '#7dd3b0');
+        const accentInk = getCssVar('--accent-ink', '#0d1b15');
+        const lefty = Boolean(getSettings().leftHanded);
+        const maxFret = visibleFrets();
+        const gap = currentFretGap();
+        const woodX = lefty ? LOGICAL_W - (boardEnd + 12) : nutX;
+        const woodW = boardEnd - nutX + 12;
+
+        ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+        // Headstock / Open-string zone
+        const frameBg = getCssVar('--panel-inset', '#0f1316');
+        ctx.fillStyle = frameBg;
+        ctx.beginPath();
+        ctx.roundRect(0, 12, LOGICAL_W, LOGICAL_H - 24, 10);
+        ctx.fill();
+
+        // Dark Ebony / Rosewood Fretboard Surface
+        const wood = ctx.createLinearGradient(woodX, 16, woodX + woodW, LOGICAL_H - 28);
+        wood.addColorStop(0, '#1c2024');
+        wood.addColorStop(0.5, '#23282d');
+        wood.addColorStop(1, '#181c20');
+        ctx.fillStyle = wood;
+        ctx.beginPath();
+        ctx.roundRect(woodX, 18, woodW, LOGICAL_H - 46, lefty ? [8, 0, 0, 8] : [0, 8, 8, 0]);
+        ctx.fill();
+
+        // Subtle wood grain lines
+        ctx.strokeStyle = 'rgba(255,255,255,0.025)';
+        ctx.lineWidth = 1;
+        for (let y = 28; y < LOGICAL_H - 34; y += 9) {
+          ctx.beginPath();
+          ctx.moveTo(woodX, y);
+          ctx.lineTo(woodX + woodW, y);
+          ctx.stroke();
+        }
+
+        // Pearloid Fret Inlays
+        const midY = (boardTop + boardBottom) / 2;
+        ctx.fillStyle = 'rgba(226, 234, 240, 0.13)';
+        [3, 5, 7, 9, 15, 17, 19, 21].filter(f => f <= maxFret).forEach(fret => {
+          ctx.beginPath();
+          ctx.arc(fretX(fret), midY, 7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        [12, 24].filter(f => f <= maxFret).forEach(fret => {
+          [midY - 58, midY + 58].forEach(y => {
+            ctx.beginPath();
+            ctx.arc(fretX(fret), y, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        });
+
+        // Bone/Brass Nut at fret 0 boundary
+        const nutDrawX = lefty ? LOGICAL_W - nutX - 1 : nutX - 5;
+        const nutGrad = ctx.createLinearGradient(nutDrawX, 0, nutDrawX + 6, 0);
+        nutGrad.addColorStop(0, '#d8d3c5');
+        nutGrad.addColorStop(1, '#9b9689');
+        ctx.fillStyle = nutGrad;
+        ctx.fillRect(nutDrawX, 18, 6, LOGICAL_H - 46);
+
+        // Brushed Nickel Frets 1..maxFret
+        for (let fret = 1; fret <= maxFret; fret++) {
+          const x = mapX(nutX + fret * gap);
+          ctx.strokeStyle = fret === 12 || fret === 24 ? '#aeb8c0' : '#6c767e';
+          ctx.lineWidth = fret === 12 || fret === 24 ? 2.4 : 1.8;
+          ctx.beginPath();
+          ctx.moveTo(x, 19);
+          ctx.lineTo(x, LOGICAL_H - 29);
+          ctx.stroke();
+        }
+
+        // Fret Numbers along Bottom
+        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#7e8b94';
+        ctx.fillText('空弦 0', fretX(0), LOGICAL_H - 8);
+        const markedFrets = maxFret === 12 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [1, 3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
+        for (let fret = 1; fret <= maxFret; fret++) {
+          if (markedFrets.includes(fret)) {
+            ctx.fillStyle = fret === 12 || fret === 24 ? accent : '#9aa6af';
+            ctx.fillText(String(fret), fretX(fret), LOGICAL_H - 8);
+          }
+        }
+
+        // Tapered Wound Bass Strings + String Labels
+        const strStart = mapX(34);
+        const strEnd = mapX(boardEnd + 12);
+        for (let string = 1; string <= stringCount; string++) {
+          const y = boardTop + (string - 1) * stringGap;
+          const thickness = 1.6 + string * 0.75;
+          ctx.strokeStyle = 'rgba(0,0,0,0.55)';
+          ctx.lineWidth = thickness + 1.4;
+          ctx.beginPath();
+          ctx.moveTo(strStart, y + 1.5);
+          ctx.lineTo(strEnd, y + 1.5);
+          ctx.stroke();
+
+          ctx.strokeStyle = string >= 4 ? '#c5ccd1' : '#dde3e7';
+          ctx.lineWidth = thickness;
+          ctx.beginPath();
+          ctx.moveTo(strStart, y);
+          ctx.lineTo(strEnd, y);
+          ctx.stroke();
+
+          ctx.fillStyle = '#9aa6af';
+          ctx.font = '700 13px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(stringNames[string - 1], mapX(19), y + 4.5);
+        }
+
+        // Position Focus Box Highlight
+        const focusVal = fretFocus?.value || 'all';
+        const focusRange = focusVal !== 'all' ? focusVal.split('-').map(Number) : null;
+        if (focusRange && focusRange.length === 2) {
+          const fStart = Math.min(maxFret, focusRange[0]);
+          const fEnd = Math.min(maxFret, focusRange[1]);
+          if (fEnd >= fStart) {
+            const x1 = fStart === 0 ? mapX(openColX - 24) : mapX(nutX + (fStart - 1) * gap);
+            const x2 = mapX(nutX + fEnd * gap);
+            const bx = Math.min(x1, x2);
+            const bw = Math.abs(x2 - x1);
+            ctx.save();
+            ctx.fillStyle = 'rgba(125, 211, 176, 0.08)';
+            ctx.fillRect(bx, 18, bw, LOGICAL_H - 46);
+            ctx.strokeStyle = accent;
+            ctx.globalAlpha = 0.65;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(bx + 1, 19, Math.max(0, bw - 2), LOGICAL_H - 48);
+            ctx.restore();
+          }
+        }
+
+        // Note Tokens (Frets 0..maxFret)
+        const rootNote = keySelect.value;
+        for (let string = 1; string <= stringCount; string++) {
+          const y = boardTop + (string - 1) * stringGap;
+          for (let fret = 0; fret <= maxFret; fret++) {
+            const note = noteAt(string, fret);
+            const degree = scaleDegree(note);
+            const isRoot = note === rootNote;
+            const isChordTone = activeChordTones.includes(note);
+            const isChordRoot = Boolean(activeChordRoot) && note === activeChordRoot && isChordTone;
+            const isSelected = selected && selected.string === string && selected.fret === fret;
+            const isHovered = hovered && hovered.string === string && hovered.fret === fret;
+            const inFocus = !focusRange || (fret >= focusRange[0] && fret <= focusRange[1]);
+            const x = fretX(fret);
+
+            let radius = 14.5;
+            let fill = 'rgba(26, 32, 37, 0.82)';
+            let stroke = 'rgba(110, 124, 135, 0.35)';
+            let textColor = 'rgba(180, 192, 200, 0.62)';
+            let lineWidth = 1.2;
+
+            if (isChordRoot) {
+              fill = '#ff8a5b';
+              stroke = '#fff4ec';
+              textColor = '#1b0d06';
+              radius = 16.4;
+              lineWidth = 2.4;
+            } else if (isChordTone) {
+              fill = '#f2b661';
+              stroke = '#ffe2b0';
+              textColor = '#1b1307';
+              radius = 15.4;
+              lineWidth = 2;
+            } else if (isRoot) {
+              fill = accent;
+              stroke = '#ffffff';
+              textColor = accentInk;
+              radius = 15.8;
+              lineWidth = 1.8;
+            } else if (degree) {
+              fill = '#2c465e';
+              stroke = '#6ea8dc';
+              textColor = '#f1f6fa';
+              radius = 14.8;
+              lineWidth = 1.6;
+            } else if (!showNames && !isSelected && !isHovered) {
+              // Keep non-scale notes super clean when labels hidden
+              ctx.fillStyle = 'rgba(255,255,255,0.07)';
+              ctx.beginPath();
+              ctx.arc(x, y, 4, 0, Math.PI * 2);
+              ctx.fill();
+              continue;
+            }
+
+            ctx.save();
+            if (!inFocus && !isSelected && !isHovered) ctx.globalAlpha = 0.24;
+
+            ctx.fillStyle = fill;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = stroke;
+            ctx.lineWidth = lineWidth;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            if (showNames || isSelected || (isHovered && !quizActive)) {
+              ctx.fillStyle = textColor;
+              ctx.font = `${isRoot || isChordTone ? '700' : '600'} 11.5px system-ui, sans-serif`;
+              ctx.textAlign = 'center';
+              const toneLabel = isChordTone && fretDisplay.value === 'interval' && activeChordIntervals[note]
+                ? activeChordIntervals[note]
+                : fretLabel(note);
+              ctx.fillText(toneLabel, x, y + 4);
+            }
+
+            if (isHovered && !isSelected) {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+              ctx.lineWidth = 1.8;
+              ctx.beginPath();
+              ctx.arc(x, y, radius + 3.5, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            if (isSelected) {
+              ctx.strokeStyle = '#ffd65a';
+              ctx.lineWidth = 2.8;
+              ctx.beginPath();
+              ctx.arc(x, y, radius + 4.2, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        }
+
+        // Live Pitch Detection Overlay
+        if (detected?.matches?.length) {
+          const pulse = 0.62 + 0.3 * Math.sin(Date.now() / 120);
+          for (const match of detected.matches) {
+            if (match.fret > maxFret) continue;
+            const px = fretX(match.fret);
+            const py = boardTop + (match.string - 1) * stringGap;
+            ctx.save();
+            ctx.fillStyle = `rgba(78, 224, 150, ${pulse * 0.32})`;
+            ctx.strokeStyle = '#52eba0';
+            ctx.lineWidth = 2.8;
+            ctx.beginPath();
+            ctx.arc(px, py, 20.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#0c1f15';
+            ctx.beginPath();
+            ctx.arc(px, py, 14.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = '#6cf7b2';
+            ctx.font = '700 11.5px system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(detected.name, px, py + 4);
+            ctx.restore();
+          }
+        }
+      }
+
+      function hitTest(event) {
+        const rect = canvas.getBoundingClientRect();
+        const rawX = ((event.clientX - rect.left) * LOGICAL_W) / rect.width;
+        const x = getSettings().leftHanded ? LOGICAL_W - rawX : rawX;
+        const y = ((event.clientY - rect.top) * LOGICAL_H) / rect.height;
+        if (y < boardTop - stringGap / 2 || y > boardBottom + stringGap / 2) return null;
+        const string = Math.round((y - boardTop) / stringGap) + 1;
+        if (string < 1 || string > stringCount) return null;
+        if (x >= openColX - 22 && x < nutX) {
+          return { string, fret: 0 };
+        }
+        if (x >= nutX && x <= boardEnd) {
+          const maxFret = visibleFrets();
+          const fret = Math.min(maxFret, Math.max(1, Math.ceil((x - nutX) / currentFretGap())));
+          return { string, fret };
+        }
+        return null;
+      }
+
+      function alternatePositions(targetMidi, excludeString, excludeFret) {
+        const list = [];
+        for (let s = 1; s <= stringCount; s++) {
+          for (let f = 0; f <= frets; f++) {
+            if (s === excludeString && f === excludeFret) continue;
+            if (midiAt(s, f) === targetMidi) list.push({ string: s, fret: f });
+          }
+        }
+        return list;
+      }
+
+      function inspectPosition(string, fret, triggerSound = true) {
+        selected = { string, fret };
+        const note = noteAt(string, fret);
+        const fullNote = noteWithOctave(string, fret);
+        const freq = freqAt(string, fret);
+        const midi = midiAt(string, fret);
+        const pluck = { stringIndex: string, fret, midi, frequency: freq };
+        const degree = scaleDegree(note);
+        const location = fret === 0 ? `第 ${string} 弦（${stringNames[string - 1]} 空弦）` : `第 ${string} 弦 · 第 ${fret} 品`;
+
+        if (triggerSound && soundOnClick) {
+          if (intervalActive && intervalStart && intervalStart.pluck.stringIndex !== string) {
+            window.BassSampleEngine.playNote(intervalStart.pluck);
+          }
+          window.BassSampleEngine.playNote(pluck);
+        }
+
+        if (intervalActive) {
+          if (!intervalStart) {
+            intervalStart = { note, fullNote, location, pluck };
+            info.innerHTML = `
+              <div class="info-kv">
+                <h2>双音音程测算</h2>
+                <div class="info-note-badge">${fullNote}<small>${location}</small></div>
+                <div class="muted">已记录起点音，请在指板上点击第二个音符。</div>
+              </div>
+            `;
+            draw();
+            return;
+          }
+          const semitones = Math.abs(midi - intervalStart.pluck.midi);
+          const modSemi = ((notes.indexOf(note) - notes.indexOf(intervalStart.note)) + 12) % 12;
+          info.innerHTML = `
+            <div class="info-kv">
+              <h2>音程测算结果</h2>
+              <div class="info-note-badge">${intervalStart.fullNote} → ${fullNote}</div>
+              <div>起点：${intervalStart.location}<br>终点：${location}</div>
+              <div>音程名称：<b>${intervalBetween(intervalStart.note, note)}</b>（相差 ${semitones} 半音${semitones >= 12 ? ` · 含八度` : ''}，同八度 ${modSemi} 半音）</div>
+            </div>
+          `;
+          intervalActive = false;
+          intervalStart = null;
+          intervalButton.textContent = '📏 双音音程测算';
+          intervalButton.setAttribute('aria-pressed', 'false');
+          draw();
+          return;
+        }
+
+        if (quizActive) {
+          quizAttempts++;
+          if (note === quizTarget) quizHits++;
+          nextQuiz();
+        }
+
+        const alts = alternatePositions(midi, string, fret);
+        info.innerHTML = `
+          <div class="info-kv">
+            <h2>把位音符详情</h2>
+            <div class="info-note-badge">${fullNote}<small>${freq.toFixed(2)} Hz</small></div>
+            <div>位置：<b>${location}</b></div>
+            <div>相对 ${keySelect.value} 音程：<b>${intervalName(note)}</b>${degree ? ` · 调内级数 <b>${degree}</b>` : ' · <span class="muted">调外经过音</span>'}</div>
+            ${
+              alts.length
+                ? `<div class="alt-pos-box"><small>同音高异弦把位：</small><div class="alt-pos-chips">${alts
+                    .map(a => `<button type="button" data-s="${a.string}" data-f="${a.fret}">${a.string}弦 ${a.fret === 0 ? '空弦' : `${a.fret}品`}</button>`)
+                    .join('')}</div></div>`
+                : '<div class="muted">当前调弦下为唯一音高把位。</div>'
+            }
+          </div>
+        `;
+        info.querySelectorAll('[data-s]').forEach(btn => {
+          btn.addEventListener('click', () => inspectPosition(Number(btn.dataset.s), Number(btn.dataset.f), true));
+        });
+        draw();
+      }
+
+      window.highlightFretboardPosition = (string, fret, playSound = true) => {
+        if (string >= 1 && string <= stringCount && fret >= 0 && fret <= frets) {
+          inspectPosition(string, fret, playSound);
+        }
+      };
+
+      function nextQuiz() {
+        quizTarget = notes[Math.floor(Math.random() * notes.length)];
+        quizStatus.textContent = `请找出「${quizTarget}」· 得分 ${quizHits}/${quizAttempts}`;
+      }
+
+      canvas.addEventListener('click', event => {
+        const point = hitTest(event);
+        if (!point) return;
+        inspectPosition(point.string, point.fret, true);
+      });
+
+      canvas.addEventListener('mousemove', event => {
+        const point = hitTest(event);
+        const same = point?.string === hovered?.string && point?.fret === hovered?.fret;
+        if (!same) {
+          hovered = point;
+          canvas.style.cursor = point ? 'pointer' : 'default';
+          draw();
+        }
+      });
+
+      canvas.addEventListener('mouseleave', () => {
+        if (hovered) {
+          hovered = null;
+          draw();
+        }
+      });
+
+      soundToggle.addEventListener('click', () => {
+        soundOnClick = !soundOnClick;
+        soundToggle.setAttribute('aria-pressed', String(soundOnClick));
+        soundToggle.textContent = soundOnClick ? '🔊 点击发声' : '🔇 静音点击';
+      });
+
+      namesButton.addEventListener('click', () => {
+        showNames = !showNames;
+        namesButton.setAttribute('aria-pressed', String(showNames));
+        namesButton.textContent = showNames ? '隐藏所有音名' : '显示所有音名';
+        draw();
+      });
+
+      quizButton.addEventListener('click', () => {
+        quizActive = !quizActive;
+        quizButton.setAttribute('aria-pressed', String(quizActive));
+        quizButton.textContent = quizActive ? '结束盲测训练' : '🎯 盲测定位训练';
+        if (quizActive) {
+          showNamesBeforeQuiz = showNames;
+          showNames = false;
+          namesButton.setAttribute('aria-pressed', 'false');
+          namesButton.textContent = '显示所有音名';
+          quizHits = quizAttempts = 0;
+          nextQuiz();
+        } else {
+          showNames = showNamesBeforeQuiz;
+          namesButton.setAttribute('aria-pressed', String(showNames));
+          namesButton.textContent = showNames ? '隐藏所有音名' : '显示所有音名';
+          quizStatus.textContent = quizAttempts ? `训练完成 · 正确率 ${quizHits}/${quizAttempts}` : '';
+        }
+        draw();
+      });
+
+      intervalButton.addEventListener('click', () => {
+        intervalActive = !intervalActive;
+        intervalStart = null;
+        intervalButton.setAttribute('aria-pressed', String(intervalActive));
+        intervalButton.textContent = intervalActive ? '取消音程测算' : '📏 双音音程测算';
+        if (intervalActive) {
+          info.innerHTML = '<div><h2>双音音程测算</h2><div class="muted">请依次在指板上点击两个音符，查看半音距离与音程名称。</div></div>';
+        }
+      });
+
+      clearChordBtn.addEventListener('click', () => {
+        activeChordTones = [];
+        activeChordRoot = '';
+        activeChordIntervals = {};
+        activeChordLabel = '';
+        clearChordBtn.hidden = true;
+        window.dispatchEvent(new CustomEvent('basslinechordclear'));
+        draw();
+      });
+
+      window.addEventListener('basslinechordselect', event => {
+        const { root, keyRoot, tones, label, tonesDisplay, intervals, funcLabel } = event.detail || {};
+        if (!Array.isArray(tones)) return;
+        activeChordTones = tones;
+        activeChordRoot = root || '';
+        activeChordIntervals = intervals || {};
+        activeChordLabel = label || '';
+        clearChordBtn.hidden = false;
+        const targetKey = keyRoot || root;
+        if (targetKey && [...keySelect.options].some(opt => opt.value === targetKey) && keySelect.value !== targetKey) {
+          keySelect.value = targetKey;
+          renderScale();
+        }
+        const shownTones = Array.isArray(tonesDisplay) && tonesDisplay.length ? tonesDisplay : tones.map(formatNote);
+        info.innerHTML = `
+          <div class="info-kv">
+            <h2>顺阶和弦映射</h2>
+            <div class="info-note-badge">${label || formatNote(root || '')}${funcLabel ? `<small>${funcLabel}</small>` : ''}</div>
+            <div>组成音（1–3–5–7）：<b>${shownTones.join(' · ')}</b></div>
+            <div class="muted">橙红标记为和弦根音，暖金标记为三/五/七度内音，点击任意把位可试听。</div>
+            <button type="button" id="infoChordAudition" class="info-audition-btn">🔊 试听贝斯琶音</button>
+          </div>
+        `;
+        info.querySelector('#infoChordAudition')?.addEventListener('click', () => {
+          window.dispatchEvent(new CustomEvent('basslinechordaudition', { detail: { root, tones } }));
+        });
+        draw();
+      });
+
+      window.addEventListener('basslinechordclear', () => {
+        if (activeChordTones.length || activeChordRoot) {
+          activeChordTones = [];
+          activeChordRoot = '';
+          activeChordIntervals = {};
+          activeChordLabel = '';
+          clearChordBtn.hidden = true;
+          draw();
+        }
+      });
+
+      keySelect.addEventListener('change', () => {
+        renderScale();
+        draw();
+      });
+      modeSelect.addEventListener('change', () => {
+        renderScale();
+        draw();
+      });
+      fretDisplay.addEventListener('change', draw);
+      window.addEventListener('resize', draw);
+      window.addEventListener('basslinethemechange', draw);
+
+      window.applyTuning = preset => {
+        const tuning = tunings[preset];
+        if (!tuning) return;
+        currentTuningId = preset;
+        stringCount = tuning.names.length;
+        stringNames = [...tuning.names];
+        openNoteIndex = [...tuning.indices];
+        openFreqs = [...tuning.freqs];
+        stringGap = (boardBottom - boardTop) / (stringCount - 1);
+        titleNode.textContent = tuning.title;
+        toggleStrings.textContent = tuning.toggle;
+        selected = null;
+        detected = null;
+        renderScale();
+        draw();
+        document.querySelectorAll('.tuning-card').forEach(card => {
+          card.setAttribute('aria-pressed', String(card.dataset.preset === preset));
+        });
+        window.dispatchEvent(new CustomEvent('basslinetuningchange', { detail: { id: preset, names: stringNames, freqs: openFreqs } }));
+      };
+
+      window.getBasslineTuning = () => ({
+        id: currentTuningId,
+        names: [...stringNames],
+        indices: [...openNoteIndex],
+        freqs: [...openFreqs],
+        midis: openFreqs.map(f => Math.round(69 + 12 * Math.log2(f / 440)))
+      });
+
+      toggleStrings.addEventListener('click', () => {
+        window.applyTuning(stringCount === 5 ? 'EADG' : 'BEADG');
+      });
+
+      renderScale();
+      draw();
+
+      // ==========================================
+      // 4. Live Pitch Detection & Precision Tuner
+      // ==========================================
+      const startMic = document.querySelector('#startMic');
+      const stopMic = document.querySelector('#stopMic');
+      const refToneBtn = document.querySelector('#refToneBtn');
+      const pitchStatus = document.querySelector('#pitchStatus');
+      const micLevelMeter = document.querySelector('#micLevelMeter');
+      const tunerNote = document.querySelector('#tunerNote');
+      const tunerState = document.querySelector('#tunerState');
+      const tunerReadout = document.querySelector('#tunerReadout');
+      const tunerNeedle = document.querySelector('#tunerNeedle');
+      const tunerString = document.querySelector('#tunerString');
+      const tuningCards = document.querySelector('#tuningCards');
+
+      let audioContext = null;
+      let analyser = null;
+      let stream = null;
+      let source = null;
+      let raf = 0;
+      var listening = false;
+      let lastAnalysis = 0;
+      let pitchDetector = null;
+      let candidate = '';
+      let candidateFrames = 0;
+      let lastValid = 0;
+      let stringMode = false;
+      let refOscNode = null;
+
+      const presetMeta = [
+        ['EADG', '标准 4 弦', 'G · D · A · E'],
+        ['BEADG', '标准 5 弦 Low-B', 'G · D · A · E · B'],
+        ['DADG', 'Drop D 摇滚', 'G · D · A · D'],
+        ['DGCF', 'D Standard 降全音', 'F · C · G · D']
+      ];
+
+      function rebuildTunerStrings(names = stringNames) {
+        const prev = tunerString.value;
+        const ratio = a4Ratio();
+        tunerString.replaceChildren(
+          ...names.map((name, idx) => new Option(`第 ${idx + 1} 弦 · ${name} (${(openFreqs[idx] * ratio).toFixed(1)} Hz)`, String(idx + 1)))
+        );
+        if (prev && Number(prev) <= names.length) tunerString.value = prev;
+        else tunerString.value = String(Math.min(4, names.length));
+        window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
+      }
+
+      presetMeta.forEach(([id, label, strDesc]) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'tuning-card';
+        card.dataset.preset = id;
+        card.setAttribute('aria-pressed', String(id === currentTuningId));
+        card.innerHTML = `<b>${label}</b><small>${strDesc}</small>`;
+        card.addEventListener('click', () => window.applyTuning(id));
+        tuningCards.append(card);
+      });
+      rebuildTunerStrings();
+
+      document.querySelectorAll('.tuner-mode [data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stringMode = btn.dataset.mode === 'string';
+          document.querySelectorAll('.tuner-mode [data-mode]').forEach(item => {
+            item.setAttribute('aria-pressed', String(item === btn));
+          });
+          window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
+        });
+      });
+
+      tunerString.addEventListener('change', () => {
+        window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
+        if (refOscNode) {
+          stopRefTone();
+          startRefTone();
+        }
+      });
+
+      function stopRefTone() {
+        if (refOscNode) {
+          try {
+            refOscNode.osc1.stop();
+            refOscNode.osc2.stop();
+            refOscNode.gain.disconnect();
+          } catch {}
+          refOscNode = null;
+        }
+        refToneBtn.setAttribute('aria-pressed', 'false');
+        refToneBtn.textContent = '🔊 参考音';
+      }
+
+      function startRefTone() {
+        const idx = Math.max(0, Math.min(openFreqs.length - 1, (Number(tunerString.value) || 1) - 1));
+        const freq = openFreqs[idx] * a4Ratio();
+        const ctxAudio = window.BassSampleEngine.context;
+        const osc1 = ctxAudio.createOscillator();
+        const osc2 = ctxAudio.createOscillator();
+        const filter = ctxAudio.createBiquadFilter();
+        const gain = ctxAudio.createGain();
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.value = freq;
+        osc2.frequency.value = freq * 2; // 2nd harmonic helps small speakers hear low B/E clearly
+        filter.type = 'lowpass';
+        filter.frequency.value = freq * 4.5;
+        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime);
+        gain.gain.linearRampToValueAtTime(0.2, ctxAudio.currentTime + 0.04);
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain).connect(ctxAudio.destination);
+        osc1.start();
+        osc2.start();
+        refOscNode = { osc1, osc2, gain };
+        refToneBtn.setAttribute('aria-pressed', 'true');
+        refToneBtn.textContent = `⏹ ${stringNames[idx]} (${freq.toFixed(1)}Hz)`;
+      }
+
+      refToneBtn.addEventListener('click', () => (refOscNode ? stopRefTone() : startRefTone()));
+
+      window.addEventListener('basslinetuningchange', e => {
+        rebuildTunerStrings(e.detail.names);
+        if (refOscNode) stopRefTone();
+      });
+
+      function fallbackPitch(buffer, sampleRate) {
+        let energy = 0;
+        for (const value of buffer) energy += value * value;
+        const level = Math.sqrt(energy / buffer.length);
+        if (level < 0.0025) return [0, 0, level];
+        const minLag = Math.max(2, Math.floor(sampleRate / 520));
+        const maxLag = Math.min(buffer.length - 2, Math.floor(sampleRate / 26));
+        let bestLag = 0;
+        let best = -1;
+        for (let lag = minLag; lag <= maxLag; lag++) {
+          let xy = 0, xx = 0, yy = 0;
+          for (let i = 0; i < buffer.length - lag; i += 2) {
+            const a = buffer[i], b = buffer[i + lag];
+            xy += a * b;
+            xx += a * a;
+            yy += b * b;
+          }
+          const score = xy / Math.sqrt(xx * yy || 1);
+          if (score > best) {
+            best = score;
+            bestLag = lag;
+          }
+        }
+        return bestLag && best > 0.58 ? [sampleRate / bestLag, Math.min(1, Math.max(0, best)), level] : [0, 0, level];
+      }
+
+      function matchingPositions(freq) {
+        const matches = [];
+        const ratio = a4Ratio();
+        for (let string = 1; string <= stringCount; string++) {
+          for (let fret = 0; fret <= frets; fret++) {
+            const target = openFreqs[string - 1] * ratio * Math.pow(2, fret / 12);
+            const cents = Math.abs(1200 * Math.log2(freq / target));
+            if (cents <= 50 && (!window.tunerTargetString || string === window.tunerTargetString)) {
+              matches.push({ string, fret, cents, target });
+            }
+          }
+        }
+        return matches;
+      }
+
+      function listenLoop(now) {
+        if (!listening) return;
+        try {
+          if (now - lastAnalysis >= 55) {
+            lastAnalysis = now;
+            const buffer = new Float32Array(analyser.fftSize);
+            analyser.getFloatTimeDomainData(buffer);
+
+            let energy = 0;
+            for (let i = 0; i < buffer.length; i += 4) energy += buffer[i] * buffer[i];
+            const rms = Math.sqrt(energy / (buffer.length / 4));
+            micLevelMeter.value = Math.min(0.35, rms);
+
+            let frequency = 0, clarity = 0;
+            if (pitchDetector && rms >= 0.002) {
+              [frequency, clarity] = pitchDetector.findPitch(buffer, audioContext.sampleRate);
+            } else {
+              [frequency, clarity] = fallbackPitch(buffer, audioContext.sampleRate);
+            }
+
+            const matches = clarity > 0.68 && frequency >= 26 && frequency <= 520 ? matchingPositions(frequency) : [];
+            if (matches.length) {
+              const a4 = getSettings().a4 || 440;
+              const tol = getSettings().tunerTolerance || 5;
+              const midi = Math.round(69 + 12 * Math.log2(frequency / a4));
+              const reference = window.tunerTargetString
+                ? openFreqs[window.tunerTargetString - 1] * (a4 / 440)
+                : a4 * Math.pow(2, (midi - 69) / 12);
+              const cents = 1200 * Math.log2(frequency / reference);
+              const id = String(midi);
+
+              const noteName = `${formatNote(notes[((midi % 12) + 12) % 12])}${Math.floor(midi / 12) - 1}`;
+              const limited = Math.max(-50, Math.min(50, cents));
+              const inTune = Math.abs(cents) <= tol;
+              tunerNote.textContent = noteName;
+              tunerNote.classList.toggle('in-tune', inTune);
+              tunerNeedle.style.left = `${50 + limited}%`;
+              tunerNeedle.classList.toggle('in-tune', inTune);
+              tunerReadout.innerHTML = `${frequency.toFixed(2)} Hz<br>${cents >= 0 ? '+' : ''}${cents.toFixed(1)} cents · 置信度 ${(clarity * 100).toFixed(0)}%`;
+              tunerState.textContent = inTune ? '准确 · IN TUNE' : cents < 0 ? '偏低 · FLAT' : '偏高 · SHARP';
+              tunerState.dataset.tune = inTune ? 'ok' : cents < 0 ? 'flat' : 'sharp';
+              if (stringMode) tunerState.textContent += ` · 第 ${tunerString.value} 弦`;
+
+              candidateFrames = id === candidate ? candidateFrames + 1 : 1;
+              candidate = id;
+              if (candidateFrames >= 2) {
+                detected = { matches, name: noteName };
+                lastValid = now;
+                pitchStatus.textContent = `识别音高：${frequency.toFixed(1)} Hz → ${noteName}（指板共 ${matches.length} 处同音把位）`;
+                refreshAudioPill(noteName);
+              }
+            } else if (now - lastValid > 520) {
+              detected = null;
+              candidateFrames = 0;
+              tunerNote.textContent = '—';
+              tunerNote.classList.remove('in-tune');
+              tunerNeedle.style.left = '50%';
+              tunerNeedle.classList.remove('in-tune');
+              tunerReadout.innerHTML = '— Hz<br>— cents · 置信度 —';
+              tunerState.textContent = '等待拨弦单音…';
+              delete tunerState.dataset.tune;
+              pitchStatus.textContent = '正在收音 · 请拨响单根琴弦';
+              refreshAudioPill();
+            }
+            draw();
+          }
+        } catch (error) {
+          listening = false;
+          startMic.disabled = false;
+          stopMic.disabled = true;
+          pitchStatus.textContent = `收音识别异常：${error.message}`;
+          refreshAudioPill();
+        } finally {
+          if (listening) raf = requestAnimationFrame(listenLoop);
+        }
+      }
+
+      async function startListening(deviceId = '') {
+        try {
+          if (refOscNode) stopRefTone();
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: {
+              ...(deviceId && { deviceId: { exact: deviceId } }),
+              echoCancellation: false,
+              noiseSuppression: false,
+              autoGainControl: false
+            }
+          });
+          audioContext = new AudioContext();
+          if (audioContext.state === 'suspended') await audioContext.resume();
+          analyser = audioContext.createAnalyser();
+          analyser.fftSize = 8192;
+          source = audioContext.createMediaStreamSource(stream);
+          source.connect(analyser);
+          window.basslineInput = { context: audioContext, source };
+          window.dispatchEvent(new Event('basslineinputready'));
+
+          pitchDetector = null;
+          try {
+            const { PitchDetector } = await import('./vendor/pitchy.js');
+            pitchDetector = PitchDetector.forFloat32Array(analyser.fftSize);
+          } catch {
+            // Built-in normalized autocorrelation detector is automatically used
+          }
+
+          listening = true;
+          lastAnalysis = lastValid = 0;
+          candidate = '';
+          candidateFrames = 0;
+          startMic.disabled = true;
+          stopMic.disabled = false;
+          pitchStatus.textContent = pitchDetector ? '高精度音高引擎已就绪，正在收音…' : '内置低频音高引擎已就绪，正在收音…';
+          refreshAudioPill();
+          raf = requestAnimationFrame(listenLoop);
+        } catch (error) {
+          pitchStatus.textContent = `无法开启麦克风 / 声卡输入：${error.message}`;
+        }
+      }
+
+      startMic.addEventListener('click', () => startListening(getSettings().audioDeviceId || ''));
+      window.basslineSelectInput = async deviceId => {
+        if (listening) stopMic.click();
+        await startListening(deviceId);
+      };
+
+      stopMic.addEventListener('click', () => {
+        listening = false;
+        cancelAnimationFrame(raf);
+        window.dispatchEvent(new Event('basslineinputstopped'));
+        delete window.basslineInput;
+        stream?.getTracks().forEach(track => track.stop());
+        source?.disconnect();
+        source = null;
+        analyser = null;
+        audioContext?.close();
+        audioContext = null;
+        pitchDetector = null;
+        detected = null;
+        micLevelMeter.value = 0;
+        startMic.disabled = false;
+        stopMic.disabled = true;
+        tunerNote.textContent = '—';
+        tunerNote.classList.remove('in-tune');
+        tunerNeedle.style.left = '50%';
+        tunerNeedle.classList.remove('in-tune');
+        tunerState.textContent = '已停止收音';
+        delete tunerState.dataset.tune;
+        pitchStatus.textContent = '已停止收音';
+        refreshAudioPill();
+        draw();
+      });
+
+      // ==========================================
+      // 5. Precision Digital Metronome
+      // ==========================================
+      const metro = {
+        bpm: 100,
+        top: 4,
+        bottom: 4,
+        sub: 1,
+        sound: 'electronic',
+        volume: 0.72,
+        accents: [2, 1, 1, 1],
+        countIn: 1,
+        ramp: false,
+        rampEvery: 4,
+        rampStep: 2,
+        rampTarget: 140,
+        muteChance: 0,
+        playing: false,
+        step: 0,
+        next: 0,
+        timer: 0,
+        context: null,
+        taps: [],
+        countdown: 0,
+        practiceBars: 0,
+        practiceMute: false
+      };
+
+      const metroNode = id => document.getElementById(id);
+      const metroBpm = metroNode('metroBpm');
+      const metroTop = metroNode('metroTop');
+      const metroBottom = metroNode('metroBottom');
+      const metroSub = metroNode('metroSub');
+      const metroSound = metroNode('metroSound');
+      const metroVolume = metroNode('metroVolume');
+      const metroPlay = metroNode('metroPlay');
+      const metroBeats = metroNode('metroBeats');
+      const metroReadout = metroNode('metroReadout');
+
+      function metroSave() {
+        try {
+          localStorage.setItem(
+            'bassline.metronome',
+            JSON.stringify({
+              bpm: metro.bpm,
+              top: metro.top,
+              bottom: metro.bottom,
+              sub: metro.sub,
+              sound: metro.sound,
+              volume: metro.volume,
+              accents: metro.accents,
+              countIn: metro.countIn,
+              ramp: metro.ramp,
+              rampEvery: metro.rampEvery,
+              rampStep: metro.rampStep,
+              rampTarget: metro.rampTarget,
+              muteChance: metro.muteChance
+            })
+          );
+        } catch {}
+      }
+
+      function metroLoad() {
+        try {
+          Object.assign(metro, JSON.parse(localStorage.getItem('bassline.metronome') || '{}'));
+          if (!['electronic', 'wood', 'studio'].includes(metro.sound)) metro.sound = 'electronic';
+        } catch {}
+      }
+
+      const metroStepSeconds = () => 60 / metro.bpm / metro.sub;
+
+      function updateMetroHeaderPill() {
+        metroPill.classList.toggle('live', metro.playing);
+        metroPillText.textContent = `${metro.playing ? '▶ ' : ''}${metro.bpm} BPM · ${metro.top}/${metro.bottom}`;
+      }
+
+      function metroRender() {
+        metroBpm.value = metro.bpm;
+        metroTop.value = metro.top;
+        metroBottom.value = metro.bottom;
+        metroSub.value = metro.sub;
+        metroSound.value = metro.sound;
+        metroVolume.value = Math.round(metro.volume * 100);
+        const subText = metroSub.options[metroSub.selectedIndex]?.text || '四分';
+        if (!metro.playing) {
+          metroReadout.textContent = `${metro.bpm} BPM · ${metro.top}/${metro.bottom} · ${subText}`;
+        }
+        updateMetroHeaderPill();
+
+        document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(chip => {
+          chip.setAttribute('aria-pressed', String(Number(chip.dataset.bpm) === metro.bpm));
+        });
+
+        metroBeats.replaceChildren();
+        metro.accents = Array.from({ length: metro.top }, (_, index) => metro.accents[index] ?? (index ? 1 : 2));
+        metro.accents.forEach((state, index) => {
+          const beat = document.createElement('button');
+          beat.type = 'button';
+          beat.className = 'metro-beat';
+          beat.dataset.state = ['mute', 'normal', 'accent'][state];
+          beat.textContent = String(index + 1);
+          beat.title = `${['静音拍', '普通拍', '强拍'][state]}（点击切换）`;
+          beat.setAttribute('aria-label', `第 ${index + 1} 拍：${beat.title}`);
+          beat.addEventListener('click', () => {
+            metro.accents[index] = (state + 1) % 3;
+            metroRender();
+          });
+          metroBeats.append(beat);
+        });
+        metroSave();
+      }
+
+      window.addEventListener('basslinesettingschange', () => {
+        renderScale();
+        rebuildTunerStrings();
+        if (refOscNode) {
+          stopRefTone();
+          startRefTone();
+        }
+        draw();
+      });
+
+      function metroFlash(beat) {
+        metroBeats.querySelectorAll('.metro-beat').forEach((node, index) => {
+          node.classList.toggle('active', index === beat);
+        });
+        if (getSettings().visualFlash && metro.accents[beat] === 2) {
+          const card = document.querySelector('.metronome-card');
+          if (card) {
+            card.classList.add('beat-flash');
+            setTimeout(() => card.classList.remove('beat-flash'), 120);
+          }
+        }
+      }
+
+      function preparePracticeBar() {
+        if (metro.countdown > 0) {
+          metro.practiceMute = false;
+          metroReadout.textContent = `预备拍倒数 ${metro.countdown} · ${metro.bpm} BPM`;
+          metro.countdown--;
+          return;
+        }
+        if (metro.ramp && metro.bpm < metro.rampTarget && metro.practiceBars > 0 && metro.practiceBars % metro.rampEvery === 0) {
+          metroSetBpm(Math.min(metro.rampTarget, metro.bpm + metro.rampStep));
+        }
+        metro.practiceBars++;
+        metro.practiceMute = Math.random() * 100 < metro.muteChance;
+        metroReadout.textContent = `${metro.bpm} BPM · 第 ${metro.practiceBars} 小节${metro.practiceMute ? ' · 🔇 静音抗漂移检测' : ''}`;
+      }
+
+      function metroClick(when, level, subBeat) {
+        if (metro.step % (metro.top * metro.sub) === 0) preparePracticeBar();
+        const effectiveLevel = metro.practiceMute ? 0 : level;
+        if (!effectiveLevel) return;
+
+        const osc = metro.context.createOscillator();
+        const gain = metro.context.createGain();
+        const accent = effectiveLevel === 2;
+
+        if (metro.sound === 'wood') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(accent ? 1320 : subBeat ? 760 : 980, when);
+        } else if (metro.sound === 'studio') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(accent ? 2100 : subBeat ? 1100 : 1480, when);
+          osc.frequency.exponentialRampToValueAtTime(accent ? 920 : 620, when + 0.025);
+        } else {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(accent ? 1760 : subBeat ? 740 : 1040, when);
+        }
+
+        const peak = metro.volume * (accent ? 0.22 : subBeat ? 0.06 : 0.12);
+        gain.gain.setValueAtTime(0.0001, when);
+        gain.gain.linearRampToValueAtTime(Math.max(0.0002, peak), when + 0.002);
+        gain.gain.exponentialRampToValueAtTime(0.0008, when + (metro.sound === 'wood' ? 0.055 : 0.036));
+        osc.connect(gain).connect(metro.context.destination);
+        osc.start(when);
+        osc.stop(when + 0.065);
+      }
+
+      function metroSchedule() {
+        while (metro.next < metro.context.currentTime + 0.12) {
+          const beat = Math.floor(metro.step / metro.sub) % metro.top;
+          const subBeat = metro.step % metro.sub;
+          const level = subBeat ? 1 : metro.accents[beat];
+          metroClick(metro.next, level, subBeat);
+          const delay = Math.max(0, (metro.next - metro.context.currentTime) * 1000);
+          if (!subBeat) setTimeout(() => metro.playing && metroFlash(beat), delay);
+          metro.next += metroStepSeconds();
+          metro.step++;
+        }
+      }
+
+      async function metroStart() {
+        metro.context ??= new AudioContext();
+        await metro.context.resume();
+        metro.countdown = metro.countIn;
+        metro.practiceBars = 0;
+        metro.practiceMute = false;
+        metro.step = 0;
+        metro.next = metro.context.currentTime + 0.05;
+        metro.playing = true;
+        metroPlay.textContent = '■ 暂停';
+        metroPlay.setAttribute('aria-pressed', 'true');
+        updateMetroHeaderPill();
+        clearInterval(metro.timer);
+        metro.timer = setInterval(metroSchedule, 25);
+        metroSchedule();
+      }
+
+      function metroStop() {
+        clearInterval(metro.timer);
+        metro.playing = false;
+        metro.practiceMute = false;
+        metroPlay.textContent = '▶ 开始';
+        metroPlay.setAttribute('aria-pressed', 'false');
+        metroBeats.querySelectorAll('.metro-beat').forEach(node => node.classList.remove('active'));
+        metroRender();
+      }
+
+      function metroSetBpm(value) {
+        metro.bpm = Math.max(20, Math.min(400, Math.round(Number(value) || 100)));
+        metroRender();
+      }
+      window.setMetronomeBpm = metroSetBpm;
+
+      metroLoad();
+      metroSetBpm(metro.bpm);
+
+      metroTop.addEventListener('change', () => {
+        metro.top = Number(metroTop.value);
+        metroRender();
+      });
+      metroBottom.addEventListener('change', () => {
+        metro.bottom = Number(metroBottom.value);
+        metroRender();
+      });
+      metroSub.addEventListener('change', () => {
+        metro.sub = Number(metroSub.value);
+        metroRender();
+      });
+      metroSound.addEventListener('change', () => {
+        metro.sound = metroSound.value;
+        metroSave();
+      });
+      metroVolume.addEventListener('input', () => {
+        metro.volume = Number(metroVolume.value) / 100;
+        metroSave();
+      });
+      metroBpm.addEventListener('change', () => metroSetBpm(metroBpm.value));
+      metroNode('metroMinus5').addEventListener('click', () => metroSetBpm(metro.bpm - 5));
+      metroNode('metroMinus').addEventListener('click', () => metroSetBpm(metro.bpm - 1));
+      metroNode('metroPlus').addEventListener('click', () => metroSetBpm(metro.bpm + 1));
+      metroNode('metroPlus5').addEventListener('click', () => metroSetBpm(metro.bpm + 5));
+      document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(chip => {
+        chip.addEventListener('click', () => metroSetBpm(Number(chip.dataset.bpm)));
+      });
+
+      metroPlay.addEventListener('click', () => (metro.playing ? metroStop() : metroStart()));
+
+      metroNode('metroTap').addEventListener('click', () => {
+        const now = performance.now();
+        metro.taps = metro.taps.filter(time => now - time < 2400);
+        metro.taps.push(now);
+        if (metro.taps.length > 1) {
+          const intervals = metro.taps.slice(1).map((time, idx) => time - metro.taps[idx]);
+          const avg = intervals.reduce((s, v) => s + v, 0) / intervals.length;
+          metroSetBpm(60000 / avg);
+        }
+      });
+
+      window.addEventListener('keydown', event => {
+        if (getSettings().shortcuts === false) return;
+        if (document.querySelector('dialog[open]')) return;
+        if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(event.target.tagName)) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (event.code === 'Space') {
+          event.preventDefault();
+          metro.playing ? metroStop() : metroStart();
+        } else if (event.code === 'KeyT') {
+          event.preventDefault();
+          metroNode('metroTap')?.click();
+        } else if (event.code === 'BracketLeft') {
+          event.preventDefault();
+          metroSetBpm(metro.bpm - 5);
+        } else if (event.code === 'BracketRight') {
+          event.preventDefault();
+          metroSetBpm(metro.bpm + 5);
+        }
+      });
+
+      const countInNode = metroNode('metroCountIn');
+      const rampNode = metroNode('metroRamp');
+      const rampEveryNode = metroNode('metroRampEvery');
+      const rampStepNode = metroNode('metroRampStep');
+      const rampTargetNode = metroNode('metroRampTarget');
+      const muteChanceNode = metroNode('metroMuteChance');
+      countInNode.value = metro.countIn;
+      rampNode.checked = metro.ramp;
+      rampEveryNode.value = metro.rampEvery;
+      rampStepNode.value = metro.rampStep;
+      rampTargetNode.value = metro.rampTarget;
+      muteChanceNode.value = metro.muteChance;
+
+      [
+        [countInNode, 'countIn'],
+        [rampEveryNode, 'rampEvery'],
+        [rampStepNode, 'rampStep'],
+        [rampTargetNode, 'rampTarget'],
+        [muteChanceNode, 'muteChance']
+      ].forEach(([node, key]) =>
+        node.addEventListener('change', () => {
+          const val = Number(node.value);
+          const min = node.min === '' ? -Infinity : Number(node.min);
+          const max = node.max === '' ? Infinity : Number(node.max);
+          if (Number.isFinite(val)) {
+            metro[key] = Math.max(min, Math.min(max, val));
+            node.value = metro[key];
+            metroSave();
+          }
+        })
+      );
+      rampNode.addEventListener('change', () => {
+        metro.ramp = rampNode.checked;
+        metroSave();
+      });
+
+      // ==========================================
+      // 6. Unified 13-Chapter Theory & Gear Handbook
+      // ==========================================
+      const guideButton = document.querySelector('#guideButton');
+      const bassGuide = document.querySelector('#bassGuide');
+      const guideNav = document.querySelector('#guideNav');
+      const guideContent = document.querySelector('#guideContent');
+
+      const theoryChapters = [
+        [
+          '读谱与 TAB',
+          `<h3>1. 贝斯读谱：五线谱、TAB 与节奏</h3>
+          <p>低音谱号（F 谱号）告诉你音高和准确时值；TAB 六线/四线谱告诉你具体弦与品。四弦 TAB 从上到下依次对应高音弦到低音弦（G、D、A、E），数字代表品格，<b>0</b> 代表空弦。</p>
+          <pre>  1 &amp; 2 &amp; 3 &amp; 4 &amp;\nG|----------------|\nD|------2---4-----|\nA|--2-4---4---2---|\nE|----------------|</pre>
+          <h4>高效视奏顺序</h4>
+          <p>拍号 → 曲速 → 节奏骨架 → 和弦根音 → 最顺手把位。不要只死记 TAB 数字：同一个音高在不同琴弦上的张力、音色厚度与换把连贯度截然不同。</p>`
+        ],
+        [
+          '节奏与休止',
+          `<h3>2. 节奏律动：四分、八分、十六分与休止控制</h3>
+          <p>在 4/4 拍中，四分音符占 1 拍，八分占半拍，十六分占 1/4 拍。对贝斯而言，<b>何时止音（制音 Mute）与何时拨弦同等重要</b>——干净的休止才能给底鼓与军鼓留出冲击空间。</p>
+          <pre>四分律动：   1   2   3   4\n八分推进：   1 &amp; 2 &amp; 3 &amp; 4 &amp;\n十六分放克： 1 e &amp; a 2 e &amp; a\n前十六后八： 1 e &amp;   （短促切入后稳住）</pre>
+          <p>扒谱时先锁定每小节重拍低音落点与止音位置，再补充十六分幽灵音（Ghost Notes）与切分细节。</p>`
+        ],
+        [
+          '指板音名记忆',
+          `<h3>3. 指板音名坐标与八度几何</h3>
+          <p>标准四弦空弦从低到高为 <b>E1 (41.2Hz)、A1 (55Hz)、D2 (73.4Hz)、G2 (98Hz)</b>；五弦 Low-B 增加 <b>B0 (30.87Hz)</b>。每上移一品升高半音，第 12 品是空弦高八度。</p>
+          <p>记忆捷径：先熟记空弦与第 5、7、12 品自然音，再用「隔一根弦、往高把位进 2 品 = 高八度」的斜向三角关系瞬间推导全指板。</p>
+          <button type="button" class="guide-action" data-key="C" data-mode="major">在指板上查看 C 自然大调分布</button>`
+        ],
+        [
+          '音程手型坐标',
+          `<h3>4. 音程：所有 Bassline 的几何骨架</h3>
+          <p>贝斯标准四度调弦的最大优势是<b>手型平移不变性</b>（无论在哪个调，同一音程的指法形状完全相同）：</p>
+          <pre>从任意根音 R 出发：\n• 小三度 (♭3) = 同弦 +3 品，或高一弦 -2 品\n• 大三度 (3)  = 同弦 +4 品，或高一弦 -1 品\n• 纯四度 (4)  = 高一弦同品\n• 纯五度 (5)  = 高一弦 +2 品\n• 小七度 (♭7) = 高一弦 +5 品，或高两弦同品\n• 高八度 (8)  = 高两弦 +2 品</pre>`
+        ],
+        [
+          '七大教会调式',
+          `<h3>5. 大小调、五声音阶与常用调式色彩</h3>
+          <p>流行与摇滚最核心的是<b>自然大调 (Ionian)</b>、<b>自然小调 (Aeolian)</b> 与 <b>Mixolydian</b>（属七律动）；Funk 与 R&amp;B 极度偏爱 <b>Dorian</b>（明亮六度小调）与<b>小调五声 / 布鲁斯音阶</b>。</p>
+          <button type="button" class="guide-action" data-key="A" data-mode="dorian">在指板上查看 A Dorian 放克把位</button>`
+        ],
+        [
+          '和弦进行走线',
+          `<h3>6. 从根音到高阶 Walking / Groove 走线</h3>
+          <p>第一拍优先稳落<b>和弦根音</b>以锚定全曲低频重心；在弱拍或小节尾拍加入五音、三音或<b>半音趋近音（Chromatic Approach，目标根音上下半音）</b>丝滑推入下一和弦。</p>
+          <pre>ii–V–I（C 大调）：Dm7     | G7      | Cmaj7\n基础根音：        D       | G       | C\n五度与半音导向：  D  A  Ab| G  D  B | C  G  E</pre>`
+        ],
+        [
+          '演奏法记号',
+          `<h3>7. Groove 常用技巧与曲谱记号速查</h3>
+          <p><b>x</b> 闷音 / 幽灵音（左手指腹轻触琴弦不按实）；<b>h</b> 击弦（Hammer-on）；<b>p</b> 勾弦（Pull-off）；<b>/</b> 上滑弦；<b>\\</b> 下滑弦；<b>T / P</b> Slap 拇指击弦与食指勾弦。</p>`
+        ],
+        [
+          '耳扒与慢练四步法',
+          `<h3>8. 高效耳扒与把位精校四步法</h3>
+          <ol>
+            <li>先用节拍器的 <b>Tap 测速</b>锁定歌曲速度，再通过五度圈与指板找出主调根音。</li>
+            <li>优先抓出每小节第一拍的重音根音，确认和弦进行骨架（如 I–V–vi–IV 或 ii–V–I）。</li>
+            <li>利用指板右侧的「<b>同音高异弦把位</b>」，挑选换把最少、音色最统一的弦位（中低把位 E/A 弦更厚实）。</li>
+            <li>开启节拍器「自动阶梯提速」与「随机静音小节」，从原速 75% 逐步稳推到原速巩固肌肉记忆。</li>
+          </ol>`
+        ],
+        [
+          '每日 15 分钟训练',
+          `<h3>9. 每日 15 分钟高效热身与指板内化路线</h3>
+          <ol>
+            <li><b>3 分钟</b>：配合 80 BPM 节拍器做空弦与左右手交替制音练习。</li>
+            <li><b>4 分钟</b>：在五度圈任选一个调，依次弹奏全部 7 个顺阶七和弦的 1–3–5–7 琶音。</li>
+            <li><b>4 分钟</b>：开启指板「盲测定位训练」，不看音名在 12 品内快速找出随机目标音。</li>
+            <li><b>4 分钟</b>：打开鼓机「放克切分 Funk」或「摩城律动 Motown」，即兴编配两小节根音+五度+八度 Groove。</li>
+          </ol>`
+        ]
+      ];
+
+      const gearExplain = {
+        input: ['INPUT · 乐器输入', '贝斯信号入口。主动拾音器贝斯输出电平较高时，若前级过载灯闪烁，可开启箱头上的 -6dB/-10dB PAD 衰减开关。'],
+        gain: ['GAIN · 前级输入增益', '控制前级放大与电子管/模拟饱和度。起点建议 10–11 点钟方向；大力拨弦时峰值灯偶发闪烁即可，常亮则回调。'],
+        comp: ['COMP · 内置压缩', '收紧过大峰值、让指弹或 Slap 颗粒更均匀。建议从 9–10 点钟轻压缩起步，过度压缩会损失右手动态。'],
+        bass: ['BASS · 低频均衡 (40–80 Hz)', '起点放在 12 点钟平直位。排练室声音发轰、浑浊时，优先小幅衰减 BASS 而非盲目猛推。'],
+        lowmid: ['LOW MID · 低中频 (250–500 Hz)', '贝斯在乐队混音中「听得清音高轮廓」的核心频段！感觉琴声偏薄或被吉他掩盖时，推高 1–2 点立竿见影。'],
+        highmid: ['HIGH MID · 高中频 (800 Hz–2 kHz)', '控制指弹琴弦咬劲、拨片攻击感与过载颗粒穿透力。'],
+        treble: ['TREBLE · 高频 (4 kHz+)', '控制空气感、新弦金属光泽与 Slap 脆度；若底噪或品丝摩擦声过大可适当回调。'],
+        master: ['MASTER · 后级总输出音量', '仅控制最终送往箱体的声压响度，不应依靠拧大 Master 来制造失真。'],
+        lineout: ['DI / LINE OUT · 平衡线路输出', '通过 XLR 卡农线直送调音台或录音棚声卡。支持 Pre-EQ（干声）或 Post-EQ（带箱头染色）切换。'],
+        footswitch: ['FOOTSWITCH · 脚踏控制口', '连接外置脚踏开关切换过载通道或静音调音，切勿插入乐器输出线。']
+      };
+
+      const pedalInfo = {
+        compressor: ['COMPRESSOR · 动态压缩器', 'THRESHOLD 设定起压门槛；RATIO 压缩比（常用 4:1）；ATTACK 决定保留多少拨弦瞬态（10–25ms 最自然）；LEVEL 补齐衰减后的响度。'],
+        drive: ['OVERDRIVE · 贝斯过载', '贝斯失真类单块的灵魂旋钮是 BLEND（干湿混合）！务必保留 40%–60% 干净原声低频，让失真主要附着在中高频上，低频才不会散。'],
+        preamp: ['PREAMP / DI · 前级与箱头模拟', '舞台与录音室神器（如 SansAmp / B7K）：集成了均衡塑形、轻过载染色与平衡 XLR DI 输出，没带真箱头也能获得稳定音色。'],
+        octave: ['OCTAVER · 八度合成效果', '叠加低八度制造合成器式厚重 Sub Bass。放在失真之前可获得更精准的单音音高追踪；高把位（7 品以上）弹奏追踪最稳。'],
+        chorus: ['BASS CHORUS · 贝斯合唱', '调制轻微音高与延迟偏移，营造宽广流动感（无品贝斯与 80 年代流行经典音色）。建议低 Depth、低 Mix，保持低频聚焦。']
+      };
+
+      const chainInfo = {
+        bass: ['1. Bass 乐器输出', '检查电池电量（主动琴）与线材屏蔽；主动琴机身 EQ 建议先居中，留出余量。'],
+        tuner: ['2. Tuner 调音表', '置于最前端接收最纯净未染色的基频信号，踩下即可全场静音调弦。'],
+        compressor: ['3. Compressor 压缩', '平稳右手力度差异，为后续八度与包络滤波提供稳定电平。'],
+        filter: ['4. Octave / Envelope 八度与包络', '高度依赖干净基频与清晰包络触发，因此置于过载/法兹之前。'],
+        drive: ['5. Drive / Fuzz 过载与法兹', '制造谐波泛音与摇滚咬劲，配合 Blend 旋钮锁住低频下潜。'],
+        preamp: ['6. Preamp / DI 前级盒', '统领全局 EQ 并分出两路：XLR 平衡口进 PA/声卡，1/4 口进舞台箱头监听。'],
+        amp: ['7. Amp Head & Cab 箱头箱体', '舞台监听与空气推动感来源。时间空间类（Delay / Reverb）可接入箱头 FX Loop。']
+      };
+
+      const gearChapters = [
+        [
+          '常用调弦与名箱头',
+          `<h3>标准与降弦调音速查</h3>
+          <p>点击下方按钮可直接将调弦同步至全局指板、调音台与扒谱 TAB 引擎：</p>
+          <div class="guide-tuning-btns">
+            <button type="button" data-tuning="EADG">应用 4 弦标准 EADG</button>
+            <button type="button" data-tuning="BEADG">应用 5 弦标准 BEADG</button>
+            <button type="button" data-tuning="DADG">应用 Drop D (DADG)</button>
+            <button type="button" data-tuning="DGCF">应用 D Standard (DGCF)</button>
+          </div>
+          <h4>四款录音棚经典贝斯箱头起始参数</h4>
+          <table>
+            <tr><th>箱头型号</th><th>声音性格</th><th>推荐安全起始设置</th></tr>
+            <tr><td><b>Ampeg SVT-CL</b></td><td>300W 全电子管经典基准，厚实饱满、中频极具弹性</td><td>Bass 12点 · Mid 1点(档位3) · Treble 11点</td></tr>
+            <tr><td><b>Ampeg SVT-7PRO</b></td><td>1000W D 类现代大动态，清晰紧致</td><td>Ultra Lo 先关 · Comp 9点 · Mid 12–1点</td></tr>
+            <tr><td><b>Fender Bassman 800</b></td><td>Vintage 温暖干净与 Overdrive 双通道切换</td><td>Vintage 通道 · Bass 12点 · Mid 1点 · Blend 9点起步</td></tr>
+            <tr><td><b>GK Legacy 800</b></td><td>瞬态极快、现代放克与现场穿透力利器</td><td>Contour 9点微开 · Low Mid 1点轻推</td></tr>
+          </table>`
+        ],
+        [
+          '箱头英文面板图解',
+          `<h3>交互式贝斯箱头面板（点击旋钮查看详解）</h3>
+          <p>还原真实贝斯箱头英文控制面板布局，点击任意接口或旋钮即可查看频段作用与调音师实战起点：</p>
+          <div class="gear-lab">
+            <div class="gear-amp-face">
+              <div class="gear-amp-brand">◆ BASSLINE 800 <span>STUDIO BASS HEAD</span></div>
+              <div class="gear-amp-row">
+                <button type="button" class="gear-port" data-gear="input">INPUT</button>
+                <button type="button" class="gear-knob" data-gear="gain"><b>GAIN</b><small>前级增益</small></button>
+                <button type="button" class="gear-knob" data-gear="comp"><b>COMP</b><small>动态压缩</small></button>
+                <button type="button" class="gear-knob" data-gear="bass"><b>BASS</b><small>低频</small></button>
+                <button type="button" class="gear-knob" data-gear="lowmid"><b>LOW MID</b><small>低中频</small></button>
+                <button type="button" class="gear-knob" data-gear="highmid"><b>HIGH MID</b><small>高中频</small></button>
+                <button type="button" class="gear-knob" data-gear="treble"><b>TREBLE</b><small>高频</small></button>
+                <button type="button" class="gear-knob" data-gear="master"><b>MASTER</b><small>总音量</small></button>
+                <button type="button" class="gear-port" data-gear="lineout">DI OUT</button>
+                <button type="button" class="gear-port" data-gear="footswitch">FOOT SW</button>
+              </div>
+            </div>
+            <div id="gearExplain" class="gear-explain">👆 点击上方箱头面板中的任意英文旋钮或接口查看中文说明。</div>
+          </div>`
+        ],
+        [
+          '单块效果器图解',
+          `<h3>常见贝斯单块踏板（点击踏板查看调法）</h3>
+          <p>调节任何单块前先记住黄金法则：<b>对比开启与旁通（Bypass）时的主观响度一致</b>，避免把「声音变响」误判为「音色变好」。</p>
+          <div class="gear-pedalboard">
+            <button type="button" class="gear-pedal" data-pedal="compressor" style="--pedal-accent:#e5b842">
+              <i class="gear-led"></i><strong>COMPRESSOR</strong><span>THRESH · RATIO · ATTACK · LEVEL</span>
+            </button>
+            <button type="button" class="gear-pedal" data-pedal="drive" style="--pedal-accent:#df7843">
+              <i class="gear-led"></i><strong>BASS DRIVE</strong><span>DRIVE · BLEND · TONE · LEVEL</span>
+            </button>
+            <button type="button" class="gear-pedal" data-pedal="preamp" style="--pedal-accent:#7dd3b0">
+              <i class="gear-led"></i><strong>PREAMP / DI</strong><span>BASS · MID · TREBLE · DI</span>
+            </button>
+            <button type="button" class="gear-pedal" data-pedal="octave" style="--pedal-accent:#5aa6d8">
+              <i class="gear-led"></i><strong>OCTAVER</strong><span>SUB · DIRECT · TRACK · LEVEL</span>
+            </button>
+            <button type="button" class="gear-pedal" data-pedal="chorus" style="--pedal-accent:#9171cc">
+              <i class="gear-led"></i><strong>BASS CHORUS</strong><span>RATE · DEPTH · X-OVER · MIX</span>
+            </button>
+          </div>
+          <div id="pedalExplain" class="gear-explain">👆 点击任意单块踏板查看各旋钮含义与贝斯手推荐起始值。</div>`
+        ],
+        [
+          '标准效果串联顺序',
+          `<h3>贝斯效果器板标准信号链路（点击节点查看原因）</h3>
+          <p>使用 1/4" TS 非平衡乐器短线依次串联单块，末端由 Preamp/DI 的 XLR 平衡口送往调音台或声卡：</p>
+          <div class="gear-chain">
+            <button type="button" data-chain="bass">Bass</button><i>→</i>
+            <button type="button" data-chain="tuner">Tuner</button><i>→</i>
+            <button type="button" data-chain="compressor">Compressor</button><i>→</i>
+            <button type="button" data-chain="filter">Octave / Wah</button><i>→</i>
+            <button type="button" data-chain="drive">Drive / Fuzz</button><i>→</i>
+            <button type="button" data-chain="preamp">Preamp / DI</button><i>→</i>
+            <button type="button" data-chain="amp">Amp &amp; Cab</button>
+          </div>
+          <div id="chainExplain" class="gear-explain">👆 点击链路中的任意环节，了解为什么要排在这个先后位置。</div>`
+        ]
+      ];
+
+      const allChapters = [
+        ...theoryChapters.map((item, idx) => ({ group: idx === 0 ? '乐理与演奏基础' : '', title: item[0], html: item[1] })),
+        ...gearChapters.map((item, idx) => ({ group: idx === 0 ? '箱头与效果器实战' : '', title: item[0], html: item[1] }))
+      ];
+
+      function showGuideChapter(index) {
+        const chapter = allChapters[index];
+        if (!chapter) return;
+        guideContent.innerHTML = chapter.html;
+        guideNav.querySelectorAll('button[data-chapter]').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(Number(btn.dataset.chapter) === index));
+        });
+
+        guideContent.querySelectorAll('[data-key]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            keySelect.value = btn.dataset.key;
+            modeSelect.value = btn.dataset.mode;
+            keySelect.dispatchEvent(new Event('change'));
+            bassGuide.close();
+          });
+        });
+
+        guideContent.querySelectorAll('[data-tuning]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            window.applyTuning(btn.dataset.tuning);
+            bassGuide.close();
+          });
+        });
+
+        guideContent.querySelectorAll('[data-gear]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            guideContent.querySelectorAll('[data-gear].active').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            const [name, desc] = gearExplain[btn.dataset.gear] || [];
+            if (name) guideContent.querySelector('#gearExplain').innerHTML = `<b>${name}</b><br>${desc}`;
+          });
+        });
+
+        guideContent.querySelectorAll('[data-pedal]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            guideContent.querySelectorAll('[data-pedal].active').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            const [name, desc] = pedalInfo[btn.dataset.pedal] || [];
+            if (name) guideContent.querySelector('#pedalExplain').innerHTML = `<b>${name}</b><br>${desc}`;
+          });
+        });
+
+        guideContent.querySelectorAll('[data-chain]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            guideContent.querySelectorAll('[data-chain].active').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            const [name, desc] = chainInfo[btn.dataset.chain] || [];
+            if (name) guideContent.querySelector('#chainExplain').innerHTML = `<b>${name}</b><br>${desc}`;
+          });
+        });
+      }
+
+      guideNav.replaceChildren();
+      allChapters.forEach((chapter, idx) => {
+        if (chapter.group) {
+          const groupLabel = document.createElement('div');
+          groupLabel.className = 'guide-nav-group';
+          groupLabel.textContent = chapter.group;
+          guideNav.append(groupLabel);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.chapter = String(idx);
+        btn.textContent = chapter.title;
+        btn.addEventListener('click', () => showGuideChapter(idx));
+        guideNav.append(btn);
+      });
+      showGuideChapter(0);
+
+      guideButton.addEventListener('click', () => bassGuide.showModal());
+      document.querySelector('#closeGuide').addEventListener('click', () => bassGuide.close());
+      bassGuide.addEventListener('click', e => {
+        if (e.target === bassGuide) bassGuide.close();
+      });
+    })();
+  </script>
+
+  <script src="bassline_fx.js"></script>
+  <script src="alphatab/alphaTab.min.js"></script>
+  <script src="bassline_circle.js"></script>
+  <script src="bassline_drum.js"></script>
+  <script src="bassline_tools.js"></script>
+</body>
+</html>

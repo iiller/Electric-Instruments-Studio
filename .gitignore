@@ -1,0 +1,10 @@
+runtime/
+build/
+dist/
+*.spec
+WebView2Runtime/
+__pycache__/
+*.py[cod]
+backup_*/
+.DS_Store
+Thumbs.db

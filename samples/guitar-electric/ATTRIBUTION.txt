@@ -1,0 +1,12 @@
+Electric guitar recordings by Karoryfer, licensed under Creative Commons Attribution 3.0 (CC BY 3.0).
+https://www.karoryfer.com/karoryfer-samples
+https://creativecommons.org/licenses/by/3.0/
+
+MP3s distributed by Nicholaus P. Brosowsky's tonejs-instruments project.
+Source: https://github.com/nbrosowsky/tonejs-instruments/tree/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/samples/guitar-electric
+Credits: https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/sample-source-info.txt
+License: https://raw.githubusercontent.com/nbrosowsky/tonejs-instruments/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5/LICENSE.md
+
+Electric Guitar Studio bundles all 17 upstream MP3s unchanged. Notes outside
+the recorded pitches (including E5) use nearest-sample playback-rate shifting.
+Playback applies gain envelopes and a string-dependent tone filter.

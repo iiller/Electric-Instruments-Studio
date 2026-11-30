@@ -1,0 +1,106 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+function boot(allMissing = false) {
+  const sources = [], requests = [], envelopes = [];
+  let releaseLoading, firstClick;
+  const gate = new Promise(resolve => { releaseLoading = resolve; });
+  const param = () => ({
+    value: 0, events: [],
+    setValueAtTime(...args) { this.events.push(['set', ...args]); },
+    linearRampToValueAtTime(...args) { this.events.push(['ramp', ...args]); },
+    exponentialRampToValueAtTime(...args) { this.events.push(['exp', ...args]); },
+    cancelAndHoldAtTime(...args) { this.events.push(['hold', ...args]); }
+  });
+  const node = () => ({ connect(next) { return next; }, disconnect() { this.disconnected = true; } });
+  class AudioContext {
+    currentTime = 0;
+    state = 'suspended';
+    destination = node();
+    async resume() { this.state = 'running'; }
+    async decodeAudioData(url) {
+      if (url.endsWith('/C3.mp3')) throw Error('broken audio');
+      return { duration: 5, url };
+    }
+    createGain() { const gain = param(); envelopes.push(gain); return { ...node(), gain }; }
+    createBiquadFilter() { return { ...node(), frequency: param(), Q: param() }; }
+    createOscillator() { return this.createSource('synth'); }
+    createBufferSource() { return this.createSource('recording'); }
+    createSource(kind) {
+      const source = {
+        ...node(), kind, frequency: param(), playbackRate: param(),
+        start(...args) { this.started = args; }, stop(when) { this.end = when; }
+      };
+      sources.push(source);
+      return source;
+    }
+  }
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(require.resolve('../guitar_sampler.js'), 'utf8'), {
+    window, AudioContext,
+    document: { addEventListener(_event, fn) { firstClick = fn; } },
+    fetch: async url => {
+      requests.push(url);
+      await gate;
+      if (url.endsWith('/A2.mp3')) throw Error('network failure');
+      return { ok: !allMissing && !url.endsWith('/E2.mp3'), async arrayBuffer() { return url; } };
+    }
+  });
+  return { sampler: window.GuitarSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
+}
+
+(async () => {
+  const app = boot();
+  const { sampler, sources, requests } = app;
+  const play = (stringIndex, fret, midi, options) => sampler.playNote({
+    stringIndex, fret, midi, frequency: 440 * 2 ** ((midi - 69) / 12), duration: 0.85
+  }, options);
+  app.firstClick();
+  assert.equal(sampler.context.state, 'running');
+  assert.equal(new Set(requests).size, 17);
+  assert.equal(sampler.preload(), sampler.preload(), 'Preload is shared, not duplicated');
+  play(6, 0, 40);
+  assert.deepEqual(sources.map(s => s.kind), ['synth', 'synth'], 'Loading must use original synth immediately');
+  app.releaseLoading();
+  await sampler.preload();
+  assert.equal(requests.length, 17);
+  for (const midi of [40, 45, 48]) {
+    play(6, 0, midi);
+    assert.equal(sources.at(-1).kind, 'synth', 'Missing, failed fetch or failed decode must fall back');
+  }
+  sampler.context.currentTime = 0.1;
+  play(5, 0, 43);
+  const g = sources.at(-1);
+  assert.equal(g.kind, 'recording');
+  assert(g.buffer.url.endsWith('/Fs2.mp3'), 'G2 must select nearest F#2 sample');
+  assert.equal(g.playbackRate.value, 2 ** (1 / 12));
+  assert.equal(g.end, 0.95);
+  play(4, 0, 51, { when: 0.2, gainScale: 0.5 });
+  assert.equal(g.end, 0.95, 'Different strings must resonate');
+  const other = sources.at(-1);
+  play(5, 0, 43, { when: 0.3, gainScale: 0.4 });
+  assert.equal(g.end, 0.3 + 0.035, 'Same string must fade old voice');
+  assert.equal(other.end, 0.2 + 0.85);
+  assert(app.envelopes.some(p => p.events.some(e => e[0] === 'hold' && e[1] === 0.3)));
+  assert.deepEqual(sources.at(-1).started, [0.3, 0.024]);
+  for (const midi of [40, 41, 52, 64, 75, 76]) {
+    play(1, 0, midi);
+    assert(sources.at(-1).end > sampler.context.currentTime, 'E2-E5 playback must remain audible');
+  }
+  sampler.playNote({ midi: 69, frequency: 432, duration: 1 }, { gainScale: 0.5 });
+  assert(Math.abs(sources.at(-1).playbackRate.value - 432 / 440) < 1e-10, 'Honor A4 calibration');
+  const count = sources.length;
+  for (const note of [{ midi: NaN, frequency: 440 }, { midi: 69, frequency: 0 }, { midi: 69, frequency: 440, duration: -1 }]) sampler.playNote(note);
+  play(1, 0, 64, { when: NaN });
+  assert.equal(sources.length, count, 'Invalid inputs do not create nodes');
+  const offline = boot(true);
+  offline.releaseLoading();
+  await offline.sampler.preload();
+  await offline.sampler.unlock();
+  offline.sampler.playNote({ stringIndex: 6, fret: 0, midi: 40, frequency: 82.4 });
+  assert.deepEqual(offline.sources.map(s => s.kind), ['synth', 'synth']);
+  // Manifest and delivered assets must agree.
+  for (const url of requests) assert(fs.statSync(require.resolve('../' + url.slice(2))).size > 1000, url);
+  console.log('guitar_sampler.test.cjs: preload, nearest pitch, string muting and fallback passed');
+})().catch(error => { console.error(error); process.exitCode = 1; });
