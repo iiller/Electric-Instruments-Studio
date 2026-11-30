@@ -208,7 +208,7 @@
           lfo = context.createOscillator(),
           depth = context.createGain();
         filter.type = 'bandpass';
-        filter.frequency.value = 500;
+        filter.frequency.value = window.InstrumentProfile.wahFrequency;
         input.connect(dry).connect(output);
         input.connect(filter).connect(wet).connect(output);
         lfo.connect(depth).connect(filter.frequency);
@@ -543,7 +543,9 @@
   const presetSelect = rack.querySelector('#fxPresetSelect');
   const level = rack.querySelector('#fxLevel');
 
-  for (const category of categories) {
+  function renderLibrary() {
+    library.replaceChildren();
+    for (const category of categories) {
     const heading = document.createElement('h4');
     heading.className = 'fx-category';
     heading.textContent = category;
@@ -551,6 +553,7 @@
     for (const [type, effect] of Object.entries(effects).filter(([, item]) => item.category === category)) {
       const button = document.createElement('button');
       button.type = 'button';
+      button.dataset.effect = type;
       button.style.setProperty('--fx-color', effect.color);
       button.innerHTML = `<b>＋ ${effect.name}</b><small>${effect.kind}</small><small class="fx-use">${effect.description}</small>`;
       button.addEventListener('click', () => {
@@ -563,6 +566,8 @@
       });
       library.append(button);
     }
+  }
+
   }
 
   const save = () => {
@@ -948,7 +953,7 @@
       limiter.threshold.value = -2;
       limiter.ratio.value = 16;
       const outGain = ctx.createGain();
-      outGain.gain.value = 0.65;
+      outGain.gain.value = window.InstrumentProfile.auditionGain;
 
       const built = [];
       let cursor = inNode;
@@ -964,19 +969,9 @@
       }
       cursor.connect(limiter).connect(outGain).connect(ctx.destination);
 
-      // String, fret, MIDI, offset and duration for the E-minor riff.
-      const riff = [
-        [4, 0, 28, 0.0, 0.32],
-        [4, 0, 28, 0.36, 0.16],
-        [3, 0, 33, 0.56, 0.24],
-        [3, 2, 35, 0.84, 0.22],
-        [2, 0, 38, 1.1, 0.26],
-        [2, 2, 40, 1.4, 0.45]
-      ];
       const now = ctx.currentTime + 0.03;
-      riff.forEach(([stringIndex, fret, midi, offset, duration]) => {
-        stringIndex = window.InstrumentProfile.id === "guitar" ? [6,6,5,5,4,4][riff.findIndex(n => n[3] === offset)] : stringIndex;
-        midi = window.getInstrumentTuning().midis[stringIndex - 1] + fret;
+      window.InstrumentProfile.auditionRiff.forEach(([stringIndex, fret, offset, duration]) => {
+        const midi = window.getInstrumentTuning().midis[stringIndex - 1] + fret;
         const frequency = (window.basslineSettings?.a4 || 440) * Math.pow(2, (midi - 69) / 12);
         sampler.playNote({ stringIndex, fret, midi, frequency, duration }, { destination: inNode, when: now + offset });
       });
@@ -1126,6 +1121,7 @@
 
   function updateInstrumentRack() {
     configureEffects();
+    renderLibrary();
     auditionBtn.title = `用${window.InstrumentProfile.shortLabel} Riff 通过当前效果链试听`;
     rack.querySelector('h2').textContent = `实时${window.InstrumentProfile.shortLabel}效果器与 ${window.InstrumentProfile.cabinet} 箱头机架`;
     presetSelect.replaceChildren(new Option('套用风格音色链…', ''), ...Object.entries(tonePresets).map(([id, p]) => new Option(p.label, id)));

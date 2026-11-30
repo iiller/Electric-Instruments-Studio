@@ -63,6 +63,10 @@
 
   const stepCount = () => Math.max(1, Number(top.value) * Math.max(1, Number(sub.value)));
 
+  function saveDrum() {
+    window.StudioStorage.set('drum', JSON.stringify({ rows: drum.rows, volume: drum.volume, syncWithMetro: drum.syncWithMetro, preset: drum.preset }));
+  }
+
   function applyPattern(presetName = drum.preset) {
     drum.preset = presetName;
     const steps = stepCount();
@@ -267,6 +271,7 @@
   });
   window.addEventListener('pointerup', () => {
     paintState = null;
+    saveDrum();
   });
 
   playBtn.addEventListener('click', () => (drum.timer ? stop() : start()));
@@ -291,10 +296,12 @@
 
   volumeInput.addEventListener('input', () => {
     drum.volume = Number(volumeInput.value) / 100;
+    saveDrum();
   });
 
   syncCheckbox.addEventListener('change', () => {
     drum.syncWithMetro = syncCheckbox.checked;
+    saveDrum();
   });
 
   if (metroPlay) {
@@ -331,5 +338,18 @@
   );
 
   applyPattern('rock');
+  try {
+    const saved = JSON.parse(window.StudioStorage.get('drum') || 'null');
+    if (saved && ['rock', 'funk', 'disco', 'motown', 'blues', 'metal', 'half'].includes(saved.preset)) {
+      applyPattern(saved.preset);
+      if (voices.every(([id]) => Array.isArray(saved.rows?.[id]) && saved.rows[id].length === stepCount() && saved.rows[id].every(v => typeof v === 'boolean'))) drum.rows = saved.rows;
+      if (Number.isFinite(saved.volume)) drum.volume = Math.max(0, Math.min(1, saved.volume));
+      drum.syncWithMetro = saved.syncWithMetro === true;
+      presetSelect.value = drum.preset; volumeInput.value = Math.round(drum.volume * 100); syncCheckbox.checked = drum.syncWithMetro;
+    }
+  } catch {}
+  box.addEventListener('change', saveDrum);
+  box.addEventListener('click', event => { if (event.target.closest('#drumV2Reset, #drumV2Clear')) saveDrum(); });
+  window.addEventListener('studiobeforebackup', saveDrum);
   render();
 })();
