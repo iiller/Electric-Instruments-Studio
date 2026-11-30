@@ -207,7 +207,7 @@ const dispatchedEvents = [];
 const playedNotes = [];
 const windowObj = {
   basslineSettings: { accidental: 'sharp', a4: 440 },
-  BassSampleEngine: {
+  InstrumentSampleEngine: {
     context: {
       currentTime: 0,
       destination: {},
@@ -218,7 +218,7 @@ const windowObj = {
     async unlock() {},
     playNote(note) { playedNotes.push(note); }
   },
-  getBasslineTuning() {
+  getInstrumentTuning() {
     return { id: 'BEADG', names: ['G', 'D', 'A', 'E', 'B'], midis: [43, 38, 33, 28, 23] };
   },
   addEventListener(type, fn) {
@@ -244,6 +244,9 @@ class MutationObserver {
   observe() {}
 }
 
+vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_profiles.js'), 'utf8'), { window: windowObj });
+windowObj.InstrumentProfile = windowObj.InstrumentProfiles.bass;
+windowObj.StudioStorage = { get: k => localStorage.getItem(k), set: (k, v) => localStorage.setItem(k, v) };
 vm.runInNewContext(fs.readFileSync(require.resolve('../bassline_circle.js'), 'utf8'), {
   localStorage, window: windowObj,
   document,
@@ -405,7 +408,7 @@ assert.notEqual(Number(metroBpm.value), bpmBefore, 'Clicking BPM chip should cha
 console.log('bassline_circle.test.cjs: all assertions passed');
 
 // Saved custom progressions survive a new page context; malformed storage is safe.
-const savedKey = 'bassline.circle.state';
+const savedKey = 'circle.state';
 const saved = JSON.parse(storage.get(savedKey));
 assert(saved, 'Circle state must be persisted');
 const custom = { ...saved, progPreset: '', progSpecs: [{ d: 1 }, { d: 4, forceDom7: true }],
@@ -448,7 +451,7 @@ for (const selected of [false, true]) {
 // Stopping while AudioContext unlock is pending must cancel startup.
 const pending = boot();
 let resumeAudio;
-pending.windowObj.BassSampleEngine.unlock = () => new Promise(resolve => { resumeAudio = resolve; });
+pending.windowObj.InstrumentSampleEngine.unlock = () => new Promise(resolve => { resumeAudio = resolve; });
 const pendingPlay = pending.main.querySelector('#cofProgPlay');
 pendingPlay.click();
 assert.equal(pendingPlay.getAttribute('aria-pressed'), 'true');

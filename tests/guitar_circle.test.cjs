@@ -184,7 +184,7 @@ const windowObj = {
     plucks.push({ freq, duration, when, gainScale });
   },
   getGuitarAudioContext() { return { currentTime: 0 }; },
-  getGuitarTuning() {
+  getInstrumentTuning() {
     return { id: 'EADGBE', names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
   },
   addEventListener(type, fn) {
@@ -201,6 +201,9 @@ class CustomEvent { constructor(type, init = {}) { this.type = type; this.detail
 class Event { constructor(type) { this.type = type; } }
 class MutationObserver { observe() {} }
 
+vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_profiles.js'), 'utf8'), { window: windowObj });
+windowObj.InstrumentProfile = windowObj.InstrumentProfiles.guitar;
+windowObj.StudioStorage = { get: k => localStorage.getItem(k), set: (k, v) => localStorage.setItem(k, v) };
 vm.runInNewContext(fs.readFileSync(require.resolve('../bassline_circle.js'), 'utf8'), {
   localStorage, window: windowObj, document, CustomEvent, Event, MutationObserver,
   setTimeout, clearTimeout, setInterval, clearInterval
@@ -335,7 +338,7 @@ assert.notEqual(Number(metroBpm.value), bpmBefore);
 console.log('guitar_circle.test.cjs: all assertions passed');
 
 // Saved custom progressions survive a new page context; malformed storage is safe.
-const savedKey = 'guitar.circle.state';
+const savedKey = 'circle.state';
 const saved = JSON.parse(storage.get(savedKey));
 assert(saved, 'Circle state must be persisted');
 const custom = { ...saved, progPreset: '', progSpecs: [{ d: 1 }, { d: 4, forceDom7: true }],
@@ -378,7 +381,7 @@ for (const selected of [false, true]) {
 // With a sampler present, every style carries physical string metadata to it.
 const sampled = boot();
 const sampleNotes = [];
-sampled.windowObj.GuitarSampleEngine = {
+sampled.windowObj.InstrumentSampleEngine = {
   context: { currentTime: 0 }, async unlock() {},
   playNote(note, options) { sampleNotes.push({ note, options }); }
 };
@@ -386,6 +389,7 @@ const samplePanel = sampled.main.querySelector('.circle-fifths');
 for (const style of ['strum', 'arpeggio', 'power', 'shell']) {
   samplePanel.querySelector(`[data-style="${style}"]`).click();
   samplePanel.querySelector('#cofProgPlay').click();
+  await new Promise(setImmediate);
   const sent = sampleNotes.splice(0);
   assert(sent.length);
   sent.forEach(({ note, options }) => {

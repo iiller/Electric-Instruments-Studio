@@ -37,7 +37,7 @@
           <option value="funk">放克切分 Funk</option>
           <option value="disco">迪斯科八分 Disco</option>
           <option value="motown">摩城律动 Motown</option>
-          <option value="half">半速重拍 Half-Time</option>
+          <option value="blues">布鲁斯推进 Blues</option><option value="metal">双踩金属 Metal</option><option value="half">半速重拍 Half-Time</option>
         </select>
         <label title="开启后与上方节拍器同步启停">
           <input type="checkbox" id="drumV2Sync"> 联动节拍器
@@ -85,6 +85,14 @@
         drum.rows.hat[s] = subStep === 0 || (division >= 2 && subStep === Math.floor(division / 2));
         drum.rows.snare[s] = subStep === 0;
         drum.rows.kick[s] = (beat % 2 === 0 && subStep === 0) || (division >= 2 && beat % 2 === 1 && subStep === Math.floor(division / 2));
+      } else if (presetName === 'blues') {
+        drum.rows.hat[s] = subStep === 0 || (division >= 2 && subStep === division - 1);
+        drum.rows.kick[s] = beat % 2 === 0 && subStep === 0;
+        drum.rows.snare[s] = beat % 2 === 1 && subStep === 0;
+      } else if (presetName === 'metal') {
+        drum.rows.hat[s] = subStep === 0;
+        drum.rows.kick[s] = division <= 2 ? true : subStep % 2 === 0;
+        drum.rows.snare[s] = beat % 2 === 1 && subStep === 0;
       } else if (presetName === 'half') {
         drum.rows.hat[s] = subStep === 0;
         drum.rows.kick[s] = beat === 0 && subStep === 0;
@@ -218,7 +226,7 @@
   }
 
   async function start() {
-    drum.context ??= new AudioContext();
+    drum.context ??= window.createStudioAudioContext();
     await drum.context.resume();
     clearInterval(drum.timer);
     drum.step = 0;
@@ -265,6 +273,12 @@
 
   presetSelect.addEventListener('change', () => {
     if (presetSelect.value === 'funk' && Number(sub.value) < 2) {
+      sub.value = '4';
+      sub.dispatchEvent(new Event('change'));
+    } else if (presetSelect.value === 'blues' && Number(sub.value) !== 3) {
+      sub.value = '3';
+      sub.dispatchEvent(new Event('change'));
+    } else if (presetSelect.value === 'metal' && Number(sub.value) < 2) {
       sub.value = '4';
       sub.dispatchEvent(new Event('change'));
     } else if (presetSelect.value === 'disco' && Number(sub.value) < 2) {

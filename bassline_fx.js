@@ -139,13 +139,13 @@
           highmid = context.createBiquadFilter(),
           treble = context.createBiquadFilter();
         bass.type = 'lowshelf';
-        bass.frequency.value = 100;
+        bass.frequency.value = window.InstrumentProfile.fx.eq[0];
         lowmid.type = highmid.type = 'peaking';
-        lowmid.frequency.value = 400;
-        highmid.frequency.value = 1600;
+        lowmid.frequency.value = window.InstrumentProfile.fx.eq[1];
+        highmid.frequency.value = window.InstrumentProfile.fx.eq[2];
         lowmid.Q.value = highmid.Q.value = 0.8;
         treble.type = 'highshelf';
-        treble.frequency.value = 4500;
+        treble.frequency.value = window.InstrumentProfile.fx.eq[3];
         bass.connect(lowmid).connect(highmid).connect(treble);
         const update = () => {
           set(bass.gain, params.bass, context);
@@ -373,9 +373,9 @@
           cabLow = context.createBiquadFilter(),
           output = context.createGain();
         bass.type = 'lowshelf';
-        bass.frequency.value = 90;
+        bass.frequency.value = window.InstrumentProfile.fx.amp[0];
         mid.type = 'peaking';
-        mid.frequency.value = 700;
+        mid.frequency.value = window.InstrumentProfile.fx.amp[1];
         mid.Q.value = 0.85;
         treble.type = 'highshelf';
         treble.frequency.value = 3200;
@@ -383,9 +383,9 @@
         presence.frequency.value = 4300;
         presence.Q.value = 1.2;
         cabHigh.type = 'highpass';
-        cabHigh.frequency.value = 38;
+        cabHigh.frequency.value = window.InstrumentProfile.fx.amp[2];
         cabLow.type = 'lowpass';
-        cabLow.frequency.value = 6200;
+        cabLow.frequency.value = window.InstrumentProfile.fx.amp[3];
         cabLow.Q.value = 0.7;
         input.connect(pre).connect(shaper).connect(bass).connect(mid).connect(treble).connect(presence).connect(cabHigh).connect(cabLow).connect(output);
         const update = () => {
@@ -404,20 +404,7 @@
     }
   };
 
-  const effectHelp = {
-    gate: { category: '动态处理', description: '不演奏时压低底噪，让停顿更干净。', tip: 'Threshold 先从 -48 dB 开始；如果尾音被切断，就再调低。' },
-    compressor: { category: '动态处理', description: '缩小忽大忽小的音量差，让贝斯更稳。', tip: '先用 4:1；手感变闷时降低 Ratio 或放慢 Attack。' },
-    drive: { category: '失真染色', description: '增加温暖颗粒和存在感，适合摇滚与流行。', tip: 'Drive 从 20–35% 起步，并用 Level 对齐开关前后的音量。' },
-    fuzz: { category: '失真染色', description: '制造更粗、更炸的失真，适合重型或特殊段落。', tip: '先降低 Level 再加 Sustain，避免突然过响。' },
-    eq: { category: '均衡与滤波', description: '调整低频、低中频、高中频和高频的比例。', tip: '一次只动一段 2–3 dB；声音浑浊可略减 Low Mid。' },
-    autowah: { category: '均衡与滤波', description: '让滤波自动扫动，产生会“说话”的律动音色。', tip: 'Mix 先放在 40–60%，再按歌曲速度调整 Rate。' },
-    chorus: { category: '调制效果', description: '让声音更宽、更有水波感，适合抒情和无品贝斯。', tip: 'Mix 先用 20–30%，过多会让低频发虚。' },
-    phaser: { category: '调制效果', description: '产生旋转扫频感，适合放克和氛围段落。', tip: '慢 Rate 更自然；乐队合奏时 Mix 不宜太高。' },
-    tremolo: { category: '调制效果', description: '周期性改变音量，形成有节拍的抖动。', tip: '先把 Rate 对准歌曲拍速，再逐渐增加 Depth。' },
-    delay: { category: '空间效果', description: '加入重复回声，可增加空间和节奏层次。', tip: '贝斯常用短延迟和低 Mix，避免低频糊成一团。' },
-    reverb: { category: '空间效果', description: '模拟房间反射，让干声更有空间感。', tip: 'Mix 先从 10–20% 开始；Decay 越长越容易浑浊。' },
-    amp: { category: '箱头与箱体', description: '模拟贝斯箱头、前级染色与 4×10 箱体的频率响应。', tip: 'Gain 先用 3–4，Master 控制总音量；最后再微调 EQ。' }
-  };
+  const effectHelp = window.InstrumentProfile.effectHelp;
   for (const [type, help] of Object.entries(effectHelp)) Object.assign(effects[type], help);
   const categories = ['动态处理', '失真染色', '均衡与滤波', '调制效果', '空间效果', '箱头与箱体'];
 
@@ -433,57 +420,29 @@
 
   const normaliseChain = parsed =>
     (Array.isArray(parsed) ? parsed : [])
-      .filter(item => effects[item.type])
+      .slice(0, 128)
+      .filter(item => item && typeof item === 'object' && Object.hasOwn(effects, item.type))
       .map(item => {
         const slot = makeSlot(item.type);
         slot.id = String(item.id || slot.id);
         slot.enabled = item.enabled !== false;
         for (const [key, spec] of Object.entries(effects[item.type].controls)) {
-          slot.params[key] = Math.max(spec.min, Math.min(spec.max, Number(item.params?.[key] ?? spec.value)));
+          const value = Number(item.params?.[key] ?? spec.value);
+          slot.params[key] = Number.isFinite(value) ? Math.max(spec.min, Math.min(spec.max, value)) : spec.value;
         }
         return slot;
       });
 
-  const tonePresets = {
-    clean: {
-      label: '干净流行 DI',
-      items: [
-        ['gate', { threshold: -50 }],
-        ['compressor', { threshold: -22, ratio: 3.5, attack: 14 }],
-        ['eq', { bass: 1.5, lowmid: -1, highmid: 1.5, treble: 1 }],
-        ['amp', { gain: 2.8, bass: 1.5, mid: 0.5, treble: 1, master: 60 }]
-      ]
-    },
-    funk: {
-      label: '放克击勾 Slap',
-      items: [
-        ['gate', { threshold: -46 }],
-        ['compressor', { threshold: -26, ratio: 6, attack: 8 }],
-        ['autowah', { rate: 1.8, sweep: 1350, resonance: 6.5, mix: 45 }],
-        ['eq', { bass: 3, lowmid: -2.5, highmid: 2, treble: 3.5 }],
-        ['amp', { gain: 3.2, bass: 2.5, mid: -1.5, treble: 2.5, master: 58 }]
-      ]
-    },
-    rock: {
-      label: '复古电子管 SVT',
-      items: [
-        ['gate', { threshold: -48 }],
-        ['compressor', { threshold: -24, ratio: 4 }],
-        ['drive', { drive: 34, tone: 2400, level: 82 }],
-        ['amp', { gain: 5.2, bass: 2, mid: 2, treble: 0.5, presence: 1.5, master: 55 }]
-      ]
-    },
-    modern: {
-      label: '现代重型颗粒',
-      items: [
-        ['gate', { threshold: -44 }],
-        ['compressor', { threshold: -26, ratio: 5 }],
-        ['drive', { drive: 58, tone: 3100, level: 85 }],
-        ['eq', { bass: 2.5, lowmid: -2, highmid: 3.5, treble: 2 }],
-        ['amp', { gain: 4.8, bass: 2, mid: 1, treble: 2, presence: 2.5, master: 52 }]
-      ]
+  let tonePresets = window.InstrumentProfile.tonePresets;
+  function configureEffects() {
+    for (const [type, defaults] of Object.entries(window.InstrumentProfile.effectDefaults)) {
+      effects[type].name = defaults.name;
+      Object.assign(effects[type], window.InstrumentProfile.effectHelp[type]);
+      for (const [name, value] of Object.entries(defaults.values)) effects[type].controls[name].value = value;
     }
-  };
+    tonePresets = window.InstrumentProfile.tonePresets;
+  }
+  configureEffects();
 
   const state = {
     chain: [],
@@ -501,7 +460,7 @@
 
   let saved = null;
   try {
-    saved = localStorage.getItem('bassline.fx.live');
+    saved = window.StudioStorage.get('fx.live');
   } catch {}
   if (saved) {
     try {
@@ -509,7 +468,7 @@
     } catch {}
   }
   if (!state.chain.length) {
-    state.chain = [makeSlot('gate'), makeSlot('compressor'), makeSlot('amp')];
+    state.chain = window.InstrumentProfile.defaultChain.map(type => makeSlot(type));
   }
   state.selected = state.chain[0]?.id || '';
 
@@ -565,7 +524,7 @@
         <p class="fx-description">点击中间链路中的任意模块调节旋钮参数。</p>
       </aside>
     </div>
-    <div id="fxStatus" class="fx-status" role="status">效果链已自动保存至本机。开启实时监听后即可演奏试听。</div>
+    <span data-audio-latency aria-live="polite"></span><div id="fxStatus" class="fx-status" role="status">效果链已自动保存至本机。开启实时监听后即可演奏试听。</div>
   `;
 
   const anchor = document.querySelector('.practice-zone');
@@ -608,8 +567,8 @@
 
   const save = () => {
     try {
-      localStorage.setItem(
-        'bassline.fx.live',
+      window.StudioStorage.set(
+        'fx.live',
         JSON.stringify(state.chain.map(({ id, type, enabled, params }) => ({ id, type, enabled, params })))
       );
     } catch {
@@ -826,7 +785,7 @@
         <i class="slot-led"></i>
         ${
           effect.amp
-            ? '<div class="fx-slot-amp-knobs"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="amp-ports"><span>INPUT</span><span>CAB 4×10</span></div>'
+            ? `<div class="fx-slot-amp-knobs"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="amp-ports"><span>INPUT</span><span>CAB ${window.InstrumentProfile.cabinet}</span></div>`
             : ''
         }
         <div class="slot-buttons">
@@ -959,7 +918,8 @@
         }
       }
     }
-    output.connect(state.meter).connect(state.limiter).connect(state.master);
+    output.connect(state.meter); // Analysis sidechain never sits in the monitor path.
+    output.connect(state.limiter).connect(state.master);
     if (state.monitoring) state.master.connect(state.context.destination);
     renderInspector();
   }
@@ -980,7 +940,7 @@
 
   auditionBtn?.addEventListener('click', async () => {
     try {
-      const sampler = window.BassSampleEngine;
+      const sampler = window.InstrumentSampleEngine;
       await sampler.unlock();
       const ctx = sampler.context;
       const inNode = ctx.createGain();
@@ -1015,12 +975,14 @@
       ];
       const now = ctx.currentTime + 0.03;
       riff.forEach(([stringIndex, fret, midi, offset, duration]) => {
-        const frequency = 440 * Math.pow(2, (midi - 69) / 12);
+        stringIndex = window.InstrumentProfile.id === "guitar" ? [6,6,5,5,4,4][riff.findIndex(n => n[3] === offset)] : stringIndex;
+        midi = window.getInstrumentTuning().midis[stringIndex - 1] + fret;
+        const frequency = (window.basslineSettings?.a4 || 440) * Math.pow(2, (midi - 69) / 12);
         sampler.playNote({ stringIndex, fret, midi, frequency, duration }, { destination: inNode, when: now + offset });
       });
       status.textContent = state.bypass
-        ? '正在试听直通干声贝斯 Riff（效果链已旁通）…'
-        : `正在通过当前 ${state.chain.filter(s => s.enabled).length} 个生效模块试听贝斯 Riff…`;
+        ? '正在试听直通干声乐器 Riff（效果链已旁通）…'
+        : `正在通过当前 ${state.chain.filter(s => s.enabled).length} 个生效模块试听乐器 Riff…`;
       setTimeout(() => {
         built.forEach(rt => rt.dispose());
         try { inNode.disconnect(); limiter.disconnect(); outGain.disconnect(); } catch {}
@@ -1113,7 +1075,7 @@
     );
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
-    link.download = 'bassline-fx-preset.json';
+    link.download = 'electric-instruments-fx-preset.json';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     status.textContent = '效果链预设 JSON 已导出。';
@@ -1161,4 +1123,21 @@
 
   refreshInputs();
   render();
+
+  function updateInstrumentRack() {
+    configureEffects();
+    auditionBtn.title = `用${window.InstrumentProfile.shortLabel} Riff 通过当前效果链试听`;
+    rack.querySelector('h2').textContent = `实时${window.InstrumentProfile.shortLabel}效果器与 ${window.InstrumentProfile.cabinet} 箱头机架`;
+    presetSelect.replaceChildren(new Option('套用风格音色链…', ''), ...Object.entries(tonePresets).map(([id, p]) => new Option(p.label, id)));
+    state.chain.forEach(slot => slot.live?.dispose());
+    state.chain = [];
+    try { state.chain = normaliseChain(JSON.parse(window.StudioStorage.get('fx.live') || '[]')); } catch {}
+    if (window.StudioStorage.get('fx.live') === null) state.chain = window.InstrumentProfile.defaultChain.map(type => makeSlot(type));
+    state.selected = state.chain[0]?.id || '';
+    render(); rebuild();
+  }
+  window.addEventListener('studiobeforebackup', save);
+  window.addEventListener('instrumentwillchange', save);
+  window.addEventListener('instrumentchange', updateInstrumentRack);
+  updateInstrumentRack();
 })();

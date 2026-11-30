@@ -174,7 +174,7 @@
   const panelHost = practice.parentElement;
   const panelDefinitions = [
     ['workbench', document.querySelector('.workbench'), '节拍器与调音'],
-    ['fretboard', practice, '互动贝斯指板'],
+    ['fretboard', practice, '互动双乐器指板'],
     ['circle', document.querySelector('.circle-fifths'), '五度圈与顺阶和弦'],
     ['effects', document.querySelector('.studio-rack'), '实时效果器与箱头'],
     ['score', score, 'GTP / PDF 谱面']
@@ -187,7 +187,7 @@
     oledPure: false,
     scale: 100,
     compact: false,
-    defaultTuning: 'BEADG',
+    defaultTuning: window.InstrumentProfile.defaultTuning,
     accidental: 'sharp',
     fretSpan: 24,
     leftHanded: false,
@@ -214,7 +214,7 @@
 
   let preferences = { ...defaultPreferences };
   try {
-    const raw = JSON.parse(localStorage.getItem('bassline.ui.preferences') || '{}');
+    const raw = window.StudioStorage.preferences({ defaultTuning: window.InstrumentProfile.defaultTuning });
     preferences = {
       ...defaultPreferences,
       ...raw,
@@ -236,7 +236,7 @@
   settings.className = 'studio-settings';
   settings.innerHTML = `
     <div class="settings-head">
-      <h2>工作台偏好与乐器校准设置</h2>
+      <h2>工作台偏好 / 音频校准</h2>
       <button type="button" id="settingsClose">关闭</button>
     </div>
     <div class="settings-body">
@@ -382,6 +382,7 @@
         <div id="settingsOrder" class="settings-order"></div>
       </section>
 
+      <section class="settings-group"><h3>音频校准与低延迟</h3><p class="settings-hint">使用外置声卡 Hi-Z 输入、48 kHz 与设备支持的低缓冲（如 64–128 samples）；关闭 Windows 音频增强与空间音效，佩戴有线耳机。状态栏延迟为浏览器 baseLatency + outputLatency 估算，不含完整输入往返延迟；音高分析使用独立侧链。</p></section>
       <section class="settings-group">
         <h3>配置备份与迁移</h3>
         <p class="settings-hint">一键打包导出或恢复全部设置、节拍器参数与实时效果器链预设。</p>
@@ -442,7 +443,7 @@
 
   const savePreferences = () => {
     try {
-      localStorage.setItem('bassline.ui.preferences', JSON.stringify(preferences));
+      window.StudioStorage.savePreferences(preferences);
     } catch {}
   };
 
@@ -464,6 +465,7 @@
     const validTabs = [...document.querySelectorAll('.workspace-tab')];
     const targetTab = validTabs.find(t => t.dataset.view === view) || validTabs[0];
     activeWorkspace = targetTab?.dataset.view || 'all';
+    if (activeWorkspace === 'score') window.ensureStudioScore?.().catch(() => {});
     validTabs.forEach(btn => {
       const isCurrent = btn === targetTab;
       btn.classList.toggle('active', isCurrent);
@@ -512,7 +514,7 @@
       audioDeviceId: preferences.audioDeviceId || '',
       shortcuts: preferences.shortcuts !== false,
       visualFlash: preferences.visualFlash !== false,
-      defaultTuning: preferences.defaultTuning || 'BEADG'
+      defaultTuning: preferences.defaultTuning || window.InstrumentProfile.defaultTuning
     };
     window.dispatchEvent(new CustomEvent('basslinesettingschange', { detail: window.basslineSettings }));
   }
@@ -556,7 +558,7 @@
     syncRangeFill(scaleNode);
     scaleValue.textContent = `${preferences.scale}%`;
     compactNode.checked = Boolean(preferences.compact);
-    defaultTuningNode.value = preferences.defaultTuning || 'BEADG';
+    defaultTuningNode.value = preferences.defaultTuning || window.InstrumentProfile.defaultTuning;
     accidentalNode.value = preferences.accidental || 'sharp';
     fretSpanNode.value = String(preferences.fretSpan === 12 ? 12 : 24);
     leftHandedNode.checked = Boolean(preferences.leftHanded);
@@ -662,14 +664,14 @@
     ])
   ]);
   applyPreferences();
-  if (preferences.defaultTuning && preferences.defaultTuning !== 'BEADG') {
+  if (preferences.defaultTuning && preferences.defaultTuning !== window.InstrumentProfile.defaultTuning) {
     window.applyTuning?.(preferences.defaultTuning);
   }
   activateWorkspaceTab(activeWorkspace, false);
 
   // Sync saved default tuning & audio device automatically
   window.addEventListener('basslinetuningchange', e => {
-    if (e.detail?.id && preferences.defaultTuning !== e.detail.id) {
+    if (!window.instrumentChanging && e.detail?.id && preferences.defaultTuning !== e.detail.id) {
       preferences.defaultTuning = e.detail.id;
       defaultTuningNode.value = e.detail.id;
       savePreferences();
@@ -764,55 +766,26 @@
     })
   );
 
-  // Full Config Backup Export / Import
   $('#settingsExportAll').addEventListener('click', () => {
-    const bundle = {
-      app: 'Bassline Studio',
-      version: 2,
-      exportedAt: new Date().toISOString(),
-      preferences,
-      metronome: JSON.parse(localStorage.getItem('bassline.metronome') || 'null'),
-      fxLive: JSON.parse(localStorage.getItem('bassline.fx.live') || 'null')
-    };
-    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    savePreferences();
+    window.dispatchEvent(new Event('studiobeforebackup'));
+    const blob = new Blob([JSON.stringify(window.StudioStorage.export(), null, 2)], { type: 'application/json' });
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = 'bassline-studio-backup.json';
-    link.click();
+    link.href = URL.createObjectURL(blob); link.download = 'electric-instruments-studio-backup.json'; link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    settingsStatus.textContent = '已导出全部工作台配置与效果链备份。';
+    settingsStatus.textContent = '已导出全局偏好与两件乐器全部配置。';
   });
-
   const importCfgInput = $('#settingsImportFile');
   $('#settingsImportAll').addEventListener('click', () => importCfgInput.click());
   importCfgInput.addEventListener('change', async () => {
     try {
-      const parsed = JSON.parse(await importCfgInput.files[0].text());
-      if (!parsed || typeof parsed !== 'object' || !parsed.preferences) throw new Error('无效的配置文件格式');
-      preferences = {
-        ...defaultPreferences,
-        ...parsed.preferences,
-        theme: Object.hasOwn(themeAccentDefaults, parsed.preferences.theme)
-          ? parsed.preferences.theme : defaultPreferences.theme,
-        modules: { ...defaultPreferences.modules, ...(parsed.preferences.modules || {}) }
-      };
-      savePreferences();
-      if (parsed.metronome) localStorage.setItem('bassline.metronome', JSON.stringify(parsed.metronome));
-      if (parsed.fxLive) localStorage.setItem('bassline.fx.live', JSON.stringify(parsed.fxLive));
-      applyOrder([
-        ...new Set([
-          ...(preferences.order || []).filter(id => panelDefinitions.some(([panelId]) => panelId === id)),
-          ...defaultPreferences.order
-        ])
-      ]);
-      applyPreferences();
-      if (preferences.defaultTuning) window.applyTuning?.(preferences.defaultTuning);
-      settingsStatus.textContent = '配置已导入！刷新页面可立即应用导入的节拍器与效果器链预设。';
-    } catch (err) {
-      settingsStatus.textContent = `导入失败：${err.message}`;
-    } finally {
-      importCfgInput.value = '';
-    }
+      const file = importCfgInput.files[0];
+      if (!file) return;
+      if (file.size > 2 * 1024 * 1024) throw Error('配置文件超过 2 MB');
+      window.StudioStorage.import(JSON.parse(await file.text()));
+      location.reload();
+    } catch (error) { settingsStatus.textContent = `导入失败：${error.message}`; }
+    finally { importCfgInput.value = ''; }
   });
 
   $('#settingsReset').addEventListener('click', () => {
@@ -838,16 +811,21 @@
   const zoomGroup = score.querySelector('#gtpZoomGroup');
   const zoomLabel = score.querySelector('#gtpZoomLabel');
 
-  if (!window.alphaTab) {
-    status.textContent = 'AlphaTab 谱面引擎未加载，仅支持 PDF 预览。';
-  }
-
   let api = null;
   let scoreScale = 1.1;
   let loadedScore = null;
   let pdfUrl = '';
-
-  if (window.alphaTab) {
+  let alphaLoading;
+  function ensureAlphaTab() {
+    if (api) return Promise.resolve(api);
+    return alphaLoading ??= (async () => {
+      if (!window.alphaTab) await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'alphatab/alphaTab.min.js';
+        script.onload = resolve;
+        script.onerror = () => { script.remove(); reject(Error('本地 alphaTab 引擎加载失败，请检查 alphatab 目录')); };
+        document.head.append(script);
+      });
     api = new alphaTab.AlphaTabApi(paper, {
       core: { useWorkers: false, fontDirectory: 'alphatab/font/' },
       display: { scale: scoreScale, layoutMode: 'page', barsPerRow: 4, stretchForce: 0.85 }
@@ -858,19 +836,23 @@
       value.tracks.forEach((item, index) =>
         track.add(new Option(`${index + 1}. ${item.name || item.shortName || '未命名轨道'}`, index))
       );
-      const bassIdx = value.tracks.findIndex(t => /bass|贝斯|低音/i.test(`${t.name} ${t.shortName}`));
+      const pattern = window.InstrumentProfile.id === 'bass' ? /bass|贝斯|低音/i : /guitar|吉他|lead|rhythm|overdrive|dist/i;
+      const bassIdx = value.tracks.findIndex(t => pattern.test(`${t.name} ${t.shortName}`));
       if (bassIdx >= 0) {
         track.value = String(bassIdx);
         api.renderTracks([value.tracks[bassIdx]]);
       }
       track.hidden = value.tracks.length < 2;
       zoomGroup.hidden = false;
-      status.textContent = `已载入：${value.title || '曲谱'} · 共 ${value.tracks.length} 条轨道${bassIdx >= 0 ? '（已自动定位贝斯轨）' : ''}`;
+      status.textContent = `已载入：${value.title || '曲谱'} · 共 ${value.tracks.length} 条轨道${bassIdx >= 0 ? '（已自动定位当前乐器轨）' : ''}`;
     });
     api.error.on(error => {
       status.textContent = `读取失败：${error.message || error}`;
     });
+      return api;
+    })().catch(error => { alphaLoading = null; status.textContent = error.message; throw error; });
   }
+  window.ensureStudioScore = ensureAlphaTab;
 
   track.addEventListener('change', () => {
     if (loadedScore && api) api.renderTracks([loadedScore.tracks[Number(track.value)]]);
@@ -893,10 +875,10 @@
   const setNightScore = on => {
     paperWrap.classList.toggle('night-score', on);
     nightBtn?.setAttribute('aria-pressed', String(on));
-    try { localStorage.setItem('bassline.score.night', on ? '1' : '0'); } catch {}
+    try { window.StudioStorage.set('score.night', on ? '1' : '0'); } catch {}
   };
   try {
-    if (localStorage.getItem('bassline.score.night') === '1') setNightScore(true);
+    if (window.StudioStorage.get('score.night') === '1') setNightScore(true);
   } catch {}
   nightBtn?.addEventListener('click', () => setNightScore(!paperWrap.classList.contains('night-score')));
 
@@ -932,10 +914,7 @@
       status.textContent = `${selected.name} · PDF 谱面视图`;
       return;
     }
-    if (!api) {
-      status.textContent = '当前环境未加载 Guitar Pro 解析组件，请载入 PDF 文件。';
-      return;
-    }
+    try { await ensureAlphaTab(); } catch { return; }
     if (pdfUrl) {
       URL.revokeObjectURL(pdfUrl);
       pdfUrl = '';
@@ -968,4 +947,16 @@
       handleScoreFile(dropped);
     }
   });
+
+  function updateInstrumentPreferences() {
+    defaultPreferences.defaultTuning = window.InstrumentProfile.defaultTuning;
+    preferences = { ...defaultPreferences, ...window.StudioStorage.preferences({ defaultTuning: window.InstrumentProfile.defaultTuning }) };
+    defaultTuningNode.replaceChildren(...Object.entries(window.InstrumentProfile.tunings).map(([id, tuning]) => new Option(tuning.title, id)));
+    applyPreferences();
+    window.applyTuning?.(preferences.defaultTuning);
+  }
+  window.addEventListener('instrumentwillchange', savePreferences);
+  window.addEventListener('instrumentchange', updateInstrumentPreferences);
+  updateInstrumentPreferences();
+  if (activeWorkspace === 'score') ensureAlphaTab().catch(() => {});
 })();

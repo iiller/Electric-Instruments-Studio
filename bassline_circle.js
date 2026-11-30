@@ -1,4 +1,5 @@
 (() => {
+  const isGuitar = () => window.InstrumentProfile.id === "guitar";
   // ==========================================
   // 1. Canonical Music Theory & Circle Data
   // ==========================================
@@ -34,80 +35,9 @@
     return { pos, majorPc, minorPc, dimPc, sharpSig };
   });
 
-  const MODES = [
-    {
-      id: 'major',
-      short: 'Ionian',
-      label: '自然大调 Ionian',
-      offset: 0,
-      semitoneShift: 0,
-      isMinorFamily: false,
-      colorTag: '明亮稳定 · 流行/摇滚基石',
-      tip: '大三度 + 大七度框架，I–IV–V–vi 覆盖 80% 流行与摇滚低音线条。'
-    },
-    {
-      id: 'dorian',
-      short: 'Dorian',
-      label: '多利亚 Dorian',
-      offset: 1,
-      semitoneShift: 2,
-      isMinorFamily: true,
-      colorTag: '特色音 ♮6 · Funk/Fusion 黄金小调',
-      tip: '标志性的 i7 → IV7 穿梭律动，把 ♮6 与 ♭7 放在弱拍上最具弹性。'
-    },
-    {
-      id: 'phrygian',
-      short: 'Phrygian',
-      label: '弗里吉亚 Phrygian',
-      offset: 2,
-      semitoneShift: 4,
-      isMinorFamily: true,
-      colorTag: '特色音 ♭2 · 金属/弗拉门戈暗色',
-      tip: '紧贴主音上方半音的 ♭II 大和弦（♭2 → 1）是最具戏剧性的下行解决。'
-    },
-    {
-      id: 'lydian',
-      short: 'Lydian',
-      label: '利底亚 Lydian',
-      offset: 3,
-      semitoneShift: 5,
-      isMinorFamily: false,
-      colorTag: '特色音 ♯4 · 宽广漂浮色彩',
-      tip: '核心进行为 I → II7/II（大二度上行大三和弦），适合旋律型 Bassline。'
-    },
-    {
-      id: 'mixolydian',
-      short: 'Mixolydian',
-      label: '混合利底亚 Mixolydian',
-      offset: 4,
-      semitoneShift: 7,
-      isMinorFamily: false,
-      colorTag: '特色音 ♭7 · Blues/Groove 属七律动',
-      tip: 'I7 → ♭VII → IV 是经典摇滚与放克循环，♭7 到 1 的全音推入充满律动感。'
-    },
-    {
-      id: 'minor',
-      short: 'Aeolian',
-      label: '自然小调 Aeolian',
-      offset: 5,
-      semitoneShift: 9,
-      isMinorFamily: true,
-      colorTag: '抒情张力 · 摇滚/现代小调',
-      tip: '常用 i–♭VI–♭III–♭VII 或 i–iv–v 进行，适合厚重的低音根音推进。'
-    },
-    {
-      id: 'locrian',
-      short: 'Locrian',
-      label: '洛克里亚 Locrian',
-      offset: 6,
-      semitoneShift: 11,
-      isMinorFamily: true,
-      colorTag: '特色音 ♭5 · 半减七张力音阶',
-      tip: '主和弦为 m7♭5，缺少纯五度支撑，多用于极暗重型音乐或作为 ii° 经过和弦。'
-    }
-  ];
+  let MODES = window.InstrumentProfile.modes;
 
-  const MODE_BY_ID = Object.fromEntries(MODES.map(m => [m.id, m]));
+  let MODE_BY_ID = Object.fromEntries(MODES.map(m => [m.id, m]));
 
   const FUNC_META = {
     T: { code: 'T', name: '主功能', short: '稳定归属' },
@@ -116,6 +46,14 @@
   };
 
   const PROG_PRESETS = {
+    rock: {
+      id: 'rock',
+      label: '摇滚强力',
+      major: [{ d: 0 }, { d: 3 }, { d: 4 }, { d: 3 }],
+      minor: [{ d: 0 }, { d: 6 }, { d: 5 }, { d: 4, forceDom7: true }],
+      dorian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }],
+      mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }]
+    },
     pop: {
       id: 'pop',
       label: '流行经典',
@@ -591,8 +529,284 @@
     };
   }
 
+  const OPEN_GUITAR_CHORDS = {
+    '0:maj': [null, 3, 2, 0, 1, 0], '0:maj7': [null, 3, 2, 0, 0, 0],
+    '2:maj': [null, null, 0, 2, 3, 2], '2:7': [null, null, 0, 2, 1, 2],
+    '2:min': [null, null, 0, 2, 3, 1], '2:m7': [null, null, 0, 2, 1, 1],
+    '4:maj': [0, 2, 2, 1, 0, 0], '4:7': [0, 2, 0, 1, 0, 0],
+    '4:min': [0, 2, 2, 0, 0, 0], '4:m7': [0, 2, 0, 0, 0, 0],
+    '5:maj7': [null, null, 3, 2, 1, 0],
+    '7:maj': [3, 2, 0, 0, 0, 3], '7:7': [3, 2, 0, 0, 0, 1],
+    '9:maj': [null, 0, 2, 2, 2, 0], '9:7': [null, 0, 2, 0, 2, 0],
+    '9:min': [null, 0, 2, 2, 1, 0], '9:m7': [null, 0, 2, 0, 1, 0],
+    '11:7': [null, 2, 1, 2, 0, 2]
+  };
+
+  // Playable 6-string guitar chord voicing generator (supports EADGBE / DADGBE / Eb / D Standard)
+  function buildGuitarChordVoicing(chord, style = 'strum', tuningInput) {
+    const tuning = tuningInput || { names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
+    const midis = tuning.midis || [64, 59, 55, 50, 45, 40]; // idx 0 = high e (str 1), idx 5 = low E (str 6)
+
+    const standard = [64, 59, 55, 50, 45, 40].every((midi, i) => midis[i] === midi);
+    const fromFrets = frets => {
+      const notes = frets.flatMap((fret, i) => {
+        if (fret === null) return [];
+        const stringIndex = 6 - i;
+        const midi = midis[stringIndex - 1] + fret;
+        return [{ stringIndex, fret, midi, role: chord.intervalMap[SHARP_PCS[midi % 12]] || 'R' }];
+      });
+      return { bassString: notes[0].stringIndex, bassFret: notes[0].fret, notes };
+    };
+    if (standard && (style === 'strum' || style === 'arpeggio')) {
+      const frets = OPEN_GUITAR_CHORDS[`${chord.rootPc}:${chord.quality}`];
+      if (frets) return fromFrets(frets);
+    }
+    if (standard && chord.quality === 'm7♭5' && style !== 'power') {
+      // Movable jazz grips: 6th-string R-x-b7-b3-b5-x; 5th-string x-R-b5-b7-b3-x.
+      const r6 = (chord.rootPc - 4 + 12) % 12 || 12;
+      const r5 = (chord.rootPc - 9 + 12) % 12;
+      return fromFrets(r6 <= r5
+        ? [r6, null, r6, r6, r6 - 1, null]
+        : [null, r5, r5 + 1, r5, r5 + 1, null]);
+    }
+
+    // Pick lowest comfortable root on string 6 (idx 5) or string 5 (idx 4)
+    const root6 = ((chord.rootPc - (midis[5] % 12)) + 12) % 12;
+    const root5 = ((chord.rootPc - (midis[4] % 12)) + 12) % 12;
+    const useStr5 = root5 <= 7 && (root6 > 5 || root5 < root6);
+    const bassIdx = useStr5 ? 4 : 5;
+    const bassFret = useStr5 ? root5 : root6;
+    const bassMidi = midis[bassIdx] + bassFret;
+
+    const findStringFret = (strIdx, targetPc, minFret, maxFret) => {
+      const openPc = midis[strIdx] % 12;
+      let f = ((targetPc - openPc) + 12) % 12;
+      if (f < minFret) f += 12;
+      if (f > maxFret && f - 12 >= 0) f -= 12;
+      if (f < 0 || f > 15) return null;
+      return f;
+    };
+
+    const fifthPc = (chord.rootPc + chord.fifthInterval) % 12;
+    const thirdPc = (chord.rootPc + chord.thirdInterval) % 12;
+    const seventhPc = (chord.rootPc + chord.seventhInterval) % 12;
+    const hasSeventh = chord.tonesPc.length > 3;
+
+    const winMin = Math.max(0, bassFret - 1);
+    const winMax = Math.min(15, bassFret + 3);
+    const notes = [{ stringIndex: bassIdx + 1, fret: bassFret, midi: bassMidi, role: 'R' }];
+
+    if (style === 'power') {
+      const f5 = findStringFret(bassIdx - 1, fifthPc, winMin, winMax);
+      if (f5 !== null) notes.push({ stringIndex: bassIdx, fret: f5, midi: midis[bassIdx - 1] + f5, role: chord.fifthInterval === 6 ? '♭5' : '5' });
+      const f8 = findStringFret(bassIdx - 2, chord.rootPc, winMin, winMax);
+      if (f8 !== null) notes.push({ stringIndex: bassIdx - 1, fret: f8, midi: midis[bassIdx - 2] + f8, role: '8' });
+    } else if (style === 'shell') {
+      // Classic 3-note guitar shell voicing: Bass Root + 7th/6th + 3rd on middle strings
+      const sA = bassIdx === 5 ? 3 : 3;
+      const sB = bassIdx === 5 ? 2 : 2;
+      const pcA = hasSeventh ? seventhPc : fifthPc;
+      const roleA = hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : (chord.fifthInterval === 6 ? '♭5' : '5');
+      const fA = findStringFret(sA, pcA, winMin, winMax);
+      const fB = findStringFret(sB, thirdPc, winMin, winMax);
+      if (fA !== null) notes.push({ stringIndex: sA + 1, fret: fA, midi: midis[sA] + fA, role: roleA });
+      if (fB !== null) notes.push({ stringIndex: sB + 1, fret: fB, midi: midis[sB] + fB, role: chord.thirdInterval === 4 ? '3' : '♭3' });
+    } else {
+      // Full playable guitar voicing (4-5 strings) for Strum & Arpeggio
+      const targets = bassIdx === 5
+        ? [
+            [4, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5'],
+            [3, hasSeventh ? seventhPc : chord.rootPc, hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8'],
+            [2, thirdPc, chord.thirdInterval === 4 ? '3' : '♭3'],
+            [1, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5']
+          ]
+        : [
+            [3, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5'],
+            [2, hasSeventh ? seventhPc : chord.rootPc, hasSeventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8'],
+            [1, thirdPc, chord.thirdInterval === 4 ? '3' : '♭3'],
+            [0, fifthPc, chord.fifthInterval === 6 ? '♭5' : '5']
+          ];
+      targets.forEach(([sIdx, pc, role]) => {
+        const f = findStringFret(sIdx, pc, winMin, winMax + 1);
+        if (f !== null) notes.push({ stringIndex: sIdx + 1, fret: f, midi: midis[sIdx] + f, role });
+      });
+    }
+
+    // Sort low-to-high string order (str 6 -> str 1) for natural down-strum
+    notes.sort((a, b) => b.stringIndex - a.stringIndex);
+    return {
+      bassString: bassIdx + 1,
+      bassFret,
+      notes
+    };
+  }
+
+  function generateGuitarBars(ctx, barSpecs, style = 'strum', tuningInput) {
+    const tuning = tuningInput || { names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
+    const preferFlat = ctx.sigCount < 0 || ctx.preferFlat6;
+
+    return barSpecs.map((spec, barIdx) => {
+      const chord = resolveProgressionBar(ctx, spec);
+      const voicing = buildGuitarChordVoicing(chord, style, tuning);
+      const vNotes = voicing.notes;
+
+      let beats;
+      if (style === 'arpeggio') {
+        // 4-beat picked arpeggio cycling voicing strings low -> high
+        beats = Array.from({ length: 4 }, (_, beatIdx) => {
+          const picked = vNotes[beatIdx % vNotes.length];
+          return {
+            beatIndex: beatIdx,
+            notes: [picked],
+            label: formatPitchClass(picked.midi % 12, preferFlat ? 'flat' : 'sharp'),
+            role: picked.role
+          };
+        });
+      } else if (style === 'power') {
+        beats = [0, 1, 2, 3].map(beatIdx => ({
+          beatIndex: beatIdx,
+          notes: beatIdx % 2 === 0 ? vNotes : vNotes.slice(0, Math.min(2, vNotes.length)),
+          label: beatIdx % 2 === 0 ? `${chord.rootDisplay}5` : '闷音',
+          role: beatIdx % 2 === 0 ? '强拍' : '推进',
+          muted: beatIdx % 2 === 1
+        }));
+      } else if (style === 'shell') {
+        beats = [0, 1, 2, 3].map(beatIdx => ({
+          beatIndex: beatIdx,
+          notes: vNotes,
+          label: beatIdx === 0 || beatIdx === 2 ? chord.symbol : '切分',
+          role: beatIdx === 0 ? '落拍' : beatIdx === 2 ? '反拍' : '轻扫'
+        }));
+      } else {
+        // Strum pattern: Beat 1 full down, Beat 2 upper light, Beat 3 full down, Beat 4 crisp accent
+        const upper = vNotes.slice(Math.max(0, vNotes.length - 3));
+        beats = [
+          { beatIndex: 0, notes: vNotes, label: '↓ 全扫', role: '重拍' },
+          { beatIndex: 1, notes: upper, label: '↓ 高弦', role: '律动' },
+          { beatIndex: 2, notes: vNotes, label: '↓ 全扫', role: '次强' },
+          { beatIndex: 3, notes: upper, label: '↑ 回扫', role: '过渡', upstroke: true }
+        ];
+      }
+
+      return { barIndex: barIdx, chord, voicing, beats };
+    });
+  }
+
+  function mapGuitarBarsToTab(bars, style = 'strum', tuningInput) {
+    const tuning = tuningInput || { names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
+    const names = tuning.names || ['e', 'B', 'G', 'D', 'A', 'E'];
+
+    const headerSegments = bars.map(bar => ` ${bar.chord.symbol.padEnd(11, ' ')}`);
+    const header = `   |${headerSegments.join('|')}|`;
+
+    const lines = names.map((strName, strIdx) => {
+      const strNum = strIdx + 1;
+      const barCells = bars.map(bar => {
+        if (style === 'arpeggio') {
+          return bar.beats.map(beat => {
+            const hit = beat.notes.find(n => n.stringIndex === strNum);
+            if (!hit) return '---';
+            const fStr = String(hit.fret);
+            return fStr.length === 1 ? `-${fStr}-` : `${fStr}-`;
+          }).join('');
+        }
+        // Chordal styles: show chord voicing stacked on beats 1 and 3
+        const hit = bar.voicing.notes.find(n => n.stringIndex === strNum);
+        const cell = !hit ? '---' : (String(hit.fret).length === 1 ? `-${hit.fret}-` : `${hit.fret}-`);
+        return `${cell}---${cell}---`;
+      });
+      return `${strName.padEnd(2, ' ')} |${barCells.join('|')}|`;
+    });
+
+    return {
+      bars,
+      text: `${header}\n${lines.join('\n')}`
+    };
+  }
+
+  function getAudioContext() {
+    if (window.InstrumentSampleEngine) {
+      window.InstrumentSampleEngine.unlock().catch(() => {});
+      return window.InstrumentSampleEngine.context;
+    }
+    if (typeof window.getGuitarAudioContext === 'function') {
+      return window.getGuitarAudioContext();
+    }
+    return null;
+  }
+
+  function playGuitarNotes(notes, { duration = 0.85, when, strumGap = 0.022, upstroke = false, gainScale = 1 } = {}) {
+    if ((!window.InstrumentSampleEngine && typeof window.playGuitarPluck !== 'function') || !notes?.length) return;
+    const ordered = upstroke ? [...notes].reverse() : notes;
+    const perVoiceScale = Math.min(1, (1.15 / Math.sqrt(ordered.length)) * gainScale);
+    const ctxAudio = getAudioContext();
+    const baseTime = when ?? ctxAudio?.currentTime;
+    const play = (n, when) => {
+      if (window.InstrumentSampleEngine) window.InstrumentSampleEngine.playNote({ ...n, frequency: a4Freq(n.midi), duration }, { when, gainScale: perVoiceScale });
+      else window.playGuitarPluck(a4Freq(n.midi), duration, when, perVoiceScale);
+    };
+    ordered.forEach((n, idx) => {
+      if (baseTime !== undefined) {
+        play(n, baseTime + idx * strumGap);
+      } else {
+        const t = setTimeout(() => play(n, undefined), idx * strumGap * 1000);
+        state.activeTimers.add(t);
+      }
+    });
+  }
+
+  function auditionChord(chord, mode = 'strum') {
+    const voicing = buildGuitarChordVoicing(chord, mode === 'arpeggio' ? 'strum' : mode, getTuning());
+    if (mode === 'arpeggio') {
+      playGuitarNotes(voicing.notes, { duration: 0.72, strumGap: 0.14, gainScale: 0.95 });
+    } else {
+      playGuitarNotes(voicing.notes, { duration: 1.15, strumGap: 0.024, gainScale: 0.9 });
+    }
+  }
+
+  function renderTrebleClefStaff(ctx) {
+    staffSvg.replaceChildren();
+    // 5 staff lines: F5(16), D5(24), B4(32), G4(40), E4(48)
+    [16, 24, 32, 40, 48].forEach(y => {
+      staffSvg.append(svgEl('line', { x1: 8, y1: y, x2: 204, y2: y, class: 'cof-staff-line' }));
+    });
+    // Crisp vector Treble (G) Clef centered on G4 line (y=40)
+    const clefStem = svgEl('path', {
+      d: 'M 28 57 C 24 57, 22 54, 24 52 C 26 50, 29 52, 28 55 L 28 11 C 28 7, 34 7, 34 13 C 34 20, 21 27, 20 36 C 19 45, 28 49, 34 45 C 39 41, 38 33, 31 33 C 25 33, 24 39, 28 42',
+      class: 'cof-clef-stroke'
+    });
+    staffSvg.append(clefStem);
+
+    // Classical Treble Clef sharp/flat vertical coordinates
+    const sharpYs = [16, 28, 12, 24, 36, 20, 32];
+    const flatYs = [32, 20, 36, 24, 40, 28, 44];
+    const count = Math.abs(ctx.sigCount);
+    const isSharp = ctx.sigCount > 0;
+    const ys = isSharp ? sharpYs : flatYs;
+
+    for (let i = 0; i < count; i++) {
+      const x = 56 + i * 16;
+      const y = ys[i];
+      staffSvg.append(svgEl('text', {
+        x,
+        y: y + 5,
+        class: `cof-staff-acc ${isSharp ? 'sharp' : 'flat'}`,
+        'text-anchor': 'middle'
+      }, isSharp ? '♯' : '♭'));
+    }
+
+    if (ctx.sigCount === 0) {
+      staffSvg.append(svgEl('text', { x: 122, y: 36, class: 'cof-staff-empty', 'text-anchor': 'middle' }, '无升降号 · C / Am'));
+      sigTextNode.innerHTML = `<strong>调号：0 升降号</strong><small>母大调 ${ctx.parentMajorDisplay} · 全自然音</small>`;
+    } else {
+      const sym = isSharp ? '♯' : '♭';
+      sigTextNode.innerHTML = `<strong>调号：${count}${sym}（${ctx.accidentals.join(' ')}）</strong><small>同调号母大调 ${ctx.parentMajorDisplay} / ${ctx.relativeMinorDisplay}</small>`;
+    }
+  }
+
   // Export testable pure engine
-  window.BasslineCircleEngine = {
+  window.GuitarCircleEngine = window.BasslineCircleEngine = {
+    buildGuitarChordVoicing, generateGuitarBars, mapGuitarBarsToTab,
     SHARP_PCS,
     CIRCLE_POSITIONS,
     MODES,
@@ -834,6 +1048,7 @@
     progPreset: 'pop',
     progSpecs: [...PROG_PRESETS.pop.major],
     bassStyle: 'walking',
+    guitarStyle: 'strum',
     padEnabled: true,
     playing: false,
     playStep: 0,
@@ -843,18 +1058,26 @@
     activePadNodes: new Set()
   };
 
-  const storageKey = 'bassline.circle.state';
-  const savedFields = ['rootPc', 'modeId', 'progPreset', 'progSpecs', 'bassStyle',
+  const storageKey = 'circle.state';
+  const savedFields = ['rootPc', 'modeId', 'progPreset', 'progSpecs', 'bassStyle', 'guitarStyle',
     'seventh', 'rotateToTop', 'flat6', 'auditionOnClick', 'padEnabled'];
   let restoredState = false;
+  function restoreState() {
+    restoredState = false;
+    Object.assign(state, { rootPc: isGuitar() ? 4 : 0, modeId: isGuitar() ? 'minor' : 'major',
+      seventh: true, flat6: false, rotateToTop: false, auditionOnClick: true,
+      progPreset: 'pop', progSpecs: [...PROG_PRESETS.pop[isGuitar() ? 'minor' : 'major']],
+      bassStyle: 'walking', guitarStyle: 'strum', padEnabled: true, activeDegree: -1 });
+
   try {
-    const raw = JSON.parse(localStorage.getItem(storageKey));
+    const raw = JSON.parse(window.StudioStorage.get(storageKey));
     if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
       if (Number.isInteger(raw.rootPc) && raw.rootPc >= 0 && raw.rootPc < 12) state.rootPc = raw.rootPc;
       if (Object.hasOwn(MODE_BY_ID, raw.modeId)) state.modeId = raw.modeId;
       for (const field of ['seventh', 'rotateToTop', 'flat6', 'auditionOnClick', 'padEnabled']) {
         if (typeof raw[field] === 'boolean') state[field] = raw[field];
       }
+      if (['strum', 'arpeggio', 'power', 'shell'].includes(raw.guitarStyle)) state.guitarStyle = raw.guitarStyle;
       if (['root', 'root5', 'arpeggio', 'walking'].includes(raw.bassStyle)) state.bassStyle = raw.bassStyle;
       if (Array.isArray(raw.progSpecs) && raw.progSpecs.length <= 8 && raw.progSpecs.every(spec =>
         spec && typeof spec === 'object' && Number.isInteger(spec.d) && spec.d >= 0 && spec.d <= 6 &&
@@ -866,9 +1089,13 @@
     }
   } catch {} // Storage may be corrupt, disabled or full; defaults remain usable.
 
+  }
+  restoreState();
+
   function saveState() {
+    if (window.instrumentChanging) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(savedFields.map(field => [field, state[field]]))));
+      window.StudioStorage.set(storageKey, JSON.stringify(Object.fromEntries(savedFields.map(field => [field, state[field]]))));
     } catch {}
   }
 
@@ -876,10 +1103,7 @@
   // 3. Audio Helpers (Real Bass Samples + Soft Pad)
   // ==========================================
   function getTuning() {
-    if (typeof window.getBasslineTuning === 'function') {
-      return window.getBasslineTuning();
-    }
-    return { id: 'BEADG', names: ['G', 'D', 'A', 'E', 'B'], midis: [43, 38, 33, 28, 23] };
+    return window.getInstrumentTuning?.() || window.InstrumentProfile.tunings[window.InstrumentProfile.defaultTuning];
   }
 
   function a4Freq(midi) {
@@ -894,7 +1118,7 @@
   }
 
   function playBassMidi(midi, duration = 0.52, when) {
-    const engine = window.BassSampleEngine;
+    const engine = window.InstrumentSampleEngine;
     if (!engine?.playNote) return;
     engine.unlock?.().catch(() => {});
     const tuning = getTuning();
@@ -912,8 +1136,8 @@
   }
 
   function playChordPad(chord, duration = 1.6, when) {
-    const engine = window.BassSampleEngine;
-    const ctxAudio = engine?.context;
+    const engine = window.InstrumentSampleEngine;
+    const ctxAudio = engine?.context || (isGuitar() ? getAudioContext() : null);
     if (!ctxAudio) return;
     engine.unlock?.().catch(() => {});
     const start = Math.max(ctxAudio.currentTime, when ?? ctxAudio.currentTime);
@@ -956,7 +1180,7 @@
   }
 
   function auditionChordArpeggio(chord, playPad = false) {
-    const engine = window.BassSampleEngine;
+    const engine = window.InstrumentSampleEngine;
     engine?.unlock?.().catch(() => {});
     const tuning = getTuning();
     const rootMidi = chooseBassRootMidi(chord.rootPc, 33, tuning.midis);
@@ -979,7 +1203,7 @@
   }
 
   function auditionBar(bar) {
-    const engine = window.BassSampleEngine;
+    const engine = window.InstrumentSampleEngine;
     engine?.unlock?.().catch(() => {});
     const stepSec = 60 / currentBpm();
     const now = engine?.context?.currentTime;
@@ -1355,7 +1579,8 @@
       activeChordNode.replaceChildren();
     } else {
       activeChordNode.hidden = false;
-      const shapeHint = activeChord.thirdInterval === 4
+      const voicing = isGuitar() ? buildGuitarChordVoicing(activeChord, 'strum', getTuning()) : null;
+      const shapeHint = voicing ? `${voicing.bassString} 弦 ${voicing.bassFret} 品起手` : activeChord.thirdInterval === 4
         ? '大三度（高一弦 −1 品）+ 纯五度（高一弦 +2 品）'
         : activeChord.fifthInterval === 6
           ? '小三度（高一弦 −2 品）+ 减五度（高一弦 +1 品）'
@@ -1369,12 +1594,12 @@
         </div>
         <div class="cof-ac-actions">
           <button type="button" data-action="arp">🎸 琶音试听</button>
-          <button type="button" data-action="pad">🎹 和弦试听</button>
+          <button type="button" data-action="pad">🎹 和弦试听 / 扫弦</button>
           <button type="button" data-action="add">➕ 加入进行</button>
         </div>
       `;
-      activeChordNode.querySelector('[data-action="arp"]').addEventListener('click', () => auditionChordArpeggio(activeChord, false));
-      activeChordNode.querySelector('[data-action="pad"]').addEventListener('click', () => playChordPad(activeChord, 1.4));
+      activeChordNode.querySelector('[data-action="arp"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'arpeggio') : auditionChordArpeggio(activeChord, false));
+      activeChordNode.querySelector('[data-action="pad"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'strum') : playChordPad(activeChord, 1.4));
       activeChordNode.querySelector('[data-action="add"]').addEventListener('click', () => appendChordToProgression(activeChord.degreeIndex));
     }
   }
@@ -1394,11 +1619,11 @@
 
   function renderProgressionAndTab(ctx) {
     const tuning = getTuning();
-    const bars = generateBasslineBars(ctx, state.progSpecs, state.bassStyle, tuning);
-    const tabbed = mapNotesToBassTab(bars, tuning);
+    const bars = isGuitar() ? generateGuitarBars(ctx, state.progSpecs, state.guitarStyle, tuning) : generateBasslineBars(ctx, state.progSpecs, state.bassStyle, tuning);
+    const tabbed = isGuitar() ? mapGuitarBarsToTab(bars, state.guitarStyle, tuning) : mapNotesToBassTab(bars, tuning);
     state.generatedBars = tabbed.bars;
 
-    tabTitleNode.textContent = `实时贝斯 TAB（${tuning.names.slice().reverse().join('')}）`;
+    tabTitleNode.textContent = `实时${window.InstrumentProfile.shortLabel} TAB（${tuning.names.slice().reverse().join('')}）`;
     bpmBadge.textContent = `${currentBpm()} BPM`;
 
     progBarsNode.replaceChildren();
@@ -1444,15 +1669,15 @@
       bar.beats.forEach((beat, beatIdx) => {
         const isCurrentBeat = state.playing && state.playStep === barIdx * 4 + beatIdx;
         const pill = document.createElement('span');
-        pill.className = `cof-beat-pill${beat.isApproach ? ' is-approach' : ''}${isCurrentBeat ? ' is-now' : ''}`;
-        pill.innerHTML = `<b>${beat.shortName}</b><small>${beat.role}</small>`;
-        pill.title = `${beat.noteName} · ${beat.stringIndex}弦${beat.fret}品（${beat.role}）`;
+        pill.className = `cof-beat-pill${(beat.isApproach || beat.upstroke) ? ' is-approach' : ''}${isCurrentBeat ? ' is-now' : ''}`;
+        pill.innerHTML = `<b>${beat.shortName || beat.label}</b><small>${beat.role}</small>`;
+        pill.title = `${beat.noteName || beat.label} · ${beat.stringIndex}弦${beat.fret}品（${beat.role}）`;
         beatsRow.append(pill);
       });
 
       card.addEventListener('click', () => {
         selectDiatonicChord(bar.chord.degreeIndex, { audition: false });
-        auditionBar(bar);
+        if (isGuitar()) auditionChord(bar.chord, state.guitarStyle); else auditionBar(bar);
       });
 
       card.append(head, beatsRow);
@@ -1467,7 +1692,7 @@
     auditionBtn.setAttribute('aria-pressed', String(state.auditionOnClick));
     auditionBtn.textContent = state.auditionOnClick ? '🔊 点击试听' : '🔇 静音浏览';
     panel.querySelectorAll('[data-seventh]').forEach(btn => btn.setAttribute('aria-pressed', String((btn.dataset.seventh === '1') === state.seventh)));
-    styleGroup.querySelectorAll('[data-style]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.style === state.bassStyle)));
+    styleGroup.querySelectorAll('[data-style]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.style === (isGuitar() ? state.guitarStyle : state.bassStyle))));
     rotateModeBtn.setAttribute('aria-pressed', String(state.rotateToTop));
     rotateModeBtn.textContent = state.rotateToTop ? '🎯 主调置顶' : '🧭 C 置顶';
     padToggle.checked = state.padEnabled;
@@ -1481,7 +1706,7 @@
     renderChords(ctx);
     renderPresets();
     renderProgressionAndTab(ctx);
-    renderBassClefStaff(ctx);
+    if (isGuitar()) renderTrebleClefStaff(ctx); else renderBassClefStaff(ctx);
     renderWheel(ctx);
 
     if (syncBoard) syncToFretboard(ctx);
@@ -1514,7 +1739,7 @@
         label: `${chord.symbol}（${chord.roman}）`
       }
     }));
-    if (audition) auditionChordArpeggio(chord, false);
+    if (audition) { if (isGuitar()) auditionChord(chord, 'strum'); else auditionChordArpeggio(chord, false); }
   }
 
   function setKeyAndMode(rootInput, modeInput = state.modeId, { audition = false, syncBoard = true } = {}) {
@@ -1530,6 +1755,7 @@
     renderAll(syncBoard);
     if (audition && state.auditionOnClick) {
       const ctx = currentContext();
+      if (isGuitar()) { auditionChord(ctx.chords[0], 'strum'); return; }
       const rootMidi = chooseBassRootMidi(ctx.rootPc, 33, getTuning().midis);
       playBassMidi(rootMidi, 0.65);
     }
@@ -1611,8 +1837,8 @@
   }
 
   function scheduleProgression() {
-    const engine = window.BassSampleEngine;
-    const ctxAudio = engine?.context;
+    const engine = window.InstrumentSampleEngine;
+    const ctxAudio = engine?.context || (isGuitar() ? getAudioContext() : null);
     const bars = state.generatedBars || [];
     const totalSteps = bars.length * 4;
     if (!ctxAudio || !totalSteps) {
@@ -1629,9 +1855,15 @@
       const beat = bar?.beats[beatIdx];
 
       if (beat) {
-        playBassMidi(beat.midi, stepSec * 0.9, state.playNextTime);
-        if (beatIdx === 0 && state.padEnabled) {
-          playChordPad(bar.chord, stepSec * 3.85, state.playNextTime);
+        if (isGuitar()) {
+          playGuitarNotes(beat.notes, {
+            duration: stepSec * (state.guitarStyle === 'arpeggio' ? 1.15 : beat.muted ? 0.35 : 0.92),
+            when: state.playNextTime, strumGap: state.guitarStyle === 'arpeggio' ? 0 : 0.02,
+            upstroke: Boolean(beat.upstroke), gainScale: beat.muted ? 0.55 : 0.9
+          });
+        } else {
+          playBassMidi(beat.midi, stepSec * 0.9, state.playNextTime);
+          if (beatIdx === 0 && state.padEnabled) playChordPad(bar.chord, stepSec * 3.85, state.playNextTime);
         }
         const delayMs = Math.max(0, (state.playNextTime - ctxAudio.currentTime) * 1000);
         const timerId = setTimeout(() => {
@@ -1649,10 +1881,10 @@
   async function startProgression() {
     if (state.playing) return;
     const ctx = currentContext();
-    const bars = generateBasslineBars(ctx, state.progSpecs, state.bassStyle, getTuning());
+    const bars = isGuitar() ? generateGuitarBars(ctx, state.progSpecs, state.guitarStyle, getTuning()) : generateBasslineBars(ctx, state.progSpecs, state.bassStyle, getTuning());
     if (!bars.length) return;
-    state.generatedBars = mapNotesToBassTab(bars, getTuning()).bars;
-    const engine = window.BassSampleEngine;
+    state.generatedBars = isGuitar() ? mapGuitarBarsToTab(bars, state.guitarStyle, getTuning()).bars : mapNotesToBassTab(bars, getTuning()).bars;
+    const engine = window.InstrumentSampleEngine;
     state.playbackDegree = state.activeDegree;
     state.playing = true;
     const session = state.playSession = (state.playSession || 0) + 1;
@@ -1660,7 +1892,7 @@
     progPlayBtn.textContent = '■ 停止走线';
     if (engine?.unlock) await engine.unlock().catch(() => {});
     if (!state.playing || state.playSession !== session) return;
-    const audioCtx = engine?.context;
+    const audioCtx = engine?.context || (isGuitar() ? getAudioContext() : null);
     if (!audioCtx) { stopProgression(); return; }
     state.playStep = 0;
     state.playNextTime = audioCtx.currentTime + 0.05;
@@ -1757,14 +1989,11 @@
 
   clearChordBtn.addEventListener('click', clearSelectedChord);
 
-  styleGroup.querySelectorAll('[data-style]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      stopProgression();
-      state.bassStyle = btn.dataset.style || 'walking';
-      styleGroup.querySelectorAll('[data-style]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      renderAll(false);
-    });
-  });
+  function bindStyleButtons() { styleGroup.querySelectorAll('[data-style]').forEach(btn => btn.addEventListener('click', () => {
+    stopProgression();
+    state[isGuitar() ? 'guitarStyle' : 'bassStyle'] = btn.dataset.style;
+    renderAll(false);
+  })); }
 
   padToggle.addEventListener('change', () => {
     state.padEnabled = padToggle.checked;
@@ -1829,7 +2058,7 @@
   window.addEventListener('basslinechordaudition', () => {
     const ctx = currentContext();
     const chord = state.activeDegree >= 0 ? ctx.chords[state.activeDegree] : null;
-    if (chord) auditionChordArpeggio(chord, false);
+    if (chord) { if (isGuitar()) auditionChord(chord, 'strum'); else auditionChordArpeggio(chord, false); }
   });
 
   window.addEventListener('basslinetuningchange', () => renderAll(false));
@@ -1850,6 +2079,27 @@
     if (document.hidden && state.playing) stopProgression();
   });
 
+
+  function updateProfileUI() {
+    MODES = window.InstrumentProfile.modes;
+    MODE_BY_ID = Object.fromEntries(MODES.map(mode => [mode.id, mode]));
+    window.BasslineCircleEngine.MODES = MODES;
+    panel.querySelector('h2').textContent = `五度圈与${window.InstrumentProfile.shortLabel}和声工作台`;
+    panel.querySelector('.cof-prog-head').querySelector('strong').textContent = isGuitar() ? '吉他和弦进行与扫弦 / 琶音实验室' : 'Bassline 进行与 Walking Bass 实验室';
+    styleGroup.innerHTML = window.InstrumentProfile.progressionStyles;
+    panel.querySelector('.cof-guide').innerHTML = window.InstrumentProfile.circleGuide;
+    padToggle.parentElement.hidden = isGuitar();
+    staffSvg.setAttribute('aria-label', isGuitar() ? '高音谱号调号五线谱' : '低音谱号调号五线谱');
+    panel.querySelector('.card-subtitle').textContent = isGuitar() ? '七大教会调式 · 高音谱号调号 · 和弦指型 · 扫弦 / 琶音 / 强力 / 壳式和弦' : '七大教会调式 · 低音谱号调号 · 和声功能映射 · Walking Bass 走线生成';
+    panel.querySelector('#cofTabHint').textContent = isGuitar() ? '播放时同步高亮六弦指板的和弦内音' : 'Beat 4 橙标 = 半音趋近音（Chromatic Approach）';
+    bindStyleButtons();
+  }
+  window.addEventListener('instrumentwillchange', () => { stopProgression(); saveState(); });
+  window.addEventListener('instrumentchange', () => { restoreState(); updateProfileUI(); renderAll(true); });
+  updateProfileUI();
+  window.getStudioCircleState = () => JSON.parse(JSON.stringify(Object.fromEntries(savedFields.map(name => [name, state[name]]))));
+
+  window.addEventListener('studiobeforebackup', saveState);
   // Initial sync from current fretboard selects
   if (restoredState) renderAll(true);
   else setKeyAndMode(keySelect?.value || 'C', modeSelect?.value || 'major', { audition: false, syncBoard: false });

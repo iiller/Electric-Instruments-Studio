@@ -37,7 +37,11 @@ function boot(allMissing = false) {
     }
   }
   const window = {};
-  vm.runInNewContext(fs.readFileSync(require.resolve('../guitar_sampler.js'), 'utf8'), {
+  vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_profiles.js'), 'utf8'), { window });
+window.InstrumentProfile = window.InstrumentProfiles.guitar;
+window.createStudioAudioContext = () => new AudioContext({ latencyHint: 'interactive' });
+window.addEventListener = () => {};
+vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 'utf8'), {
     window, AudioContext,
     document: { addEventListener(_event, fn) { firstClick = fn; } },
     fetch: async url => {
@@ -47,7 +51,7 @@ function boot(allMissing = false) {
       return { ok: !allMissing && !url.endsWith('/E2.mp3'), async arrayBuffer() { return url; } };
     }
   });
-  return { sampler: window.GuitarSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
+  return { sampler: window.InstrumentSampleEngine, sources, requests, envelopes, releaseLoading, firstClick };
 }
 
 (async () => {

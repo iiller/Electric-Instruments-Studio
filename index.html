@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bassline Studio · 贝斯练习与乐理工作台</title>
+  <title>Electric Instruments Studio · 双乐器工作台</title>
   <link rel="icon" href="bassline-studio-icon.png" type="image/png">
   <link rel="stylesheet" href="studio-redesign.css?v=12">
   <script src="vendor/studio_ui_kit.js"></script>
@@ -16,7 +16,7 @@
         <div class="brand-identity" title="实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看">
           <img src="bassline-studio-icon.png" alt="Bassline Studio" class="brand-logo">
           <div>
-            <div class="brand-name">Bassline Studio</div>
+            <div class="brand-name">Electric Instruments Studio</div>
             <div class="brand-tag">实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看</div>
           </div>
         </div>
@@ -29,6 +29,7 @@
             <i class="dot"></i>
             <span id="audioPillText">未收音</span>
           </button>
+          <label class="instrument-switch">当前乐器 <select id="instrumentMode" aria-label="切换乐器（Alt+I）"><option value="bass">电贝斯（Bass）</option><option value="guitar">电吉他（Guitar）</option></select></label>
           <h1 id="title" class="clickable-pill" role="button" tabindex="0" title="点击快速切换常用贝斯调弦">5 弦 Low-B · BEADG</h1>
         </div>
       </div>
@@ -197,7 +198,7 @@
 
           <div class="mic-status-bar">
             <span id="pitchStatus" class="mic-status">未收音 · 支持声卡 DI 直入或麦克风拾音</span>
-            <meter id="micLevelMeter" class="mic-level-meter" min="0" max="0.35" value="0" title="实时输入电平"></meter>
+            <span data-audio-latency aria-live="polite"></span><meter id="micLevelMeter" class="mic-level-meter" min="0" max="0.35" value="0" title="实时输入电平"></meter>
           </div>
         </div>
       </section>
@@ -304,7 +305,10 @@
     </dialog>
   </main>
 
-  <script src="bassline_sampler.js"></script>
+  <script src="instrument_profiles.js"></script>
+  <script src="studio_state.js"></script>
+  <script src="studio_audio.js"></script>
+  <script src="instrument_sampler.js"></script>
   <script>
     (() => {
       // ==========================================
@@ -328,42 +332,13 @@
       const solfege = ['Do', 'Di', 'Re', 'Ri', 'Mi', 'Fa', 'Fi', 'Sol', 'Si', 'La', 'Li', 'Ti'];
       const intervalShort = ['1', '♭2', '2', '♭3', '3', '4', '♯4', '5', '♭6', '6', '♭7', '7'];
 
-      const tunings = {
-        EADG: {
-          names: ['G', 'D', 'A', 'E'],
-          indices: [7, 2, 9, 4],
-          freqs: [98.0, 73.42, 55.0, 41.2],
-          title: '4 弦标准 · EADG',
-          toggle: '切换为五弦 Low-B'
-        },
-        BEADG: {
-          names: ['G', 'D', 'A', 'E', 'B'],
-          indices: [7, 2, 9, 4, 11],
-          freqs: [98.0, 73.42, 55.0, 41.2, 30.87],
-          title: '5 弦 Low-B · BEADG',
-          toggle: '切换为四弦 EADG'
-        },
-        DADG: {
-          names: ['G', 'D', 'A', 'D'],
-          indices: [7, 2, 9, 2],
-          freqs: [98.0, 73.42, 55.0, 36.71],
-          title: '4 弦 Drop D · DADG',
-          toggle: '切换为五弦 Low-B'
-        },
-        DGCF: {
-          names: ['F', 'C', 'G', 'D'],
-          indices: [5, 0, 7, 2],
-          freqs: [87.31, 65.41, 49.0, 36.71],
-          title: '4 弦降全音 · DGCF',
-          toggle: '切换为五弦 Low-B'
-        }
-      };
-
-      let currentTuningId = 'BEADG';
-      let stringCount = 5;
-      let openNoteIndex = [...tunings.BEADG.indices];
-      let openFreqs = [...tunings.BEADG.freqs];
-      let stringNames = [...tunings.BEADG.names];
+      let profile = window.InstrumentProfile;
+      let tunings = profile.tunings;
+      let currentTuningId = profile.defaultTuning;
+      let stringCount = tunings[currentTuningId].names.length;
+      let openNoteIndex = [...tunings[currentTuningId].indices];
+      let openFreqs = [...tunings[currentTuningId].freqs];
+      let stringNames = [...tunings[currentTuningId].names];
 
       let soundOnClick = true;
 
@@ -438,13 +413,13 @@
       const titleNode = document.querySelector('#title');
 
       const LOGICAL_W = 1180;
-      const LOGICAL_H = 350;
+      let LOGICAL_H = profile.boardHeight;
       const openColX = 58;
       const nutX = 96;
       const boardEnd = 1152;
-      const boardTop = 52;
-      const boardBottom = 292;
-      const frets = 24;
+      let boardTop = profile.boardTop;
+      let boardBottom = profile.boardBottom;
+      const frets = profile.frets;
       const fretGap = (boardEnd - nutX) / frets;
 
       let stringGap = (boardBottom - boardTop) / (stringCount - 1);
@@ -826,9 +801,9 @@
 
         if (triggerSound && soundOnClick) {
           if (intervalActive && intervalStart && intervalStart.pluck.stringIndex !== string) {
-            window.BassSampleEngine.playNote(intervalStart.pluck);
+            window.InstrumentSampleEngine.playNote(intervalStart.pluck);
           }
-          window.BassSampleEngine.playNote(pluck);
+          window.InstrumentSampleEngine.playNote(pluck);
         }
 
         if (intervalActive) {
@@ -1050,7 +1025,7 @@
         window.dispatchEvent(new CustomEvent('basslinetuningchange', { detail: { id: preset, names: stringNames, freqs: openFreqs } }));
       };
 
-      window.getBasslineTuning = () => ({
+      window.getInstrumentTuning = () => ({
         id: currentTuningId,
         names: [...stringNames],
         indices: [...openNoteIndex],
@@ -1058,8 +1033,11 @@
         midis: openFreqs.map(f => Math.round(69 + 12 * Math.log2(f / 440)))
       });
 
+      window.getBasslineTuning = window.getGuitarTuning = window.getInstrumentTuning;
+
       toggleStrings.addEventListener('click', () => {
-        window.applyTuning(stringCount === 5 ? 'EADG' : 'BEADG');
+        const ids = Object.keys(tunings);
+        window.applyTuning(ids[(ids.indexOf(currentTuningId) + 1) % ids.length]);
       });
 
       renderScale();
@@ -1094,13 +1072,6 @@
       let stringMode = false;
       let refOscNode = null;
 
-      const presetMeta = [
-        ['EADG', '标准 4 弦', 'G · D · A · E'],
-        ['BEADG', '标准 5 弦 Low-B', 'G · D · A · E · B'],
-        ['DADG', 'Drop D 摇滚', 'G · D · A · D'],
-        ['DGCF', 'D Standard 降全音', 'F · C · G · D']
-      ];
-
       function rebuildTunerStrings(names = stringNames) {
         const prev = tunerString.value;
         const ratio = a4Ratio();
@@ -1112,7 +1083,11 @@
         window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
       }
 
-      presetMeta.forEach(([id, label, strDesc]) => {
+      function renderTuningCards() {
+        tuningCards.replaceChildren();
+        Object.entries(tunings).forEach(([id, tuning]) => {
+          const label = tuning.title;
+          const strDesc = tuning.names.join(' · ');
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'tuning-card';
@@ -1122,6 +1097,8 @@
         card.addEventListener('click', () => window.applyTuning(id));
         tuningCards.append(card);
       });
+      }
+      renderTuningCards();
       rebuildTunerStrings();
 
       document.querySelectorAll('.tuner-mode [data-mode]').forEach(btn => {
@@ -1158,7 +1135,7 @@
       function startRefTone() {
         const idx = Math.max(0, Math.min(openFreqs.length - 1, (Number(tunerString.value) || 1) - 1));
         const freq = openFreqs[idx] * a4Ratio();
-        const ctxAudio = window.BassSampleEngine.context;
+        const ctxAudio = window.InstrumentSampleEngine.context;
         const osc1 = ctxAudio.createOscillator();
         const osc2 = ctxAudio.createOscillator();
         const filter = ctxAudio.createBiquadFilter();
@@ -1193,8 +1170,8 @@
         for (const value of buffer) energy += value * value;
         const level = Math.sqrt(energy / buffer.length);
         if (level < 0.0025) return [0, 0, level];
-        const minLag = Math.max(2, Math.floor(sampleRate / 520));
-        const maxLag = Math.min(buffer.length - 2, Math.floor(sampleRate / 26));
+        const minLag = Math.max(2, Math.floor(sampleRate / profile.maxFrequency));
+        const maxLag = Math.min(buffer.length - 2, Math.floor(sampleRate / profile.minFrequency));
         let bestLag = 0;
         let best = -1;
         for (let lag = minLag; lag <= maxLag; lag++) {
@@ -1249,7 +1226,7 @@
               [frequency, clarity] = fallbackPitch(buffer, audioContext.sampleRate);
             }
 
-            const matches = clarity > 0.68 && frequency >= 26 && frequency <= 520 ? matchingPositions(frequency) : [];
+            const matches = clarity > 0.68 && frequency >= profile.minFrequency && frequency <= profile.maxFrequency ? matchingPositions(frequency) : [];
             if (matches.length) {
               const a4 = getSettings().a4 || 440;
               const tol = getSettings().tunerTolerance || 5;
@@ -1317,7 +1294,7 @@
               autoGainControl: false
             }
           });
-          audioContext = new AudioContext();
+          audioContext = window.createStudioAudioContext();
           if (audioContext.state === 'suspended') await audioContext.resume();
           analyser = audioContext.createAnalyser();
           analyser.fftSize = 8192;
@@ -1422,8 +1399,8 @@
 
       function metroSave() {
         try {
-          localStorage.setItem(
-            'bassline.metronome',
+          window.StudioStorage.set(
+            'metronome',
             JSON.stringify({
               bpm: metro.bpm,
               top: metro.top,
@@ -1445,7 +1422,7 @@
 
       function metroLoad() {
         try {
-          Object.assign(metro, JSON.parse(localStorage.getItem('bassline.metronome') || '{}'));
+          Object.assign(metro, JSON.parse(window.StudioStorage.get('metronome') || '{}'));
           if (!['electronic', 'wood', 'studio'].includes(metro.sound)) metro.sound = 'electronic';
         } catch {}
       }
@@ -1575,7 +1552,7 @@
       }
 
       async function metroStart() {
-        metro.context ??= new AudioContext();
+        metro.context ??= window.createStudioAudioContext();
         await metro.context.resume();
         metro.countdown = metro.countIn;
         metro.practiceBars = 0;
@@ -1716,192 +1693,7 @@
       const guideNav = document.querySelector('#guideNav');
       const guideContent = document.querySelector('#guideContent');
 
-      const theoryChapters = [
-        [
-          '读谱与 TAB',
-          `<h3>1. 贝斯读谱：五线谱、TAB 与节奏</h3>
-          <p>低音谱号（F 谱号）告诉你音高和准确时值；TAB 六线/四线谱告诉你具体弦与品。四弦 TAB 从上到下依次对应高音弦到低音弦（G、D、A、E），数字代表品格，<b>0</b> 代表空弦。</p>
-          <pre>  1 &amp; 2 &amp; 3 &amp; 4 &amp;\nG|----------------|\nD|------2---4-----|\nA|--2-4---4---2---|\nE|----------------|</pre>
-          <h4>高效视奏顺序</h4>
-          <p>拍号 → 曲速 → 节奏骨架 → 和弦根音 → 最顺手把位。不要只死记 TAB 数字：同一个音高在不同琴弦上的张力、音色厚度与换把连贯度截然不同。</p>`
-        ],
-        [
-          '节奏与休止',
-          `<h3>2. 节奏律动：四分、八分、十六分与休止控制</h3>
-          <p>在 4/4 拍中，四分音符占 1 拍，八分占半拍，十六分占 1/4 拍。对贝斯而言，<b>何时止音（制音 Mute）与何时拨弦同等重要</b>——干净的休止才能给底鼓与军鼓留出冲击空间。</p>
-          <pre>四分律动：   1   2   3   4\n八分推进：   1 &amp; 2 &amp; 3 &amp; 4 &amp;\n十六分放克： 1 e &amp; a 2 e &amp; a\n前十六后八： 1 e &amp;   （短促切入后稳住）</pre>
-          <p>扒谱时先锁定每小节重拍低音落点与止音位置，再补充十六分幽灵音（Ghost Notes）与切分细节。</p>`
-        ],
-        [
-          '指板音名记忆',
-          `<h3>3. 指板音名坐标与八度几何</h3>
-          <p>标准四弦空弦从低到高为 <b>E1 (41.2Hz)、A1 (55Hz)、D2 (73.4Hz)、G2 (98Hz)</b>；五弦 Low-B 增加 <b>B0 (30.87Hz)</b>。每上移一品升高半音，第 12 品是空弦高八度。</p>
-          <p>记忆捷径：先熟记空弦与第 5、7、12 品自然音，再用「隔一根弦、往高把位进 2 品 = 高八度」的斜向三角关系瞬间推导全指板。</p>
-          <button type="button" class="guide-action" data-key="C" data-mode="major">在指板上查看 C 自然大调分布</button>`
-        ],
-        [
-          '音程手型坐标',
-          `<h3>4. 音程：所有 Bassline 的几何骨架</h3>
-          <p>贝斯标准四度调弦的最大优势是<b>手型平移不变性</b>（无论在哪个调，同一音程的指法形状完全相同）：</p>
-          <pre>从任意根音 R 出发：\n• 小三度 (♭3) = 同弦 +3 品，或高一弦 -2 品\n• 大三度 (3)  = 同弦 +4 品，或高一弦 -1 品\n• 纯四度 (4)  = 高一弦同品\n• 纯五度 (5)  = 高一弦 +2 品\n• 小七度 (♭7) = 高一弦 +5 品，或高两弦同品\n• 高八度 (8)  = 高两弦 +2 品</pre>`
-        ],
-        [
-          '七大教会调式',
-          `<h3>5. 大小调、五声音阶与常用调式色彩</h3>
-          <p>流行与摇滚最核心的是<b>自然大调 (Ionian)</b>、<b>自然小调 (Aeolian)</b> 与 <b>Mixolydian</b>（属七律动）；Funk 与 R&amp;B 极度偏爱 <b>Dorian</b>（明亮六度小调）与<b>小调五声 / 布鲁斯音阶</b>。</p>
-          <button type="button" class="guide-action" data-key="A" data-mode="dorian">在指板上查看 A Dorian 放克把位</button>`
-        ],
-        [
-          '和弦进行走线',
-          `<h3>6. 从根音到高阶 Walking / Groove 走线</h3>
-          <p>第一拍优先稳落<b>和弦根音</b>以锚定全曲低频重心；在弱拍或小节尾拍加入五音、三音或<b>半音趋近音（Chromatic Approach，目标根音上下半音）</b>丝滑推入下一和弦。</p>
-          <pre>ii–V–I（C 大调）：Dm7     | G7      | Cmaj7\n基础根音：        D       | G       | C\n五度与半音导向：  D  A  Ab| G  D  B | C  G  E</pre>`
-        ],
-        [
-          '演奏法记号',
-          `<h3>7. Groove 常用技巧与曲谱记号速查</h3>
-          <p><b>x</b> 闷音 / 幽灵音（左手指腹轻触琴弦不按实）；<b>h</b> 击弦（Hammer-on）；<b>p</b> 勾弦（Pull-off）；<b>/</b> 上滑弦；<b>\\</b> 下滑弦；<b>T / P</b> Slap 拇指击弦与食指勾弦。</p>`
-        ],
-        [
-          '耳扒与慢练四步法',
-          `<h3>8. 高效耳扒与把位精校四步法</h3>
-          <ol>
-            <li>先用节拍器的 <b>Tap 测速</b>锁定歌曲速度，再通过五度圈与指板找出主调根音。</li>
-            <li>优先抓出每小节第一拍的重音根音，确认和弦进行骨架（如 I–V–vi–IV 或 ii–V–I）。</li>
-            <li>利用指板右侧的「<b>同音高异弦把位</b>」，挑选换把最少、音色最统一的弦位（中低把位 E/A 弦更厚实）。</li>
-            <li>开启节拍器「自动阶梯提速」与「随机静音小节」，从原速 75% 逐步稳推到原速巩固肌肉记忆。</li>
-          </ol>`
-        ],
-        [
-          '每日 15 分钟训练',
-          `<h3>9. 每日 15 分钟高效热身与指板内化路线</h3>
-          <ol>
-            <li><b>3 分钟</b>：配合 80 BPM 节拍器做空弦与左右手交替制音练习。</li>
-            <li><b>4 分钟</b>：在五度圈任选一个调，依次弹奏全部 7 个顺阶七和弦的 1–3–5–7 琶音。</li>
-            <li><b>4 分钟</b>：开启指板「盲测定位训练」，不看音名在 12 品内快速找出随机目标音。</li>
-            <li><b>4 分钟</b>：打开鼓机「放克切分 Funk」或「摩城律动 Motown」，即兴编配两小节根音+五度+八度 Groove。</li>
-          </ol>`
-        ]
-      ];
-
-      const gearExplain = {
-        input: ['INPUT · 乐器输入', '贝斯信号入口。主动拾音器贝斯输出电平较高时，若前级过载灯闪烁，可开启箱头上的 -6dB/-10dB PAD 衰减开关。'],
-        gain: ['GAIN · 前级输入增益', '控制前级放大与电子管/模拟饱和度。起点建议 10–11 点钟方向；大力拨弦时峰值灯偶发闪烁即可，常亮则回调。'],
-        comp: ['COMP · 内置压缩', '收紧过大峰值、让指弹或 Slap 颗粒更均匀。建议从 9–10 点钟轻压缩起步，过度压缩会损失右手动态。'],
-        bass: ['BASS · 低频均衡 (40–80 Hz)', '起点放在 12 点钟平直位。排练室声音发轰、浑浊时，优先小幅衰减 BASS 而非盲目猛推。'],
-        lowmid: ['LOW MID · 低中频 (250–500 Hz)', '贝斯在乐队混音中「听得清音高轮廓」的核心频段！感觉琴声偏薄或被吉他掩盖时，推高 1–2 点立竿见影。'],
-        highmid: ['HIGH MID · 高中频 (800 Hz–2 kHz)', '控制指弹琴弦咬劲、拨片攻击感与过载颗粒穿透力。'],
-        treble: ['TREBLE · 高频 (4 kHz+)', '控制空气感、新弦金属光泽与 Slap 脆度；若底噪或品丝摩擦声过大可适当回调。'],
-        master: ['MASTER · 后级总输出音量', '仅控制最终送往箱体的声压响度，不应依靠拧大 Master 来制造失真。'],
-        lineout: ['DI / LINE OUT · 平衡线路输出', '通过 XLR 卡农线直送调音台或录音棚声卡。支持 Pre-EQ（干声）或 Post-EQ（带箱头染色）切换。'],
-        footswitch: ['FOOTSWITCH · 脚踏控制口', '连接外置脚踏开关切换过载通道或静音调音，切勿插入乐器输出线。']
-      };
-
-      const pedalInfo = {
-        compressor: ['COMPRESSOR · 动态压缩器', 'THRESHOLD 设定起压门槛；RATIO 压缩比（常用 4:1）；ATTACK 决定保留多少拨弦瞬态（10–25ms 最自然）；LEVEL 补齐衰减后的响度。'],
-        drive: ['OVERDRIVE · 贝斯过载', '贝斯失真类单块的灵魂旋钮是 BLEND（干湿混合）！务必保留 40%–60% 干净原声低频，让失真主要附着在中高频上，低频才不会散。'],
-        preamp: ['PREAMP / DI · 前级与箱头模拟', '舞台与录音室神器（如 SansAmp / B7K）：集成了均衡塑形、轻过载染色与平衡 XLR DI 输出，没带真箱头也能获得稳定音色。'],
-        octave: ['OCTAVER · 八度合成效果', '叠加低八度制造合成器式厚重 Sub Bass。放在失真之前可获得更精准的单音音高追踪；高把位（7 品以上）弹奏追踪最稳。'],
-        chorus: ['BASS CHORUS · 贝斯合唱', '调制轻微音高与延迟偏移，营造宽广流动感（无品贝斯与 80 年代流行经典音色）。建议低 Depth、低 Mix，保持低频聚焦。']
-      };
-
-      const chainInfo = {
-        bass: ['1. Bass 乐器输出', '检查电池电量（主动琴）与线材屏蔽；主动琴机身 EQ 建议先居中，留出余量。'],
-        tuner: ['2. Tuner 调音表', '置于最前端接收最纯净未染色的基频信号，踩下即可全场静音调弦。'],
-        compressor: ['3. Compressor 压缩', '平稳右手力度差异，为后续八度与包络滤波提供稳定电平。'],
-        filter: ['4. Octave / Envelope 八度与包络', '高度依赖干净基频与清晰包络触发，因此置于过载/法兹之前。'],
-        drive: ['5. Drive / Fuzz 过载与法兹', '制造谐波泛音与摇滚咬劲，配合 Blend 旋钮锁住低频下潜。'],
-        preamp: ['6. Preamp / DI 前级盒', '统领全局 EQ 并分出两路：XLR 平衡口进 PA/声卡，1/4 口进舞台箱头监听。'],
-        amp: ['7. Amp Head & Cab 箱头箱体', '舞台监听与空气推动感来源。时间空间类（Delay / Reverb）可接入箱头 FX Loop。']
-      };
-
-      const gearChapters = [
-        [
-          '常用调弦与名箱头',
-          `<h3>标准与降弦调音速查</h3>
-          <p>点击下方按钮可直接将调弦同步至全局指板、调音台与扒谱 TAB 引擎：</p>
-          <div class="guide-tuning-btns">
-            <button type="button" data-tuning="EADG">应用 4 弦标准 EADG</button>
-            <button type="button" data-tuning="BEADG">应用 5 弦标准 BEADG</button>
-            <button type="button" data-tuning="DADG">应用 Drop D (DADG)</button>
-            <button type="button" data-tuning="DGCF">应用 D Standard (DGCF)</button>
-          </div>
-          <h4>四款录音棚经典贝斯箱头起始参数</h4>
-          <table>
-            <tr><th>箱头型号</th><th>声音性格</th><th>推荐安全起始设置</th></tr>
-            <tr><td><b>Ampeg SVT-CL</b></td><td>300W 全电子管经典基准，厚实饱满、中频极具弹性</td><td>Bass 12点 · Mid 1点(档位3) · Treble 11点</td></tr>
-            <tr><td><b>Ampeg SVT-7PRO</b></td><td>1000W D 类现代大动态，清晰紧致</td><td>Ultra Lo 先关 · Comp 9点 · Mid 12–1点</td></tr>
-            <tr><td><b>Fender Bassman 800</b></td><td>Vintage 温暖干净与 Overdrive 双通道切换</td><td>Vintage 通道 · Bass 12点 · Mid 1点 · Blend 9点起步</td></tr>
-            <tr><td><b>GK Legacy 800</b></td><td>瞬态极快、现代放克与现场穿透力利器</td><td>Contour 9点微开 · Low Mid 1点轻推</td></tr>
-          </table>`
-        ],
-        [
-          '箱头英文面板图解',
-          `<h3>交互式贝斯箱头面板（点击旋钮查看详解）</h3>
-          <p>还原真实贝斯箱头英文控制面板布局，点击任意接口或旋钮即可查看频段作用与调音师实战起点：</p>
-          <div class="gear-lab">
-            <div class="gear-amp-face">
-              <div class="gear-amp-brand">◆ BASSLINE 800 <span>STUDIO BASS HEAD</span></div>
-              <div class="gear-amp-row">
-                <button type="button" class="gear-port" data-gear="input">INPUT</button>
-                <button type="button" class="gear-knob" data-gear="gain"><b>GAIN</b><small>前级增益</small></button>
-                <button type="button" class="gear-knob" data-gear="comp"><b>COMP</b><small>动态压缩</small></button>
-                <button type="button" class="gear-knob" data-gear="bass"><b>BASS</b><small>低频</small></button>
-                <button type="button" class="gear-knob" data-gear="lowmid"><b>LOW MID</b><small>低中频</small></button>
-                <button type="button" class="gear-knob" data-gear="highmid"><b>HIGH MID</b><small>高中频</small></button>
-                <button type="button" class="gear-knob" data-gear="treble"><b>TREBLE</b><small>高频</small></button>
-                <button type="button" class="gear-knob" data-gear="master"><b>MASTER</b><small>总音量</small></button>
-                <button type="button" class="gear-port" data-gear="lineout">DI OUT</button>
-                <button type="button" class="gear-port" data-gear="footswitch">FOOT SW</button>
-              </div>
-            </div>
-            <div id="gearExplain" class="gear-explain">👆 点击上方箱头面板中的任意英文旋钮或接口查看中文说明。</div>
-          </div>`
-        ],
-        [
-          '单块效果器图解',
-          `<h3>常见贝斯单块踏板（点击踏板查看调法）</h3>
-          <p>调节任何单块前先记住黄金法则：<b>对比开启与旁通（Bypass）时的主观响度一致</b>，避免把「声音变响」误判为「音色变好」。</p>
-          <div class="gear-pedalboard">
-            <button type="button" class="gear-pedal" data-pedal="compressor" style="--pedal-accent:#e5b842">
-              <i class="gear-led"></i><strong>COMPRESSOR</strong><span>THRESH · RATIO · ATTACK · LEVEL</span>
-            </button>
-            <button type="button" class="gear-pedal" data-pedal="drive" style="--pedal-accent:#df7843">
-              <i class="gear-led"></i><strong>BASS DRIVE</strong><span>DRIVE · BLEND · TONE · LEVEL</span>
-            </button>
-            <button type="button" class="gear-pedal" data-pedal="preamp" style="--pedal-accent:#7dd3b0">
-              <i class="gear-led"></i><strong>PREAMP / DI</strong><span>BASS · MID · TREBLE · DI</span>
-            </button>
-            <button type="button" class="gear-pedal" data-pedal="octave" style="--pedal-accent:#5aa6d8">
-              <i class="gear-led"></i><strong>OCTAVER</strong><span>SUB · DIRECT · TRACK · LEVEL</span>
-            </button>
-            <button type="button" class="gear-pedal" data-pedal="chorus" style="--pedal-accent:#9171cc">
-              <i class="gear-led"></i><strong>BASS CHORUS</strong><span>RATE · DEPTH · X-OVER · MIX</span>
-            </button>
-          </div>
-          <div id="pedalExplain" class="gear-explain">👆 点击任意单块踏板查看各旋钮含义与贝斯手推荐起始值。</div>`
-        ],
-        [
-          '标准效果串联顺序',
-          `<h3>贝斯效果器板标准信号链路（点击节点查看原因）</h3>
-          <p>使用 1/4" TS 非平衡乐器短线依次串联单块，末端由 Preamp/DI 的 XLR 平衡口送往调音台或声卡：</p>
-          <div class="gear-chain">
-            <button type="button" data-chain="bass">Bass</button><i>→</i>
-            <button type="button" data-chain="tuner">Tuner</button><i>→</i>
-            <button type="button" data-chain="compressor">Compressor</button><i>→</i>
-            <button type="button" data-chain="filter">Octave / Wah</button><i>→</i>
-            <button type="button" data-chain="drive">Drive / Fuzz</button><i>→</i>
-            <button type="button" data-chain="preamp">Preamp / DI</button><i>→</i>
-            <button type="button" data-chain="amp">Amp &amp; Cab</button>
-          </div>
-          <div id="chainExplain" class="gear-explain">👆 点击链路中的任意环节，了解为什么要排在这个先后位置。</div>`
-        ]
-      ];
-
-      const allChapters = [
-        ...theoryChapters.map((item, idx) => ({ group: idx === 0 ? '乐理与演奏基础' : '', title: item[0], html: item[1] })),
-        ...gearChapters.map((item, idx) => ({ group: idx === 0 ? '箱头与效果器实战' : '', title: item[0], html: item[1] }))
-      ];
+      let { allChapters, gearExplain, pedalInfo, chainInfo } = profile.chapters;
 
       function showGuideChapter(index) {
         const chapter = allChapters[index];
@@ -1956,6 +1748,8 @@
       }
 
       guideNav.replaceChildren();
+      function rebuildGuideNav() {
+        guideNav.replaceChildren();
       allChapters.forEach((chapter, idx) => {
         if (chapter.group) {
           const groupLabel = document.createElement('div');
@@ -1970,7 +1764,73 @@
         btn.addEventListener('click', () => showGuideChapter(idx));
         guideNav.append(btn);
       });
+      }
+      rebuildGuideNav();
       showGuideChapter(0);
+
+
+      window.playGuitarPluck = (frequency, duration = 0.85, when, gainScale = 1, position) => {
+        const midi = Math.round(69 + 12 * Math.log2(frequency / (window.basslineSettings?.a4 || 440)));
+        const candidates = window.getInstrumentTuning().midis.map((open, i) => ({ stringIndex: i + 1, fret: midi - open }))
+          .filter(n => n.fret >= 0 && n.fret <= profile.frets).sort((a, b) => a.fret - b.fret);
+        window.InstrumentSampleEngine.playNote({ ...(position || candidates[0]), midi, frequency, duration }, { when, gainScale });
+      };
+      window.getGuitarAudioContext = () => { window.InstrumentSampleEngine.unlock().catch(() => {}); return window.InstrumentSampleEngine.context; };
+      const modeControl = document.querySelector('#instrumentMode');
+      modeControl.value = profile.id;
+      modeControl.addEventListener('change', () => window.StudioStorage.switchInstrument(modeControl.value));
+      window.addEventListener('keydown', event => {
+        if (event.altKey && event.code === 'KeyI') {
+          event.preventDefault();
+          window.StudioStorage.switchInstrument(profile.id === 'bass' ? 'guitar' : 'bass');
+        }
+      });
+      const saveFretboard = () => window.StudioStorage.set('fretboard', JSON.stringify({
+        key: keySelect.value, mode: modeSelect.value, display: fretDisplay.value,
+        range: fretFocus.value, sound: soundOnClick
+      }));
+      const updateInstrument = () => {
+        profile = window.InstrumentProfile;
+        tunings = profile.tunings;
+        LOGICAL_H = profile.boardHeight; boardTop = profile.boardTop; boardBottom = profile.boardBottom;
+        modeControl.value = profile.id;
+        document.body.dataset.instrument = profile.id;
+        document.title = `Electric Instruments Studio · ${profile.shortLabel}`;
+        window.pywebview?.api?.set_instrument_title?.(profile.shortLabel).catch(() => {});
+        document.querySelector('.brand-tag').textContent = `${profile.shortLabel} · 实时调音 · 节拍鼓机 · 指板 · 五度圈 · 效果器 · 谱面`;
+        startMic.closest('section')?.querySelector('h2')?.replaceChildren(`${profile.shortLabel}实时调音台`);
+        document.querySelector('.practice-zone h2').textContent = `互动${profile.shortLabel}指板工作台`;
+        canvas.setAttribute('aria-label', `横向互动${profile.shortLabel}指板`);
+        titleNode.title = `点击快速切换${profile.shortLabel}调弦`;
+        ({ allChapters, gearExplain, pedalInfo, chainInfo } = profile.chapters);
+        document.querySelector('.guide-head strong').textContent = `${profile.shortLabel}乐理、练琴与器材实战手册`;
+        guideButton.textContent = `${profile.shortLabel}乐理与器材手册`;
+        rebuildGuideNav(); showGuideChapter(0); renderTuningCards();
+        const prefs = window.StudioStorage.preferences({ defaultTuning: profile.defaultTuning });
+        window.applyTuning(Object.hasOwn(tunings, prefs.defaultTuning) ? prefs.defaultTuning : profile.defaultTuning);
+        let saved = {};
+        try { const value = JSON.parse(window.StudioStorage.get('fretboard') || '{}'); if (value && typeof value === 'object') saved = value; } catch {}
+        keySelect.value = notes.includes(saved.key) ? saved.key : (profile.id === 'bass' ? 'C' : 'E');
+        modeSelect.value = Object.hasOwn(scales, saved.mode) ? saved.mode : (profile.id === 'bass' ? 'major' : 'minorPentatonic');
+        fretDisplay.value = ['note', 'interval', 'solfege'].includes(saved.display) ? saved.display : 'note';
+        fretFocus.value = saved.range || 'all';
+        soundOnClick = saved.sound !== false;
+        soundToggle.setAttribute('aria-pressed', String(soundOnClick));
+        activeChordTones = []; activeChordRoot = ''; activeChordIntervals = {}; activeChordLabel = '';
+        intervalStart = null; intervalActive = false; quizActive = false;
+        intervalButton.setAttribute('aria-pressed', 'false');
+        quizButton.setAttribute('aria-pressed', 'false');
+        clearChordBtn.hidden = true;
+        renderScale(); draw();
+      };
+      window.addEventListener('pywebviewready', () => window.pywebview?.api?.set_instrument_title?.(profile.shortLabel));
+      window.addEventListener('studiobeforebackup', saveFretboard);
+      window.addEventListener('instrumentwillchange', () => { saveFretboard(); stopRefTone(); });
+      window.addEventListener('instrumentchange', updateInstrument);
+      updateInstrument();
+      [keySelect, modeSelect, fretDisplay, fretFocus].forEach(node => node.addEventListener('change', saveFretboard));
+      soundToggle.addEventListener('click', saveFretboard);
+      setTimeout(() => window.InstrumentSampleEngine.preload().catch(() => {}), 0);
 
       guideButton.addEventListener('click', () => bassGuide.showModal());
       document.querySelector('#closeGuide').addEventListener('click', () => bassGuide.close());
@@ -1981,7 +1841,7 @@
   </script>
 
   <script src="bassline_fx.js"></script>
-  <script src="alphatab/alphaTab.min.js"></script>
+
   <script src="bassline_circle.js"></script>
   <script src="bassline_drum.js"></script>
   <script src="bassline_tools.js"></script>

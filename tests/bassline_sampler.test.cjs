@@ -44,12 +44,16 @@ const fetch = async url => {
   await gate;
   return { ok: !url.endsWith('/E1.mp3'), async arrayBuffer() {} };
 };
-vm.runInNewContext(fs.readFileSync(require.resolve('../bassline_sampler.js'), 'utf8'), {
+vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_profiles.js'), 'utf8'), { window });
+window.InstrumentProfile = window.InstrumentProfiles.bass;
+window.createStudioAudioContext = () => new AudioContext({ latencyHint: 'interactive' });
+window.addEventListener = () => {};
+vm.runInNewContext(fs.readFileSync(require.resolve('../instrument_sampler.js'), 'utf8'), {
   window, document, AudioContext, fetch
 });
 
 (async () => {
-  const sampler = window.BassSampleEngine;
+  const sampler = window.InstrumentSampleEngine;
   const play = (stringIndex, fret, midi) => sampler.playNote({
     stringIndex, fret, midi, frequency: 440 * 2 ** ((midi - 69) / 12)
   });
