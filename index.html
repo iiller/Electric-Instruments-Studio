@@ -10,25 +10,15 @@
 </head>
 <body>
   <main id="studioMain">
-    <!-- Top Sticky Studio Console Header -->
     <header class="app-brand">
       <div class="brand-top-row">
         <div class="brand-identity" title="实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看">
           <img src="bassline-studio-icon.png" alt="Electric Instruments Studio" class="brand-logo">
-          <div>
-            <div class="brand-name">Electric Instruments Studio</div>
-            <div class="brand-tag">实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看</div>
-          </div>
+          <div><div class="brand-name">Electric Instruments Studio</div><div class="brand-tag">实时调音 · 节拍鼓机 · 互动指板 · 五度圈和弦 · 实时效果机架 · 谱面查看</div></div>
         </div>
         <div class="brand-status-bar">
-          <button type="button" id="metroPill" class="status-pill clickable-pill" title="点击快速启停节拍器（空格键）">
-            <i class="dot"></i>
-            <span id="metroPillText">100 BPM · 4/4</span>
-          </button>
-          <button type="button" id="audioPill" class="status-pill clickable-pill" title="点击快速开关调音台收音">
-            <i class="dot"></i>
-            <span id="audioPillText">未收音</span>
-          </button>
+          <button type="button" id="metroPill" class="status-pill clickable-pill" title="点击快速启停节拍器（空格键）"><i class="dot"></i><span id="metroPillText">100 BPM · 4/4</span></button>
+          <button type="button" id="audioPill" class="status-pill clickable-pill" title="点击快速开关调音台收音"><i class="dot"></i><span id="audioPillText">未收音</span></button>
           <label class="instrument-switch">当前乐器 <select id="instrumentMode" aria-label="切换乐器（Alt+I）"><option value="bass">电贝斯（Bass）</option><option value="guitar">电吉他（Guitar）</option></select></label>
           <h1 id="title" class="clickable-pill" role="button" tabindex="0" title="点击快速切换常用贝斯调弦">5 弦 Low-B · BEADG</h1>
         </div>
@@ -41,165 +31,70 @@
           <button type="button" class="workspace-tab" data-view="fx" aria-selected="false">效果器机架</button>
           <button type="button" class="workspace-tab" data-view="score" aria-selected="false">谱面查看器</button>
         </nav>
-        <div class="brand-quick-actions">
-          <button type="button" id="guideButton">📖 乐理与器材手册</button>
-        </div>
+        <div class="brand-quick-actions"><button type="button" id="guideButton">📖 乐理与器材手册</button></div>
       </div>
     </header>
-
-    <!-- Section 1: Rhythm Engine & Precision Tuner Workbench -->
     <div class="workbench" data-workspace="rhythm">
       <section class="workflow-card metronome-card">
         <div class="card-head">
-          <div>
-            <span class="workflow-kicker">RHYTHM &amp; GROOVE ENGINE</span>
-            <h2>数字节拍器与律动鼓机</h2>
-            <p class="card-subtitle">按空格键快速启停；点击拍点方块切换「强拍 / 普通 / 静音」</p>
-          </div>
-          <div class="metro-preset-chips" aria-label="常用速度快捷选择">
-            <button type="button" data-bpm="75">75</button>
-            <button type="button" data-bpm="95">95</button>
-            <button type="button" data-bpm="115">115</button>
-            <button type="button" data-bpm="135">135</button>
-          </div>
+          <div><span class="workflow-kicker">RHYTHM &amp; GROOVE ENGINE</span><h2>数字节拍器与律动鼓机</h2><p class="card-subtitle">按空格键快速启停；点击拍点方块切换「强拍 / 普通 / 静音」</p></div>
+          <div class="metro-preset-chips" aria-label="常用速度快捷选择"><button type="button" data-bpm="75">75</button><button type="button" data-bpm="95">95</button><button type="button" data-bpm="115">115</button><button type="button" data-bpm="135">135</button></div>
         </div>
 
         <div class="metro-transport">
           <button type="button" id="metroPlay" class="metro-play" aria-pressed="false">▶ 开始</button>
           <div class="metro-bpm-box">
-            <button type="button" id="metroMinus5" title="速度减 5">−5</button>
-            <button type="button" id="metroMinus" aria-label="速度减 1">−</button>
+            <button type="button" id="metroMinus5" title="速度减 5">−5</button><button type="button" id="metroMinus" aria-label="速度减 1">−</button>
             <label>BPM <input id="metroBpm" type="number" min="20" max="400" value="100" inputmode="numeric"></label>
-            <button type="button" id="metroPlus" aria-label="速度加 1">＋</button>
-            <button type="button" id="metroPlus5" title="速度加 5">+5</button>
+            <button type="button" id="metroPlus" aria-label="速度加 1">＋</button><button type="button" id="metroPlus5" title="速度加 5">+5</button>
           </div>
           <button type="button" id="metroTap">Tap 测速</button>
         </div>
-
-        <div class="metro-readout-row">
-          <div id="metroBeats" class="metro-beats" aria-label="逐拍重音设置"></div>
-          <div id="metroReadout" class="metro-readout" role="status">100 BPM · 4/4 · 四分</div>
-        </div>
+        <div class="metro-readout-row"><div id="metroBeats" class="metro-beats" aria-label="逐拍重音设置"></div><div id="metroReadout" class="metro-readout" role="status">100 BPM · 4/4 · 四分</div></div>
 
         <div class="metro-settings">
-          <label>
-            拍号
-            <select id="metroTop" aria-label="每小节拍数">
-              <option>1</option><option>2</option><option>3</option><option selected>4</option>
-              <option>5</option><option>6</option><option>7</option><option>8</option>
-              <option>9</option><option>10</option><option>11</option><option>12</option><option>13</option>
-            </select>
-            /
-            <select id="metroBottom" aria-label="以几分音符为一拍">
-              <option>2</option><option selected>4</option><option>8</option><option>16</option>
-            </select>
-          </label>
-          <label>
-            细分
-            <select id="metroSub">
-              <option value="1">四分</option>
-              <option value="2">八分</option>
-              <option value="3">三连音</option>
-              <option value="4">十六分</option>
-            </select>
-          </label>
-          <label>
-            音色
-            <select id="metroSound">
-              <option value="electronic">电子脉冲</option>
-              <option value="wood">清脆木鱼</option>
-              <option value="studio">录音室 Click</option>
-            </select>
-          </label>
-          <label>
-            音量
-            <input id="metroVolume" type="range" min="0" max="100" value="72">
-          </label>
+          <label>拍号 <select id="metroTop" aria-label="每小节拍数"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option></select> / <select id="metroBottom" aria-label="以几分音符为一拍"><option>2</option><option selected>4</option><option>8</option><option>16</option></select></label>
+          <label>细分 <select id="metroSub"><option value="1">四分</option><option value="2">八分</option><option value="3">三连音</option><option value="4">十六分</option></select></label>
+          <label>音色 <select id="metroSound"><option value="electronic">电子脉冲</option><option value="wood">清脆木鱼</option><option value="studio">录音室 Click</option></select></label>
+          <label>音量 <input id="metroVolume" type="range" min="0" max="100" value="72"></label>
         </div>
 
         <details class="metro-practice-details">
           <summary>进阶速度与内化稳拍训练（预备拍 · 阶梯提速 · 随机静音小节）</summary>
           <div class="metro-practice">
-            <label>
-              预备拍
-              <select id="metroCountIn">
-                <option value="0">关闭</option>
-                <option value="1" selected>1 小节</option>
-                <option value="2">2 小节</option>
-                <option value="4">4 小节</option>
-              </select>
-            </label>
+            <label>预备拍 <select id="metroCountIn"><option value="0">关闭</option><option value="1" selected>1 小节</option><option value="2">2 小节</option><option value="4">4 小节</option></select></label>
             <label><input id="metroRamp" type="checkbox"> 自动阶梯提速</label>
-            <label>
-              每
-              <select id="metroRampEvery">
-                <option>2</option><option selected>4</option><option>8</option>
-              </select>
-              小节
-            </label>
+            <label>每 <select id="metroRampEvery"><option>2</option><option selected>4</option><option>8</option></select> 小节</label>
             <label>＋ <input id="metroRampStep" type="number" min="1" max="20" value="2"> BPM</label>
             <label>目标 <input id="metroRampTarget" type="number" min="20" max="400" value="140"> BPM</label>
-            <label>
-              随机静音
-              <select id="metroMuteChance">
-                <option value="0">关闭</option>
-                <option value="25">25%</option>
-                <option value="50">50%</option>
-                <option value="75">75%</option>
-              </select>
-            </label>
+            <label>随机静音 <select id="metroMuteChance"><option value="0">关闭</option><option value="25">25%</option><option value="50">50%</option><option value="75">75%</option></select></label>
           </div>
         </details>
       </section>
 
       <section class="utility-card">
         <div class="utility-head">
-          <div>
-            <span class="workflow-kicker">PRECISION CHROMATIC TUNER</span>
-            <h2>实时收音与贝斯调音台</h2>
-          </div>
+          <div><span class="workflow-kicker">PRECISION CHROMATIC TUNER</span><h2>实时收音与贝斯调音台</h2></div>
           <div class="utility-mic-actions">
-            <button type="button" id="startMic">🎙 开始收音</button>
-            <button type="button" id="stopMic" disabled>停止</button>
+            <button type="button" id="startMic">🎙 开始收音</button><button type="button" id="stopMic" disabled>停止</button>
             <button type="button" id="refToneBtn" aria-pressed="false" title="播放当前目标弦标准参考音">🔊 参考音</button>
           </div>
         </div>
-
         <div class="utility-content">
           <div class="tuner-panel">
             <div class="tuner-top">
-              <div class="tuner-note-group">
-                <div id="tunerNote" class="tuner-note">—</div>
-                <div id="tunerState" class="tuner-state" role="status" aria-live="polite">等待输入单音…</div>
-              </div>
+              <div class="tuner-note-group"><div id="tunerNote" class="tuner-note">—</div><div id="tunerState" class="tuner-state" role="status" aria-live="polite">等待输入单音…</div></div>
               <div id="tunerReadout" class="tuner-readout">— Hz<br>— cents · 置信度 —</div>
             </div>
-            <div class="tuner-meter" aria-label="音分偏差表：左侧偏低，中央准确，右侧偏高">
-              <div class="tuner-track"></div>
-              <div class="tuner-zero" title="标准音准 0 cents"></div>
-              <div id="tunerNeedle" class="tuner-needle"></div>
-            </div>
-            <div class="tuner-scale">
-              <span>−50 偏低</span>
-              <span>−25</span>
-              <span>0 准确</span>
-              <span>+25</span>
-              <span>+50 偏高</span>
-            </div>
+            <div class="tuner-meter" aria-label="音分偏差表：左侧偏低，中央准确，右侧偏高"><div class="tuner-track"></div><div class="tuner-zero" title="标准音准 0 cents"></div><div id="tunerNeedle" class="tuner-needle"></div></div>
+            <div class="tuner-scale"><span>−50 偏低</span><span>−25</span><span>0 准确</span><span>+25</span><span>+50 偏高</span></div>
             <div class="tuner-controls">
-              <span class="tuner-mode" role="group" aria-label="调音模式">
-                <button type="button" data-mode="auto" aria-pressed="true">自动半音</button>
-                <button type="button" data-mode="string" aria-pressed="false">锁定单弦</button>
-              </span>
+              <span class="tuner-mode" role="group" aria-label="调音模式"><button type="button" data-mode="auto" aria-pressed="true">自动半音</button><button type="button" data-mode="string" aria-pressed="false">锁定单弦</button></span>
               <label>目标弦 <select id="tunerString"></select></label>
             </div>
             <div id="tuningCards" class="tuning-cards" role="group" aria-label="常用调弦预设"></div>
           </div>
-
-          <div class="mic-status-bar">
-            <span id="pitchStatus" class="mic-status">未收音 · 支持声卡 DI 直入或麦克风拾音</span>
-            <span data-audio-latency aria-live="polite"></span><meter id="micLevelMeter" class="mic-level-meter" min="0" max="0.35" value="0" title="实时输入电平"></meter>
-          </div>
+          <div class="mic-status-bar"><span id="pitchStatus" class="mic-status">未收音 · 支持声卡 DI 直入或麦克风拾音</span><span data-audio-latency aria-live="polite"></span><meter id="micLevelMeter" class="mic-level-meter" min="0" max="0.35" value="0" title="实时输入电平"></meter></div>
         </div>
       </section>
     </div>
@@ -220,47 +115,10 @@
 
       <div class="controls">
         <button type="button" id="names" aria-pressed="true">隐藏所有音名</button>
-        <label>
-          调性
-          <select id="key">
-            <option>C</option><option>C#</option><option>D</option><option>D#</option>
-            <option>E</option><option>F</option><option>F#</option><option>G</option>
-            <option>G#</option><option>A</option><option>A#</option><option>B</option>
-          </select>
-        </label>
-        <label>
-          调式
-          <select id="mode">
-            <option value="major">Ionian（自然大调）</option>
-            <option value="dorian">Dorian（多利亚）</option>
-            <option value="phrygian">Phrygian（弗里吉亚）</option>
-            <option value="lydian">Lydian（利底亚）</option>
-            <option value="mixolydian">Mixolydian（混合利底亚）</option>
-            <option value="minor">Aeolian（自然小调）</option>
-            <option value="locrian">Locrian（洛克里亚）</option>
-            <option value="pentatonic">大调五声音阶</option>
-            <option value="minorPentatonic">小调五声音阶</option>
-            <option value="blues">布鲁斯音阶</option>
-          </select>
-        </label>
-        <label>
-          标注
-          <select id="fretDisplay">
-            <option value="note">音名 (C D E)</option>
-            <option value="solfege">首调唱名</option>
-            <option value="interval">音程度数 (1 ♭3 5)</option>
-          </select>
-        </label>
-        <label>
-          把位
-          <select id="fretFocus" aria-label="指板把位聚焦框">
-            <option value="all">全指板</option>
-            <option value="0-5">0–5 品（开放把位）</option>
-            <option value="5-9">5–9 品（中低把位）</option>
-            <option value="7-12">7–12 品（中把位）</option>
-            <option value="12-17">12–17 品（高把位）</option>
-          </select>
-        </label>
+        <label>调性 <select id="key"><option>C</option><option>C#</option><option>D</option><option>D#</option><option>E</option><option>F</option><option>F#</option><option>G</option><option>G#</option><option>A</option><option>A#</option><option>B</option></select></label>
+        <label>调式 <select id="mode"><option value="major">Ionian（自然大调）</option><option value="dorian">Dorian（多利亚）</option><option value="phrygian">Phrygian（弗里吉亚）</option><option value="lydian">Lydian（利底亚）</option><option value="mixolydian">Mixolydian（混合利底亚）</option><option value="minor">Aeolian（自然小调）</option><option value="locrian">Locrian（洛克里亚）</option><option value="pentatonic">大调五声音阶</option><option value="minorPentatonic">小调五声音阶</option><option value="blues">布鲁斯音阶</option></select></label>
+        <label>标注 <select id="fretDisplay"><option value="note">音名 (C D E)</option><option value="solfege">首调唱名</option><option value="interval">音程度数 (1 ♭3 5)</option></select></label>
+        <label>把位 <select id="fretFocus" aria-label="指板把位聚焦框"><option value="all">全指板</option><option value="0-5">0–5 品（开放把位）</option><option value="5-9">5–9 品（中低把位）</option><option value="7-12">7–12 品（中把位）</option><option value="12-17">12–17 品（高把位）</option></select></label>
         <span class="divider" aria-hidden="true"></span>
         <button type="button" id="fretQuiz" aria-pressed="false">🎯 盲测定位训练</button>
         <button type="button" id="fretInterval" aria-pressed="false">📏 双音音程测算</button>
@@ -492,15 +350,28 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
+      let cachedCssKey = '';
+      let cachedCssVars = { accent: '#7dd3b0', accentInk: '#0d1b15', frameBg: '#0f1316' };
       function getCssVar(name, fallback) {
         const val = getComputedStyle(document.body).getPropertyValue(name).trim();
         return val || fallback;
       }
+      function getThemeDrawVars() {
+        const key = `${document.body.dataset.theme || ''}|${document.body.style.getPropertyValue('--accent')}|${document.body.className}`;
+        if (key !== cachedCssKey) {
+          cachedCssKey = key;
+          cachedCssVars = {
+            accent: getCssVar('--accent', '#7dd3b0'),
+            accentInk: getCssVar('--accent-ink', '#0d1b15'),
+            frameBg: getCssVar('--panel-inset', '#0f1316')
+          };
+        }
+        return cachedCssVars;
+      }
 
       function draw() {
         syncCanvasHiDPI();
-        const accent = getCssVar('--accent', '#7dd3b0');
-        const accentInk = getCssVar('--accent-ink', '#0d1b15');
+        const { accent, accentInk, frameBg } = getThemeDrawVars();
         const lefty = Boolean(getSettings().leftHanded);
         const maxFret = visibleFrets();
         const gap = currentFretGap();
@@ -510,7 +381,6 @@
         ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
 
         // Headstock / Open-string zone
-        const frameBg = getCssVar('--panel-inset', '#0f1316');
         ctx.fillStyle = frameBg;
         ctx.beginPath();
         ctx.roundRect(0, 12, LOGICAL_W, LOGICAL_H - 24, 10);
@@ -536,78 +406,28 @@
           ctx.stroke();
         }
 
-        // Pearloid Fret Inlays
-        const midY = (boardTop + boardBottom) / 2;
+        // Pearloid Fret Inlays & Nut
+        const midY = (boardTop + boardBottom) / 2, dotInlay = (fx, fy, r) => { ctx.beginPath(); ctx.arc(fx, fy, r, 0, Math.PI * 2); ctx.fill(); };
         ctx.fillStyle = 'rgba(226, 234, 240, 0.13)';
-        [3, 5, 7, 9, 15, 17, 19, 21].filter(f => f <= maxFret).forEach(fret => {
-          ctx.beginPath();
-          ctx.arc(fretX(fret), midY, 7, 0, Math.PI * 2);
-          ctx.fill();
-        });
-        [12, 24].filter(f => f <= maxFret).forEach(fret => {
-          [midY - 58, midY + 58].forEach(y => {
-            ctx.beginPath();
-            ctx.arc(fretX(fret), y, 6.5, 0, Math.PI * 2);
-            ctx.fill();
-          });
-        });
-
-        // Bone/Brass Nut at fret 0 boundary
-        const nutDrawX = lefty ? LOGICAL_W - nutX - 1 : nutX - 5;
-        const nutGrad = ctx.createLinearGradient(nutDrawX, 0, nutDrawX + 6, 0);
-        nutGrad.addColorStop(0, '#d8d3c5');
-        nutGrad.addColorStop(1, '#9b9689');
-        ctx.fillStyle = nutGrad;
-        ctx.fillRect(nutDrawX, 18, 6, LOGICAL_H - 46);
-
-        // Brushed Nickel Frets 1..maxFret
+        [3, 5, 7, 9, 15, 17, 19, 21].filter(f => f <= maxFret).forEach(f => dotInlay(fretX(f), midY, 7));
+        [12, 24].filter(f => f <= maxFret).forEach(f => [midY - 58, midY + 58].forEach(y => dotInlay(fretX(f), y, 6.5)));
+        const nutDrawX = lefty ? LOGICAL_W - nutX - 1 : nutX - 5, nutGrad = ctx.createLinearGradient(nutDrawX, 0, nutDrawX + 6, 0);
+        nutGrad.addColorStop(0, '#d8d3c5'); nutGrad.addColorStop(1, '#9b9689');
+        ctx.fillStyle = nutGrad; ctx.fillRect(nutDrawX, 18, 6, LOGICAL_H - 46);
         for (let fret = 1; fret <= maxFret; fret++) {
           const x = mapX(nutX + fret * gap);
-          ctx.strokeStyle = fret === 12 || fret === 24 ? '#aeb8c0' : '#6c767e';
-          ctx.lineWidth = fret === 12 || fret === 24 ? 2.4 : 1.8;
-          ctx.beginPath();
-          ctx.moveTo(x, 19);
-          ctx.lineTo(x, LOGICAL_H - 29);
-          ctx.stroke();
+          ctx.strokeStyle = fret === 12 || fret === 24 ? '#aeb8c0' : '#6c767e'; ctx.lineWidth = fret === 12 || fret === 24 ? 2.4 : 1.8;
+          ctx.beginPath(); ctx.moveTo(x, 19); ctx.lineTo(x, LOGICAL_H - 29); ctx.stroke();
         }
-
-        // Fret Numbers along Bottom
-        ctx.font = '600 11px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillStyle = '#7e8b94';
-        ctx.fillText('空弦 0', fretX(0), LOGICAL_H - 8);
+        ctx.font = '600 11px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#7e8b94'; ctx.fillText('空弦 0', fretX(0), LOGICAL_H - 8);
         const markedFrets = maxFret === 12 ? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] : [1, 3, 5, 7, 9, 12, 15, 17, 19, 21, 24];
-        for (let fret = 1; fret <= maxFret; fret++) {
-          if (markedFrets.includes(fret)) {
-            ctx.fillStyle = fret === 12 || fret === 24 ? accent : '#9aa6af';
-            ctx.fillText(String(fret), fretX(fret), LOGICAL_H - 8);
-          }
-        }
-
-        // Tapered Wound Bass Strings + String Labels
-        const strStart = mapX(34);
-        const strEnd = mapX(boardEnd + 12);
+        markedFrets.filter(f => f <= maxFret).forEach(f => { ctx.fillStyle = f === 12 || f === 24 ? accent : '#9aa6af'; ctx.fillText(String(f), fretX(f), LOGICAL_H - 8); });
+        const strStart = mapX(34), strEnd = mapX(boardEnd + 12);
         for (let string = 1; string <= stringCount; string++) {
-          const y = boardTop + (string - 1) * stringGap;
-          const thickness = 1.6 + string * 0.75;
-          ctx.strokeStyle = 'rgba(0,0,0,0.55)';
-          ctx.lineWidth = thickness + 1.4;
-          ctx.beginPath();
-          ctx.moveTo(strStart, y + 1.5);
-          ctx.lineTo(strEnd, y + 1.5);
-          ctx.stroke();
-
-          ctx.strokeStyle = string >= 4 ? '#c5ccd1' : '#dde3e7';
-          ctx.lineWidth = thickness;
-          ctx.beginPath();
-          ctx.moveTo(strStart, y);
-          ctx.lineTo(strEnd, y);
-          ctx.stroke();
-
-          ctx.fillStyle = '#9aa6af';
-          ctx.font = '700 13px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText(stringNames[string - 1], mapX(19), y + 4.5);
+          const y = boardTop + (string - 1) * stringGap, thickness = 1.6 + string * 0.75;
+          ctx.strokeStyle = 'rgba(0,0,0,0.55)'; ctx.lineWidth = thickness + 1.4; ctx.beginPath(); ctx.moveTo(strStart, y + 1.5); ctx.lineTo(strEnd, y + 1.5); ctx.stroke();
+          ctx.strokeStyle = string >= 4 ? '#c5ccd1' : '#dde3e7'; ctx.lineWidth = thickness; ctx.beginPath(); ctx.moveTo(strStart, y); ctx.lineTo(strEnd, y); ctx.stroke();
+          ctx.fillStyle = '#9aa6af'; ctx.font = '700 13px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(stringNames[string - 1], mapX(19), y + 4.5);
         }
 
         // Position Focus Box Highlight
@@ -633,127 +453,45 @@
         }
 
         // Note Tokens (Frets 0..maxFret)
-        const rootNote = keySelect.value;
+        const rootNote = keySelect.value, dot = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
         for (let string = 1; string <= stringCount; string++) {
           const y = boardTop + (string - 1) * stringGap;
           for (let fret = 0; fret <= maxFret; fret++) {
-            const note = noteAt(string, fret);
-            const degree = scaleDegree(note);
-            const isRoot = note === rootNote;
-            const isChordTone = activeChordTones.includes(note);
-            const isChordRoot = Boolean(activeChordRoot) && note === activeChordRoot && isChordTone;
+            const note = noteAt(string, fret), degree = scaleDegree(note), isRoot = note === rootNote;
+            const isChordTone = activeChordTones.includes(note), isChordRoot = Boolean(activeChordRoot) && note === activeChordRoot && isChordTone;
             const isSelected = selected && selected.string === string && selected.fret === fret;
             const isHovered = hovered && hovered.string === string && hovered.fret === fret;
-            const inFocus = !focusRange || (fret >= focusRange[0] && fret <= focusRange[1]);
-            const x = fretX(fret);
-
-            let radius = 14.5;
-            let fill = 'rgba(26, 32, 37, 0.82)';
-            let stroke = 'rgba(110, 124, 135, 0.35)';
-            let textColor = 'rgba(180, 192, 200, 0.62)';
-            let lineWidth = 1.2;
-
-            if (isChordRoot) {
-              fill = '#ff8a5b';
-              stroke = '#fff4ec';
-              textColor = '#1b0d06';
-              radius = 16.4;
-              lineWidth = 2.4;
-            } else if (isChordTone) {
-              fill = '#f2b661';
-              stroke = '#ffe2b0';
-              textColor = '#1b1307';
-              radius = 15.4;
-              lineWidth = 2;
-            } else if (isRoot) {
-              fill = accent;
-              stroke = '#ffffff';
-              textColor = accentInk;
-              radius = 15.8;
-              lineWidth = 1.8;
-            } else if (degree) {
-              fill = '#2c465e';
-              stroke = '#6ea8dc';
-              textColor = '#f1f6fa';
-              radius = 14.8;
-              lineWidth = 1.6;
-            } else if (!showNames && !isSelected && !isHovered) {
-              // Keep non-scale notes super clean when labels hidden
-              ctx.fillStyle = 'rgba(255,255,255,0.07)';
-              ctx.beginPath();
-              ctx.arc(x, y, 4, 0, Math.PI * 2);
-              ctx.fill();
-              continue;
+            const inFocus = !focusRange || (fret >= focusRange[0] && fret <= focusRange[1]), x = fretX(fret);
+            const [radius, fill, stroke, textColor, lineWidth] = isChordRoot ? [16.4, '#ff8a5b', '#fff4ec', '#1b0d06', 2.4]
+              : isChordTone ? [15.4, '#f2b661', '#ffe2b0', '#1b1307', 2]
+              : isRoot ? [15.8, accent, '#ffffff', accentInk, 1.8]
+              : degree ? [14.8, '#2c465e', '#6ea8dc', '#f1f6fa', 1.6]
+              : [14.5, 'rgba(26, 32, 37, 0.82)', 'rgba(110, 124, 135, 0.35)', 'rgba(180, 192, 200, 0.62)', 1.2];
+            if (!isChordRoot && !isChordTone && !isRoot && !degree && !showNames && !isSelected && !isHovered) {
+              ctx.fillStyle = 'rgba(255,255,255,0.07)'; dot(x, y, 4); ctx.fill(); continue;
             }
-
             ctx.save();
             if (!inFocus && !isSelected && !isHovered) ctx.globalAlpha = 0.24;
-
-            ctx.fillStyle = fill;
-            ctx.beginPath();
-            ctx.arc(x, y, radius, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.strokeStyle = stroke;
-            ctx.lineWidth = lineWidth;
-            ctx.beginPath();
-            ctx.arc(x, y, radius, 0, Math.PI * 2);
-            ctx.stroke();
-
+            ctx.fillStyle = fill; dot(x, y, radius); ctx.fill();
+            ctx.strokeStyle = stroke; ctx.lineWidth = lineWidth; dot(x, y, radius); ctx.stroke();
             if (showNames || isSelected || (isHovered && !quizActive)) {
-              ctx.fillStyle = textColor;
-              ctx.font = `${isRoot || isChordTone ? '700' : '600'} 11.5px system-ui, sans-serif`;
-              ctx.textAlign = 'center';
-              const toneLabel = isChordTone && fretDisplay.value === 'interval' && activeChordIntervals[note]
-                ? activeChordIntervals[note]
-                : fretLabel(note);
-              ctx.fillText(toneLabel, x, y + 4);
+              ctx.fillStyle = textColor; ctx.font = `${isRoot || isChordTone ? '700' : '600'} 11.5px system-ui, sans-serif`; ctx.textAlign = 'center';
+              ctx.fillText(isChordTone && fretDisplay.value === 'interval' && activeChordIntervals[note] ? activeChordIntervals[note] : fretLabel(note), x, y + 4);
             }
-
-            if (isHovered && !isSelected) {
-              ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-              ctx.lineWidth = 1.8;
-              ctx.beginPath();
-              ctx.arc(x, y, radius + 3.5, 0, Math.PI * 2);
-              ctx.stroke();
-            }
-
-            if (isSelected) {
-              ctx.strokeStyle = '#ffd65a';
-              ctx.lineWidth = 2.8;
-              ctx.beginPath();
-              ctx.arc(x, y, radius + 4.2, 0, Math.PI * 2);
-              ctx.stroke();
-            }
+            if (isHovered && !isSelected) { ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)'; ctx.lineWidth = 1.8; dot(x, y, radius + 3.5); ctx.stroke(); }
+            if (isSelected) { ctx.strokeStyle = '#ffd65a'; ctx.lineWidth = 2.8; dot(x, y, radius + 4.2); ctx.stroke(); }
             ctx.restore();
           }
         }
-
-        // Live Pitch Detection Overlay
         if (detected?.matches?.length) {
           const pulse = 0.62 + 0.3 * Math.sin(Date.now() / 120);
           for (const match of detected.matches) {
             if (match.fret > maxFret) continue;
-            const px = fretX(match.fret);
-            const py = boardTop + (match.string - 1) * stringGap;
+            const px = fretX(match.fret), py = boardTop + (match.string - 1) * stringGap;
             ctx.save();
-            ctx.fillStyle = `rgba(78, 224, 150, ${pulse * 0.32})`;
-            ctx.strokeStyle = '#52eba0';
-            ctx.lineWidth = 2.8;
-            ctx.beginPath();
-            ctx.arc(px, py, 20.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.stroke();
-
-            ctx.fillStyle = '#0c1f15';
-            ctx.beginPath();
-            ctx.arc(px, py, 14.5, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#6cf7b2';
-            ctx.font = '700 11.5px system-ui, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText(detected.name, px, py + 4);
+            ctx.fillStyle = `rgba(78, 224, 150, ${pulse * 0.32})`; ctx.strokeStyle = '#52eba0'; ctx.lineWidth = 2.8; dot(px, py, 20.5); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#0c1f15'; dot(px, py, 14.5); ctx.fill();
+            ctx.fillStyle = '#6cf7b2'; ctx.font = '700 11.5px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(detected.name, px, py + 4);
             ctx.restore();
           }
         }
@@ -1051,147 +789,114 @@
       // ==========================================
       // 4. Live Pitch Detection & Precision Tuner
       // ==========================================
-      const startMic = document.querySelector('#startMic');
-      const stopMic = document.querySelector('#stopMic');
-      const refToneBtn = document.querySelector('#refToneBtn');
-      const pitchStatus = document.querySelector('#pitchStatus');
-      const micLevelMeter = document.querySelector('#micLevelMeter');
-      const tunerNote = document.querySelector('#tunerNote');
-      const tunerState = document.querySelector('#tunerState');
-      const tunerReadout = document.querySelector('#tunerReadout');
-      const tunerNeedle = document.querySelector('#tunerNeedle');
-      const tunerString = document.querySelector('#tunerString');
-      const tuningCards = document.querySelector('#tuningCards');
-
-      let audioContext = null;
-      let analyser = null;
-      let stream = null;
-      let source = null;
-      let raf = 0;
+      const startMic = document.querySelector('#startMic'), stopMic = document.querySelector('#stopMic'), refToneBtn = document.querySelector('#refToneBtn'),
+        pitchStatus = document.querySelector('#pitchStatus'), micLevelMeter = document.querySelector('#micLevelMeter'), tunerNote = document.querySelector('#tunerNote'),
+        tunerState = document.querySelector('#tunerState'), tunerReadout = document.querySelector('#tunerReadout'), tunerNeedle = document.querySelector('#tunerNeedle'),
+        tunerString = document.querySelector('#tunerString'), tuningCards = document.querySelector('#tuningCards');
+      let audioContext = null, analyser = null, stream = null, source = null, raf = 0;
       var listening = false;
-      let lastAnalysis = 0;
-      let pitchDetector = null;
-      let candidate = '';
-      let candidateFrames = 0;
-      let lastValid = 0;
-      let stringMode = false;
-      let refOscNode = null;
+      let lastAnalysis = 0, pitchDetector = null, candidate = '', candidateFrames = 0, lastValid = 0, stringMode = false, refOscNode = null;
 
       function rebuildTunerStrings(names = stringNames) {
-        const prev = tunerString.value;
-        const ratio = a4Ratio();
-        tunerString.replaceChildren(
-          ...names.map((name, idx) => new Option(`第 ${idx + 1} 弦 · ${name} (${(openFreqs[idx] * ratio).toFixed(1)} Hz)`, String(idx + 1)))
-        );
-        if (prev && Number(prev) <= names.length) tunerString.value = prev;
-        else tunerString.value = String(Math.min(4, names.length));
+        const prev = tunerString.value, ratio = a4Ratio();
+        tunerString.replaceChildren(...names.map((n, i) => new Option(`第 ${i + 1} 弦 · ${n} (${(openFreqs[i] * ratio).toFixed(1)} Hz)`, String(i + 1))));
+        tunerString.value = prev && Number(prev) <= names.length ? prev : String(Math.min(4, names.length));
         window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
       }
-
       function renderTuningCards() {
-        tuningCards.replaceChildren();
-        Object.entries(tunings).forEach(([id, tuning]) => {
-          const label = tuning.title;
-          const strDesc = tuning.names.join(' · ');
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'tuning-card';
-        card.dataset.preset = id;
-        card.setAttribute('aria-pressed', String(id === currentTuningId));
-        card.innerHTML = `<b>${label}</b><small>${strDesc}</small>`;
-        card.addEventListener('click', () => window.applyTuning(id));
-        tuningCards.append(card);
-      });
+        tuningCards.replaceChildren(...Object.entries(tunings).map(([id, t]) => {
+          const card = Object.assign(document.createElement('button'), { type: 'button', className: 'tuning-card', innerHTML: `<b>${t.title}</b><small>${t.names.join(' · ')}</small>` });
+          card.dataset.preset = id; card.setAttribute('aria-pressed', String(id === currentTuningId));
+          card.addEventListener('click', () => window.applyTuning(id));
+          return card;
+        }));
       }
-      renderTuningCards();
-      rebuildTunerStrings();
+      renderTuningCards(); rebuildTunerStrings();
 
-      document.querySelectorAll('.tuner-mode [data-mode]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          stringMode = btn.dataset.mode === 'string';
-          document.querySelectorAll('.tuner-mode [data-mode]').forEach(item => {
-            item.setAttribute('aria-pressed', String(item === btn));
-          });
-          window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
-        });
-      });
-
-      tunerString.addEventListener('change', () => {
+      document.querySelectorAll('.tuner-mode [data-mode]').forEach(btn => btn.addEventListener('click', () => {
+        stringMode = btn.dataset.mode === 'string';
+        document.querySelectorAll('.tuner-mode [data-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === btn)));
         window.tunerTargetString = stringMode ? Number(tunerString.value) : 0;
-        if (refOscNode) {
-          stopRefTone();
-          startRefTone();
-        }
-      });
+      }));
+      tunerString.addEventListener('change', () => { window.tunerTargetString = stringMode ? Number(tunerString.value) : 0; if (refOscNode) { stopRefTone(); startRefTone(); } });
 
       function stopRefTone() {
-        if (refOscNode) {
-          try {
-            refOscNode.osc1.stop();
-            refOscNode.osc2.stop();
-            refOscNode.gain.disconnect();
-          } catch {}
-          refOscNode = null;
-        }
-        refToneBtn.setAttribute('aria-pressed', 'false');
-        refToneBtn.textContent = '🔊 参考音';
+        if (refOscNode) { try { refOscNode.osc1.stop(); refOscNode.osc2.stop(); refOscNode.gain.disconnect(); } catch {} refOscNode = null; }
+        refToneBtn.setAttribute('aria-pressed', 'false'); refToneBtn.textContent = '🔊 参考音';
       }
-
       function startRefTone() {
-        const idx = Math.max(0, Math.min(openFreqs.length - 1, (Number(tunerString.value) || 1) - 1));
-        const freq = openFreqs[idx] * a4Ratio();
-        const ctxAudio = window.InstrumentSampleEngine.context;
-        const osc1 = ctxAudio.createOscillator();
-        const osc2 = ctxAudio.createOscillator();
-        const filter = ctxAudio.createBiquadFilter();
-        const gain = ctxAudio.createGain();
-        osc1.type = 'triangle';
-        osc2.type = 'sine';
-        osc1.frequency.value = freq;
-        osc2.frequency.value = freq * 2; // 2nd harmonic helps small speakers hear low B/E clearly
-        filter.type = 'lowpass';
-        filter.frequency.value = freq * 4.5;
-        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime);
-        gain.gain.linearRampToValueAtTime(0.2, ctxAudio.currentTime + 0.04);
-        osc1.connect(filter);
-        osc2.connect(filter);
-        filter.connect(gain).connect(ctxAudio.destination);
-        osc1.start();
-        osc2.start();
-        refOscNode = { osc1, osc2, gain };
-        refToneBtn.setAttribute('aria-pressed', 'true');
-        refToneBtn.textContent = `⏹ ${stringNames[idx]} (${freq.toFixed(1)}Hz)`;
+        const idx = Math.max(0, Math.min(openFreqs.length - 1, (Number(tunerString.value) || 1) - 1)), freq = openFreqs[idx] * a4Ratio();
+        const ctxAudio = window.InstrumentSampleEngine.context, osc1 = ctxAudio.createOscillator(), osc2 = ctxAudio.createOscillator(), filter = ctxAudio.createBiquadFilter(), gain = ctxAudio.createGain();
+        osc1.type = 'triangle'; osc2.type = 'sine'; osc1.frequency.value = freq; osc2.frequency.value = freq * 2;
+        filter.type = 'lowpass'; filter.frequency.value = freq * 4.5;
+        gain.gain.setValueAtTime(0.001, ctxAudio.currentTime); gain.gain.linearRampToValueAtTime(0.2, ctxAudio.currentTime + 0.04);
+        osc1.connect(filter); osc2.connect(filter); filter.connect(gain).connect(ctxAudio.destination); osc1.start(); osc2.start();
+        refOscNode = { osc1, osc2, gain }; refToneBtn.setAttribute('aria-pressed', 'true'); refToneBtn.textContent = `⏹ ${stringNames[idx]} (${freq.toFixed(1)}Hz)`;
       }
-
       refToneBtn.addEventListener('click', () => (refOscNode ? stopRefTone() : startRefTone()));
+      window.addEventListener('basslinetuningchange', e => { rebuildTunerStrings(e.detail.names); if (refOscNode) stopRefTone(); });
 
-      window.addEventListener('basslinetuningchange', e => {
-        rebuildTunerStrings(e.detail.names);
-        if (refOscNode) stopRefTone();
-      });
-
+      let listenBuffer = null;
+      let coarseBuf = null;
+      let coarsePref = null;
+      let coarseScores = null;
       function fallbackPitch(buffer, sampleRate) {
+        const len = buffer.length;
         let energy = 0;
-        for (const value of buffer) energy += value * value;
-        const level = Math.sqrt(energy / buffer.length);
+        for (let i = 0; i < len; i += 4) { const v = buffer[i]; energy += v * v; }
+        const level = Math.sqrt(energy / (len >> 2));
         if (level < 0.0025) return [0, 0, level];
-        const minLag = Math.max(2, Math.floor(sampleRate / profile.maxFrequency));
-        const maxLag = Math.min(buffer.length - 2, Math.floor(sampleRate / profile.minFrequency));
-        let bestLag = 0;
-        let best = -1;
+        const D = 8;
+        const cLen = len >> 3;
+        if (!coarseBuf || coarseBuf.length !== cLen) {
+          coarseBuf = new Float32Array(cLen);
+          coarsePref = new Float64Array(cLen + 1);
+          coarseScores = new Float32Array(cLen);
+        }
+        let acc = 0;
+        for (let i = 0; i < cLen; i++) {
+          const base = i << 3;
+          const v = (buffer[base] + buffer[base + 1] + buffer[base + 2] + buffer[base + 3] +
+                     buffer[base + 4] + buffer[base + 5] + buffer[base + 6] + buffer[base + 7]) * 0.125;
+          coarseBuf[i] = v;
+          acc += v * v;
+          coarsePref[i + 1] = acc;
+        }
+        const cRate = sampleRate / D;
+        const minCLag = Math.max(2, Math.floor(cRate / profile.maxFrequency));
+        const maxCLag = Math.min(cLen - 4, Math.floor(cRate / profile.minFrequency));
+        let bestCLag = 0, bestC = -1;
+        for (let lag = minCLag; lag <= maxCLag; lag++) {
+          const n = cLen - lag;
+          let xy = 0;
+          for (let i = 0; i < n; i += 2) xy += coarseBuf[i] * coarseBuf[i + lag];
+          const xx = coarsePref[n] * 0.5;
+          const yy = (coarsePref[cLen] - coarsePref[lag]) * 0.5;
+          const score = xy / Math.sqrt(xx * yy || 1);
+          coarseScores[lag] = score;
+          if (score > bestC) { bestC = score; bestCLag = lag; }
+        }
+        if (!bestCLag || bestC <= 0.45) return [0, 0, level];
+        const threshold = bestC * 0.95;
+        for (let lag = minCLag + 1; lag < maxCLag; lag++) {
+          const s = coarseScores[lag];
+          if (s >= threshold && s >= coarseScores[lag - 1] && s >= coarseScores[lag + 1]) {
+            bestCLag = lag;
+            break;
+          }
+        }
+        const minLag = Math.max(2, bestCLag * D - D);
+        const maxLag = Math.min(len - 2, bestCLag * D + D);
+        let bestLag = 0, best = -1;
         for (let lag = minLag; lag <= maxLag; lag++) {
           let xy = 0, xx = 0, yy = 0;
-          for (let i = 0; i < buffer.length - lag; i += 2) {
+          const limit = len - lag;
+          for (let i = 0; i < limit; i += 4) {
             const a = buffer[i], b = buffer[i + lag];
-            xy += a * b;
-            xx += a * a;
-            yy += b * b;
+            xy += a * b; xx += a * a; yy += b * b;
           }
           const score = xy / Math.sqrt(xx * yy || 1);
-          if (score > best) {
-            best = score;
-            bestLag = lag;
-          }
+          if (score > best) { best = score; bestLag = lag; }
         }
         return bestLag && best > 0.58 ? [sampleRate / bestLag, Math.min(1, Math.max(0, best)), level] : [0, 0, level];
       }
@@ -1199,13 +904,16 @@
       function matchingPositions(freq) {
         const matches = [];
         const ratio = a4Ratio();
-        for (let string = 1; string <= stringCount; string++) {
-          for (let fret = 0; fret <= frets; fret++) {
-            const target = openFreqs[string - 1] * ratio * Math.pow(2, fret / 12);
+        const targetStr = window.tunerTargetString;
+        const startStr = targetStr || 1;
+        const endStr = targetStr || stringCount;
+        for (let string = startStr; string <= endStr; string++) {
+          const base = openFreqs[string - 1] * ratio;
+          const fret = Math.round(12 * Math.log2(freq / base)) || 0;
+          if (fret >= 0 && fret <= frets) {
+            const target = base * Math.pow(2, fret / 12);
             const cents = Math.abs(1200 * Math.log2(freq / target));
-            if (cents <= 50 && (!window.tunerTargetString || string === window.tunerTargetString)) {
-              matches.push({ string, fret, cents, target });
-            }
+            if (cents <= 50) matches.push({ string, fret, cents, target });
           }
         }
         return matches;
@@ -1216,7 +924,10 @@
         try {
           if (now - lastAnalysis >= 55) {
             lastAnalysis = now;
-            const buffer = new Float32Array(analyser.fftSize);
+            if (!listenBuffer || listenBuffer.length !== analyser.fftSize) {
+              listenBuffer = new Float32Array(analyser.fftSize);
+            }
+            const buffer = listenBuffer;
             analyser.getFloatTimeDomainData(buffer);
 
             let energy = 0;
@@ -1337,179 +1048,80 @@
       };
 
       stopMic.addEventListener('click', () => {
-        listening = false;
-        cancelAnimationFrame(raf);
-        window.dispatchEvent(new Event('basslineinputstopped'));
-        delete window.basslineInput;
-        stream?.getTracks().forEach(track => track.stop());
-        source?.disconnect();
-        source = null;
-        analyser = null;
-        audioContext?.close();
-        audioContext = null;
-        pitchDetector = null;
-        detected = null;
-        micLevelMeter.value = 0;
-        startMic.disabled = false;
-        stopMic.disabled = true;
-        tunerNote.textContent = '—';
-        tunerNote.classList.remove('in-tune');
-        tunerNeedle.style.left = '50%';
-        tunerNeedle.classList.remove('in-tune');
-        tunerState.textContent = '已停止收音';
-        delete tunerState.dataset.tune;
-        pitchStatus.textContent = '已停止收音';
-        refreshAudioPill();
-        draw();
+        listening = false; cancelAnimationFrame(raf);
+        window.dispatchEvent(new Event('basslineinputstopped')); delete window.basslineInput;
+        stream?.getTracks().forEach(t => t.stop()); source?.disconnect(); audioContext?.close();
+        source = analyser = audioContext = pitchDetector = detected = null;
+        micLevelMeter.value = 0; startMic.disabled = false; stopMic.disabled = true;
+        tunerNote.textContent = '—'; tunerNote.classList.remove('in-tune');
+        tunerNeedle.style.left = '50%'; tunerNeedle.classList.remove('in-tune');
+        tunerState.textContent = pitchStatus.textContent = '已停止收音'; delete tunerState.dataset.tune;
+        refreshAudioPill(); draw();
       });
 
-      // ==========================================
-      // 5. Precision Digital Metronome
-      // ==========================================
       const metro = {
-        bpm: 100,
-        top: 4,
-        bottom: 4,
-        sub: 1,
-        sound: 'electronic',
-        volume: 0.72,
-        accents: [2, 1, 1, 1],
-        countIn: 1,
-        ramp: false,
-        rampEvery: 4,
-        rampStep: 2,
-        rampTarget: 140,
-        muteChance: 0,
-        playing: false,
-        step: 0,
-        next: 0,
-        timer: 0,
-        context: null,
-        taps: [],
-        countdown: 0,
-        practiceBars: 0,
-        practiceMute: false
+        bpm: 100, top: 4, bottom: 4, sub: 1, sound: 'electronic', volume: 0.72, accents: [2, 1, 1, 1],
+        countIn: 1, ramp: false, rampEvery: 4, rampStep: 2, rampTarget: 140, muteChance: 0,
+        playing: false, step: 0, next: 0, timer: 0, context: null, taps: [], countdown: 0, practiceBars: 0, practiceMute: false
       };
-
       const metroNode = id => document.getElementById(id);
-      const metroBpm = metroNode('metroBpm');
-      const metroTop = metroNode('metroTop');
-      const metroBottom = metroNode('metroBottom');
-      const metroSub = metroNode('metroSub');
-      const metroSound = metroNode('metroSound');
-      const metroVolume = metroNode('metroVolume');
-      const metroPlay = metroNode('metroPlay');
-      const metroBeats = metroNode('metroBeats');
-      const metroReadout = metroNode('metroReadout');
+      const metroBpm = metroNode('metroBpm'), metroTop = metroNode('metroTop'), metroBottom = metroNode('metroBottom'),
+        metroSub = metroNode('metroSub'), metroSound = metroNode('metroSound'), metroVolume = metroNode('metroVolume'),
+        metroPlay = metroNode('metroPlay'), metroBeats = metroNode('metroBeats'), metroReadout = metroNode('metroReadout');
 
       function metroSave() {
         try {
-          window.StudioStorage.set(
-            'metronome',
-            JSON.stringify({
-              bpm: metro.bpm,
-              top: metro.top,
-              bottom: metro.bottom,
-              sub: metro.sub,
-              sound: metro.sound,
-              volume: metro.volume,
-              accents: metro.accents,
-              countIn: metro.countIn,
-              ramp: metro.ramp,
-              rampEvery: metro.rampEvery,
-              rampStep: metro.rampStep,
-              rampTarget: metro.rampTarget,
-              muteChance: metro.muteChance
-            })
-          );
+          window.StudioStorage.set('metronome', JSON.stringify({
+            bpm: metro.bpm, top: metro.top, bottom: metro.bottom, sub: metro.sub, sound: metro.sound, volume: metro.volume,
+            accents: metro.accents, countIn: metro.countIn, ramp: metro.ramp, rampEvery: metro.rampEvery,
+            rampStep: metro.rampStep, rampTarget: metro.rampTarget, muteChance: metro.muteChance
+          }));
         } catch {}
       }
-
       function metroLoad() {
         try {
           Object.assign(metro, JSON.parse(window.StudioStorage.get('metronome') || '{}'));
           if (!['electronic', 'wood', 'studio'].includes(metro.sound)) metro.sound = 'electronic';
         } catch {}
       }
-
       const metroStepSeconds = () => 60 / metro.bpm / metro.sub;
-
       function updateMetroHeaderPill() {
         metroPill.classList.toggle('live', metro.playing);
         metroPillText.textContent = `${metro.playing ? '▶ ' : ''}${metro.bpm} BPM · ${metro.top}/${metro.bottom}`;
       }
-
       function metroRender() {
-        metroBpm.value = metro.bpm;
-        metroTop.value = metro.top;
-        metroBottom.value = metro.bottom;
-        metroSub.value = metro.sub;
-        metroSound.value = metro.sound;
-        metroVolume.value = Math.round(metro.volume * 100);
+        metroBpm.value = metro.bpm; metroTop.value = metro.top; metroBottom.value = metro.bottom;
+        metroSub.value = metro.sub; metroSound.value = metro.sound; metroVolume.value = Math.round(metro.volume * 100);
         const subText = metroSub.options[metroSub.selectedIndex]?.text || '四分';
-        if (!metro.playing) {
-          metroReadout.textContent = `${metro.bpm} BPM · ${metro.top}/${metro.bottom} · ${subText}`;
-        }
+        if (!metro.playing) metroReadout.textContent = `${metro.bpm} BPM · ${metro.top}/${metro.bottom} · ${subText}`;
         updateMetroHeaderPill();
-
-        document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(chip => {
-          chip.setAttribute('aria-pressed', String(Number(chip.dataset.bpm) === metro.bpm));
-        });
-
-        metroBeats.replaceChildren();
-        metro.accents = Array.from({ length: metro.top }, (_, index) => metro.accents[index] ?? (index ? 1 : 2));
-        metro.accents.forEach((state, index) => {
-          const beat = document.createElement('button');
-          beat.type = 'button';
-          beat.className = 'metro-beat';
+        document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(c => c.setAttribute('aria-pressed', String(Number(c.dataset.bpm) === metro.bpm)));
+        metro.accents = Array.from({ length: metro.top }, (_, i) => metro.accents[i] ?? (i ? 1 : 2));
+        metroBeats.replaceChildren(...metro.accents.map((state, i) => {
+          const beat = Object.assign(document.createElement('button'), { type: 'button', className: 'metro-beat', textContent: String(i + 1), title: `${['静音拍', '普通拍', '强拍'][state]}（点击切换）` });
           beat.dataset.state = ['mute', 'normal', 'accent'][state];
-          beat.textContent = String(index + 1);
-          beat.title = `${['静音拍', '普通拍', '强拍'][state]}（点击切换）`;
-          beat.setAttribute('aria-label', `第 ${index + 1} 拍：${beat.title}`);
-          beat.addEventListener('click', () => {
-            metro.accents[index] = (state + 1) % 3;
-            metroRender();
-          });
-          metroBeats.append(beat);
-        });
+          beat.setAttribute('aria-label', `第 ${i + 1} 拍：${beat.title}`);
+          beat.addEventListener('click', () => { metro.accents[i] = (state + 1) % 3; metroRender(); });
+          return beat;
+        }));
         metroSave();
       }
-
       window.addEventListener('basslinesettingschange', () => {
-        renderScale();
-        rebuildTunerStrings();
-        if (refOscNode) {
-          stopRefTone();
-          startRefTone();
-        }
+        renderScale(); rebuildTunerStrings();
+        if (refOscNode) { stopRefTone(); startRefTone(); }
         draw();
       });
-
       function metroFlash(beat) {
-        metroBeats.querySelectorAll('.metro-beat').forEach((node, index) => {
-          node.classList.toggle('active', index === beat);
-        });
+        metroBeats.querySelectorAll('.metro-beat').forEach((n, i) => n.classList.toggle('active', i === beat));
         if (getSettings().visualFlash && metro.accents[beat] === 2) {
           const card = document.querySelector('.metronome-card');
-          if (card) {
-            card.classList.add('beat-flash');
-            setTimeout(() => card.classList.remove('beat-flash'), 120);
-          }
+          if (card) { card.classList.add('beat-flash'); setTimeout(() => card.classList.remove('beat-flash'), 120); }
         }
       }
-
       function preparePracticeBar() {
-        if (metro.countdown > 0) {
-          metro.practiceMute = false;
-          metroReadout.textContent = `预备拍倒数 ${metro.countdown} · ${metro.bpm} BPM`;
-          metro.countdown--;
-          return;
-        }
-        if (metro.ramp && metro.bpm < metro.rampTarget && metro.practiceBars > 0 && metro.practiceBars % metro.rampEvery === 0) {
-          metroSetBpm(Math.min(metro.rampTarget, metro.bpm + metro.rampStep));
-        }
-        metro.practiceBars++;
-        metro.practiceMute = Math.random() * 100 < metro.muteChance;
+        if (metro.countdown > 0) { metro.practiceMute = false; metroReadout.textContent = `预备拍倒数 ${metro.countdown} · ${metro.bpm} BPM`; metro.countdown--; return; }
+        if (metro.ramp && metro.bpm < metro.rampTarget && metro.practiceBars > 0 && metro.practiceBars % metro.rampEvery === 0) metroSetBpm(Math.min(metro.rampTarget, metro.bpm + metro.rampStep));
+        metro.practiceBars++; metro.practiceMute = Math.random() * 100 < metro.muteChance;
         metroReadout.textContent = `${metro.bpm} BPM · 第 ${metro.practiceBars} 小节${metro.practiceMute ? ' · 🔇 静音抗漂移检测' : ''}`;
       }
 
@@ -1517,261 +1129,106 @@
         if (metro.step % (metro.top * metro.sub) === 0) preparePracticeBar();
         const effectiveLevel = metro.practiceMute ? 0 : level;
         if (!effectiveLevel) return;
-
-        const osc = metro.context.createOscillator();
-        const gain = metro.context.createGain();
-        const accent = effectiveLevel === 2;
-
-        if (metro.sound === 'wood') {
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(accent ? 1320 : subBeat ? 760 : 980, when);
-        } else if (metro.sound === 'studio') {
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(accent ? 2100 : subBeat ? 1100 : 1480, when);
-          osc.frequency.exponentialRampToValueAtTime(accent ? 920 : 620, when + 0.025);
-        } else {
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(accent ? 1760 : subBeat ? 740 : 1040, when);
-        }
-
+        const osc = metro.context.createOscillator(), gain = metro.context.createGain(), accent = effectiveLevel === 2;
+        if (metro.sound === 'wood') { osc.type = 'triangle'; osc.frequency.setValueAtTime(accent ? 1320 : subBeat ? 760 : 980, when); }
+        else if (metro.sound === 'studio') { osc.type = 'sine'; osc.frequency.setValueAtTime(accent ? 2100 : subBeat ? 1100 : 1480, when); osc.frequency.exponentialRampToValueAtTime(accent ? 920 : 620, when + 0.025); }
+        else { osc.type = 'square'; osc.frequency.setValueAtTime(accent ? 1760 : subBeat ? 740 : 1040, when); }
         const peak = metro.volume * (accent ? 0.22 : subBeat ? 0.06 : 0.12);
         gain.gain.setValueAtTime(0.0001, when);
         gain.gain.linearRampToValueAtTime(Math.max(0.0002, peak), when + 0.002);
         gain.gain.exponentialRampToValueAtTime(0.0008, when + (metro.sound === 'wood' ? 0.055 : 0.036));
-        osc.connect(gain).connect(metro.context.destination);
-        osc.start(when);
-        osc.stop(when + 0.065);
+        osc.connect(gain).connect(metro.context.destination); osc.start(when); osc.stop(when + 0.065);
       }
-
       function metroSchedule() {
         while (metro.next < metro.context.currentTime + 0.12) {
-          const beat = Math.floor(metro.step / metro.sub) % metro.top;
-          const subBeat = metro.step % metro.sub;
-          const level = subBeat ? 1 : metro.accents[beat];
-          metroClick(metro.next, level, subBeat);
+          const beat = Math.floor(metro.step / metro.sub) % metro.top, subBeat = metro.step % metro.sub;
+          metroClick(metro.next, subBeat ? 1 : metro.accents[beat], subBeat);
           const delay = Math.max(0, (metro.next - metro.context.currentTime) * 1000);
           if (!subBeat) setTimeout(() => metro.playing && metroFlash(beat), delay);
-          metro.next += metroStepSeconds();
-          metro.step++;
+          metro.next += metroStepSeconds(); metro.step++;
         }
       }
-
       async function metroStart() {
-        metro.context ??= window.createStudioAudioContext();
-        await metro.context.resume();
-        metro.countdown = metro.countIn;
-        metro.practiceBars = 0;
-        metro.practiceMute = false;
-        metro.step = 0;
-        metro.next = metro.context.currentTime + 0.05;
-        metro.playing = true;
-        metroPlay.textContent = '■ 暂停';
-        metroPlay.setAttribute('aria-pressed', 'true');
-        updateMetroHeaderPill();
-        clearInterval(metro.timer);
-        metro.timer = setInterval(metroSchedule, 25);
-        metroSchedule();
+        metro.context ??= window.createStudioAudioContext(); await metro.context.resume();
+        Object.assign(metro, { countdown: metro.countIn, practiceBars: 0, practiceMute: false, step: 0, next: metro.context.currentTime + 0.05, playing: true });
+        metroPlay.textContent = '■ 暂停'; metroPlay.setAttribute('aria-pressed', 'true'); updateMetroHeaderPill();
+        clearInterval(metro.timer); metro.timer = setInterval(metroSchedule, 25); metroSchedule();
       }
-
       function metroStop() {
-        clearInterval(metro.timer);
-        metro.playing = false;
-        metro.practiceMute = false;
-        metroPlay.textContent = '▶ 开始';
-        metroPlay.setAttribute('aria-pressed', 'false');
-        metroBeats.querySelectorAll('.metro-beat').forEach(node => node.classList.remove('active'));
-        metroRender();
+        clearInterval(metro.timer); metro.playing = metro.practiceMute = false;
+        metroPlay.textContent = '▶ 开始'; metroPlay.setAttribute('aria-pressed', 'false');
+        metroBeats.querySelectorAll('.metro-beat').forEach(n => n.classList.remove('active')); metroRender();
       }
-
-      function metroSetBpm(value) {
-        metro.bpm = Math.max(20, Math.min(400, Math.round(Number(value) || 100)));
-        metroRender();
-      }
+      function metroSetBpm(value) { metro.bpm = Math.max(20, Math.min(400, Math.round(Number(value) || 100))); metroRender(); }
       window.setMetronomeBpm = metroSetBpm;
+      metroLoad(); metroSetBpm(metro.bpm);
 
-      metroLoad();
-      metroSetBpm(metro.bpm);
-
-      metroTop.addEventListener('change', () => {
-        metro.top = Number(metroTop.value);
-        metroRender();
-      });
-      metroBottom.addEventListener('change', () => {
-        metro.bottom = Number(metroBottom.value);
-        metroRender();
-      });
-      metroSub.addEventListener('change', () => {
-        metro.sub = Number(metroSub.value);
-        metroRender();
-      });
-      metroSound.addEventListener('change', () => {
-        metro.sound = metroSound.value;
-        metroSave();
-      });
-      metroVolume.addEventListener('input', () => {
-        metro.volume = Number(metroVolume.value) / 100;
-        metroSave();
-      });
+      metroTop.addEventListener('change', () => { metro.top = Number(metroTop.value); metroRender(); });
+      metroBottom.addEventListener('change', () => { metro.bottom = Number(metroBottom.value); metroRender(); });
+      metroSub.addEventListener('change', () => { metro.sub = Number(metroSub.value); metroRender(); });
+      metroSound.addEventListener('change', () => { metro.sound = metroSound.value; metroSave(); });
+      metroVolume.addEventListener('input', () => { metro.volume = Number(metroVolume.value) / 100; metroSave(); });
       metroBpm.addEventListener('change', () => metroSetBpm(metroBpm.value));
-      metroNode('metroMinus5').addEventListener('click', () => metroSetBpm(metro.bpm - 5));
-      metroNode('metroMinus').addEventListener('click', () => metroSetBpm(metro.bpm - 1));
-      metroNode('metroPlus').addEventListener('click', () => metroSetBpm(metro.bpm + 1));
-      metroNode('metroPlus5').addEventListener('click', () => metroSetBpm(metro.bpm + 5));
-      document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(chip => {
-        chip.addEventListener('click', () => metroSetBpm(Number(chip.dataset.bpm)));
-      });
-
+      [['metroMinus5', -5], ['metroMinus', -1], ['metroPlus', 1], ['metroPlus5', 5]].forEach(([id, d]) => metroNode(id).addEventListener('click', () => metroSetBpm(metro.bpm + d)));
+      document.querySelectorAll('.metro-preset-chips [data-bpm]').forEach(c => c.addEventListener('click', () => metroSetBpm(Number(c.dataset.bpm))));
       metroPlay.addEventListener('click', () => (metro.playing ? metroStop() : metroStart()));
-
       metroNode('metroTap').addEventListener('click', () => {
         const now = performance.now();
-        metro.taps = metro.taps.filter(time => now - time < 2400);
-        metro.taps.push(now);
+        metro.taps = metro.taps.filter(t => now - t < 2400); metro.taps.push(now);
         if (metro.taps.length > 1) {
-          const intervals = metro.taps.slice(1).map((time, idx) => time - metro.taps[idx]);
-          const avg = intervals.reduce((s, v) => s + v, 0) / intervals.length;
-          metroSetBpm(60000 / avg);
+          const ivs = metro.taps.slice(1).map((t, i) => t - metro.taps[i]);
+          metroSetBpm(60000 / (ivs.reduce((s, v) => s + v, 0) / ivs.length));
         }
       });
-
-      window.addEventListener('keydown', event => {
-        if (getSettings().shortcuts === false) return;
-        if (document.querySelector('dialog[open]')) return;
-        if (/INPUT|SELECT|TEXTAREA|BUTTON/.test(event.target.tagName)) return;
-        if (event.ctrlKey || event.metaKey || event.altKey) return;
-        if (event.code === 'Space') {
-          event.preventDefault();
-          metro.playing ? metroStop() : metroStart();
-        } else if (event.code === 'KeyT') {
-          event.preventDefault();
-          metroNode('metroTap')?.click();
-        } else if (event.code === 'BracketLeft') {
-          event.preventDefault();
-          metroSetBpm(metro.bpm - 5);
-        } else if (event.code === 'BracketRight') {
-          event.preventDefault();
-          metroSetBpm(metro.bpm + 5);
-        }
+      window.addEventListener('keydown', e => {
+        if (getSettings().shortcuts === false || document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.code === 'Space') { e.preventDefault(); metro.playing ? metroStop() : metroStart(); }
+        else if (e.code === 'KeyT') { e.preventDefault(); metroNode('metroTap')?.click(); }
+        else if (e.code === 'BracketLeft') { e.preventDefault(); metroSetBpm(metro.bpm - 5); }
+        else if (e.code === 'BracketRight') { e.preventDefault(); metroSetBpm(metro.bpm + 5); }
       });
 
-      const countInNode = metroNode('metroCountIn');
-      const rampNode = metroNode('metroRamp');
-      const rampEveryNode = metroNode('metroRampEvery');
-      const rampStepNode = metroNode('metroRampStep');
-      const rampTargetNode = metroNode('metroRampTarget');
-      const muteChanceNode = metroNode('metroMuteChance');
-      countInNode.value = metro.countIn;
-      rampNode.checked = metro.ramp;
-      rampEveryNode.value = metro.rampEvery;
-      rampStepNode.value = metro.rampStep;
-      rampTargetNode.value = metro.rampTarget;
-      muteChanceNode.value = metro.muteChance;
-
-      [
-        [countInNode, 'countIn'],
-        [rampEveryNode, 'rampEvery'],
-        [rampStepNode, 'rampStep'],
-        [rampTargetNode, 'rampTarget'],
-        [muteChanceNode, 'muteChance']
-      ].forEach(([node, key]) =>
+      const countInNode = metroNode('metroCountIn'), rampNode = metroNode('metroRamp'), rampEveryNode = metroNode('metroRampEvery'),
+        rampStepNode = metroNode('metroRampStep'), rampTargetNode = metroNode('metroRampTarget'), muteChanceNode = metroNode('metroMuteChance');
+      countInNode.value = metro.countIn; rampNode.checked = metro.ramp; rampEveryNode.value = metro.rampEvery;
+      rampStepNode.value = metro.rampStep; rampTargetNode.value = metro.rampTarget; muteChanceNode.value = metro.muteChance;
+      [[countInNode, 'countIn'], [rampEveryNode, 'rampEvery'], [rampStepNode, 'rampStep'], [rampTargetNode, 'rampTarget'], [muteChanceNode, 'muteChance']].forEach(([node, key]) =>
         node.addEventListener('change', () => {
-          const val = Number(node.value);
-          const min = node.min === '' ? -Infinity : Number(node.min);
-          const max = node.max === '' ? Infinity : Number(node.max);
-          if (Number.isFinite(val)) {
-            metro[key] = Math.max(min, Math.min(max, val));
-            node.value = metro[key];
-            metroSave();
-          }
+          const val = Number(node.value), min = node.min === '' ? -Infinity : Number(node.min), max = node.max === '' ? Infinity : Number(node.max);
+          if (Number.isFinite(val)) { metro[key] = Math.max(min, Math.min(max, val)); node.value = metro[key]; metroSave(); }
         })
       );
-      rampNode.addEventListener('change', () => {
-        metro.ramp = rampNode.checked;
-        metroSave();
-      });
+      rampNode.addEventListener('change', () => { metro.ramp = rampNode.checked; metroSave(); });
 
-      // ==========================================
-      // 6. Unified 13-Chapter Theory & Gear Handbook
-      // ==========================================
-      const guideButton = document.querySelector('#guideButton');
-      const bassGuide = document.querySelector('#bassGuide');
-      const guideNav = document.querySelector('#guideNav');
-      const guideContent = document.querySelector('#guideContent');
-
+      const guideButton = document.querySelector('#guideButton'), bassGuide = document.querySelector('#bassGuide'),
+        guideNav = document.querySelector('#guideNav'), guideContent = document.querySelector('#guideContent');
       let { allChapters, gearExplain, pedalInfo, chainInfo } = profile.chapters;
-
       function showGuideChapter(index) {
         const chapter = allChapters[index];
         if (!chapter) return;
         guideContent.innerHTML = chapter.html;
-        guideNav.querySelectorAll('button[data-chapter]').forEach(btn => {
-          btn.setAttribute('aria-pressed', String(Number(btn.dataset.chapter) === index));
-        });
-
-        guideContent.querySelectorAll('[data-key]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            keySelect.value = btn.dataset.key;
-            modeSelect.value = btn.dataset.mode;
-            keySelect.dispatchEvent(new Event('change'));
-            bassGuide.close();
-          });
-        });
-
-        guideContent.querySelectorAll('[data-tuning]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            window.applyTuning(btn.dataset.tuning);
-            bassGuide.close();
-          });
-        });
-
-        guideContent.querySelectorAll('[data-gear]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            guideContent.querySelectorAll('[data-gear].active').forEach(el => el.classList.remove('active'));
+        guideNav.querySelectorAll('button[data-chapter]').forEach(btn => btn.setAttribute('aria-pressed', String(Number(btn.dataset.chapter) === index)));
+        guideContent.querySelectorAll('[data-key]').forEach(btn => btn.addEventListener('click', () => { keySelect.value = btn.dataset.key; modeSelect.value = btn.dataset.mode; keySelect.dispatchEvent(new Event('change')); bassGuide.close(); }));
+        guideContent.querySelectorAll('[data-tuning]').forEach(btn => btn.addEventListener('click', () => { window.applyTuning(btn.dataset.tuning); bassGuide.close(); }));
+        [['gear', gearExplain, '#gearExplain'], ['pedal', pedalInfo, '#pedalExplain'], ['chain', chainInfo, '#chainExplain']].forEach(([attr, dict, target]) => {
+          guideContent.querySelectorAll(`[data-${attr}]`).forEach(btn => btn.addEventListener('click', () => {
+            guideContent.querySelectorAll(`[data-${attr}].active`).forEach(el => el.classList.remove('active'));
             btn.classList.add('active');
-            const [name, desc] = gearExplain[btn.dataset.gear] || [];
-            if (name) guideContent.querySelector('#gearExplain').innerHTML = `<b>${name}</b><br>${desc}`;
-          });
-        });
-
-        guideContent.querySelectorAll('[data-pedal]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            guideContent.querySelectorAll('[data-pedal].active').forEach(el => el.classList.remove('active'));
-            btn.classList.add('active');
-            const [name, desc] = pedalInfo[btn.dataset.pedal] || [];
-            if (name) guideContent.querySelector('#pedalExplain').innerHTML = `<b>${name}</b><br>${desc}`;
-          });
-        });
-
-        guideContent.querySelectorAll('[data-chain]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            guideContent.querySelectorAll('[data-chain].active').forEach(el => el.classList.remove('active'));
-            btn.classList.add('active');
-            const [name, desc] = chainInfo[btn.dataset.chain] || [];
-            if (name) guideContent.querySelector('#chainExplain').innerHTML = `<b>${name}</b><br>${desc}`;
-          });
+            const [name, desc] = dict[btn.dataset[attr]] || [];
+            if (name) guideContent.querySelector(target).innerHTML = `<b>${name}</b><br>${desc}`;
+          }));
         });
       }
-
-      guideNav.replaceChildren();
       function rebuildGuideNav() {
         guideNav.replaceChildren();
-      allChapters.forEach((chapter, idx) => {
-        if (chapter.group) {
-          const groupLabel = document.createElement('div');
-          groupLabel.className = 'guide-nav-group';
-          groupLabel.textContent = chapter.group;
-          guideNav.append(groupLabel);
-        }
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.chapter = String(idx);
-        btn.textContent = chapter.title;
-        btn.addEventListener('click', () => showGuideChapter(idx));
-        guideNav.append(btn);
-      });
+        allChapters.forEach((chapter, idx) => {
+          if (chapter.group) guideNav.append(Object.assign(document.createElement('div'), { className: 'guide-nav-group', textContent: chapter.group }));
+          const btn = Object.assign(document.createElement('button'), { type: 'button', textContent: chapter.title });
+          btn.dataset.chapter = String(idx); btn.addEventListener('click', () => showGuideChapter(idx));
+          guideNav.append(btn);
+        });
       }
-      rebuildGuideNav();
-      showGuideChapter(0);
+      rebuildGuideNav(); showGuideChapter(0);
 
 
       window.playGuitarPluck = (frequency, duration = 0.85, when, gainScale = 1, position) => {

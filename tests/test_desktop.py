@@ -82,6 +82,30 @@ class PortPolicyTests(unittest.TestCase):
             self.assertIsNotNone(second)
             second[1](second[0])
 
+    def test_desktop_api_does_not_expose_window_publicly(self):
+        class FakeWindow:
+            def __init__(self):
+                self.titles = []
+
+            def set_title(self, title):
+                self.titles.append(title)
+
+        api = app.DesktopAPI()
+        fake = FakeWindow()
+        api._window = fake
+
+        public_attrs = [name for name in dir(api) if not name.startswith('_')]
+        self.assertEqual(public_attrs, ['set_instrument_title'])
+        self.assertFalse(hasattr(api, 'window'))
+
+        api.set_instrument_title('电贝斯')
+        api.set_instrument_title('电吉他')
+        api.set_instrument_title('ignored')
+        self.assertEqual(
+            fake.titles,
+            [f'{app.APP_NAME} · 电贝斯', f'{app.APP_NAME} · 电吉他'],
+        )
+
 
 if __name__ == '__main__':
     unittest.main()

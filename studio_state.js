@@ -19,8 +19,8 @@
       else if (name === 'defaultTuning') { if (!Object.hasOwn(window.InstrumentProfiles[instrument].tunings, value)) throw Error('无效调弦'); }
       else if (name === 'accent') { if (typeof value !== 'string' || !/^#[0-9a-f]{6}$/i.test(value)) throw Error('无效主题色'); }
       else if (name === 'audioDeviceId') { if (typeof value !== 'string' || value.length > 512) throw Error('无效设备'); }
-      else if (name === 'order') { if (!Array.isArray(value) || value.length > 5 || value.some(id => !['workbench', 'fretboard', 'circle', 'effects', 'score'].includes(id))) throw Error('无效面板顺序'); }
-      else if (name === 'modules') { if (!value || typeof value.circle !== 'boolean' || typeof value.drum !== 'boolean') throw Error('无效模块设置'); }
+      else if (name === 'order') { if (!Array.isArray(value) || value.length > 5 || new Set(value).size !== value.length || value.some(id => !['workbench', 'fretboard', 'circle', 'effects', 'score'].includes(id))) throw Error('无效面板顺序'); }
+      else if (name === 'modules') { if (!value || Array.isArray(value) || typeof value.circle !== 'boolean' || typeof value.drum !== 'boolean') throw Error('无效模块设置'); }
       else continue;
       result[name] = value;
     }
@@ -54,13 +54,15 @@
     get(name) { return bucket(name)[name] ?? null; },
     set(name, value) {
       if (![...globalKeys, ...independentKeys].includes(name)) throw Error('未知配置项');
+      if (typeof value !== 'string') throw Error(`无效的配置项：${name}`);
       JSON.parse(value);
       bucket(name)[name] = value; persist();
     },
     preferences(defaults) { return { ...defaults, ...state.global.preferences, ...state.instruments[state.activeInstrument].preferences }; },
     savePreferences(value) {
-      state.global.preferences = Object.fromEntries(Object.entries(value).filter(([name]) => !instrumentFields.includes(name)));
-      state.instruments[state.activeInstrument].preferences = Object.fromEntries(instrumentFields.filter(name => Object.hasOwn(value, name)).map(name => [name, value[name]]));
+      if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('无效偏好对象');
+      state.global.preferences = validatePreferences(value, null);
+      state.instruments[state.activeInstrument].preferences = validatePreferences(value, state.activeInstrument);
       persist();
     },
     export() { return JSON.parse(JSON.stringify({ app: 'Electric Instruments Studio', exportedAt: new Date().toISOString(), ...state })); },

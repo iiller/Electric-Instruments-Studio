@@ -37,16 +37,25 @@ class StaticHandler(SimpleHTTPRequestHandler):
     def log_message(self, *_args):
         pass
 
-    def do_GET(self):
+    def _is_allowed_request(self):
         path = Path(self.translate_path(self.path)).resolve()
         root = Path(self.directory).resolve()
         allowed = {'.html', '.css', '.js', '.mp3', '.png', '.ico', '.woff', '.woff2', '.otf', '.txt'}
         if path == root:
             self.path = '/index.html'
-        elif not path.is_relative_to(root) or any(p.startswith('.') for p in path.relative_to(root).parts) or path.suffix.lower() not in allowed:
+            return True
+        if not path.is_relative_to(root) or any(p.startswith('.') for p in path.relative_to(root).parts) or path.suffix.lower() not in allowed:
             self.send_error(404)
-            return
-        super().do_GET()
+            return False
+        return True
+
+    def do_GET(self):
+        if self._is_allowed_request():
+            super().do_GET()
+
+    def do_HEAD(self):
+        if self._is_allowed_request():
+            super().do_HEAD()
 
     def list_directory(self, _path):
         self.send_error(404)
@@ -82,9 +91,12 @@ def acquire_single_instance():
 
 
 class DesktopAPI:
+    def __init__(self):
+        self._window = None
+
     def set_instrument_title(self, label):
-        if label in ('电贝斯', '电吉他'):
-            self.window.set_title(f'{APP_NAME} · {label}')
+        if label in ('电贝斯', '电吉他') and self._window is not None:
+            self._window.set_title(f'{APP_NAME} · {label}')
 
 
 def set_window_icons(window, icon_path, cleanup):
@@ -133,11 +145,12 @@ def main():
         cleanup.callback(server.shutdown)
         APP_DATA.mkdir(parents=True, exist_ok=True)
         api = DesktopAPI()
-        api.window = webview.create_window(
+        window = webview.create_window(
             APP_NAME, f'http://127.0.0.1:{server.server_port}/index.html', js_api=api,
             width=1440, height=940, min_size=(980, 720),
         )
-        api.window.events.before_show += lambda: set_window_icons(api.window, ROOT / 'bassline-studio-icon.ico', cleanup)
+        api._window = window
+        window.events.before_show += lambda: set_window_icons(window, ROOT / 'bassline-studio-icon.ico', cleanup)
         webview.start(icon=str(ROOT / 'bassline-studio-icon.ico'), gui='edgechromium',
                       private_mode=False, storage_path=str(APP_DATA / 'WebView2'))
 

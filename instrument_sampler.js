@@ -13,9 +13,14 @@
 
     bank() {
       const profile = window.InstrumentProfile;
-      if (!this.#banks.has(profile.id)) this.#banks.set(profile.id, {
-        samples: profile.sampleNotes.map(([midi, name]) => ({ midi, url: `./samples/${profile.id}-electric/${name}.mp3`, buffer: null }))
-      });
+      if (!this.#banks.has(profile.id)) {
+        const samples = profile.sampleNotes.map(([midi, name]) => ({ midi, url: `./samples/${profile.id}-electric/${name}.mp3`, buffer: null }));
+        const nearestByMidi = Array.from({ length: 128 }, (_, m) =>
+          samples.reduce((nearest, candidate) => Math.abs(candidate.midi - m) < Math.abs(nearest.midi - m) ? candidate : nearest)
+        );
+        const maxStrings = Math.max(...Object.values(profile.tunings).map(t => t.names.length));
+        this.#banks.set(profile.id, { samples, nearestByMidi, maxStrings });
+      }
       return this.#banks.get(profile.id);
     }
 
@@ -28,6 +33,7 @@
           voice.sources.forEach(source => source.stop(now + release));
         } catch {}
       }
+      this.#active.clear();
       this.#voices = new WeakMap();
     }
 
@@ -52,21 +58,19 @@
     }
 
     playNote({ stringIndex, fret, midi, frequency, duration = window.InstrumentProfile.duration }, { destination, when, gainScale = 1 } = {}) {
-      if (!Number.isFinite(frequency) || frequency <= 15 || !Number.isFinite(midi) || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(gainScale) || gainScale < 0 || (when !== undefined && !Number.isFinite(when))) return;
+      if (!Number.isFinite(frequency) || frequency <= 15 || !Number.isFinite(midi) || !Number.isFinite(duration) || duration <= 0 || !Number.isFinite(gainScale) || gainScale <= 0 || (when !== undefined && !Number.isFinite(when))) return;
       if (this.#context?.state !== 'running') this.unlock().catch(() => {});
       const context = this.#context;
       if (!context) return;
       const profile = window.InstrumentProfile;
       const { sampleOffset, cutoffByString } = profile;
-      const samples = this.bank().samples;
+      const bank = this.bank();
       const start = Math.max(context.currentTime, when ?? context.currentTime);
       const output = destination ?? context.destination;
       let voices = this.#voices.get(output);
       if (!voices) this.#voices.set(output, voices = new Map());
 
-      const sample = samples.reduce((nearest, candidate) =>
-        Math.abs(candidate.midi - midi) < Math.abs(nearest.midi - midi) ? candidate : nearest
-      );
+      const sample = bank.nearestByMidi[Math.max(0, Math.min(127, Math.round(midi)))];
       const filter = context.createBiquadFilter();
       filter.type = 'lowpass';
       const gain = context.createGain();
@@ -111,7 +115,7 @@
       else envelope.exponentialRampToValueAtTime(0.0008, releaseStart);
       envelope.linearRampToValueAtTime(0, end);
 
-      const physicalString = Number.isInteger(stringIndex) && stringIndex >= 1 && stringIndex <= Math.max(...Object.values(profile.tunings).map(t => t.names.length));
+      const physicalString = Number.isInteger(stringIndex) && stringIndex >= 1 && stringIndex <= bank.maxStrings;
       const previous = physicalString ? voices.get(stringIndex) : null;
       if (previous?.end > start) {
         const stopAt = Math.min(previous.end, start + release);
@@ -120,7 +124,7 @@
         previous.sources.forEach(source => source.stop(stopAt));
       }
 
-      const voice = { envelope, end, sources };
+      const voice = { envelope, start, end, sources };
       this.#active.add(voice);
       if (physicalString) voices.set(stringIndex, voice);
       sources[0].onended = () => {

@@ -46,62 +46,13 @@
   };
 
   const PROG_PRESETS = {
-    rock: {
-      id: 'rock',
-      label: '摇滚强力',
-      major: [{ d: 0 }, { d: 3 }, { d: 4 }, { d: 3 }],
-      minor: [{ d: 0 }, { d: 6 }, { d: 5 }, { d: 4, forceDom7: true }],
-      dorian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }],
-      mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }]
-    },
-    pop: {
-      id: 'pop',
-      label: '流行经典',
-      major: [{ d: 0 }, { d: 4 }, { d: 5 }, { d: 3 }],
-      minor: [{ d: 0 }, { d: 5 }, { d: 2 }, { d: 6 }],
-      dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 6 }],
-      mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }]
-    },
-    jazz: {
-      id: 'jazz',
-      label: '爵士 ii-V-I',
-      major: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 5 }],
-      minor: [{ d: 1 }, { d: 4, forceDom7: true }, { d: 0 }, { d: 0 }],
-      dorian: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 3 }],
-      mixolydian: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 6 }]
-    },
-    circle4: {
-      id: 'circle4',
-      label: '四度循环',
-      major: [{ d: 5 }, { d: 1 }, { d: 4 }, { d: 0 }],
-      minor: [{ d: 0 }, { d: 3 }, { d: 6 }, { d: 2 }],
-      dorian: [{ d: 0 }, { d: 3 }, { d: 6 }, { d: 2 }],
-      mixolydian: [{ d: 5 }, { d: 1 }, { d: 4 }, { d: 0 }]
-    },
-    blues: {
-      id: 'blues',
-      label: '布鲁斯骨架',
-      major: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }],
-      minor: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }],
-      dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }],
-      mixolydian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }]
-    },
-    funk: {
-      id: 'funk',
-      label: '放克律动',
-      major: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 1 }],
-      minor: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 6 }],
-      dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 3 }],
-      mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }]
-    },
-    motown: {
-      id: 'motown',
-      label: '摩城经典',
-      major: [{ d: 0 }, { d: 5 }, { d: 3 }, { d: 4 }],
-      minor: [{ d: 0 }, { d: 6 }, { d: 5 }, { d: 4, forceDom7: true }],
-      dorian: [{ d: 0 }, { d: 2 }, { d: 3 }, { d: 6 }],
-      mixolydian: [{ d: 0 }, { d: 5 }, { d: 3 }, { d: 6 }]
-    }
+    rock: { id: 'rock', label: '摇滚强力', major: [{ d: 0 }, { d: 3 }, { d: 4 }, { d: 3 }], minor: [{ d: 0 }, { d: 6 }, { d: 5 }, { d: 4, forceDom7: true }], dorian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }], mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }] },
+    pop: { id: 'pop', label: '流行经典', major: [{ d: 0 }, { d: 4 }, { d: 5 }, { d: 3 }], minor: [{ d: 0 }, { d: 5 }, { d: 2 }, { d: 6 }], dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 6 }], mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }] },
+    jazz: { id: 'jazz', label: '爵士 ii-V-I', major: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 5 }], minor: [{ d: 1 }, { d: 4, forceDom7: true }, { d: 0 }, { d: 0 }], dorian: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 3 }], mixolydian: [{ d: 1 }, { d: 4 }, { d: 0 }, { d: 6 }] },
+    circle4: { id: 'circle4', label: '四度循环', major: [{ d: 5 }, { d: 1 }, { d: 4 }, { d: 0 }], minor: [{ d: 0 }, { d: 3 }, { d: 6 }, { d: 2 }], dorian: [{ d: 0 }, { d: 3 }, { d: 6 }, { d: 2 }], mixolydian: [{ d: 5 }, { d: 1 }, { d: 4 }, { d: 0 }] },
+    blues: { id: 'blues', label: '布鲁斯骨架', major: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }], minor: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }], dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }], mixolydian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 4 }] },
+    funk: { id: 'funk', label: '放克律动', major: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 1 }], minor: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 6 }], dorian: [{ d: 0 }, { d: 3 }, { d: 0 }, { d: 3 }], mixolydian: [{ d: 0 }, { d: 6 }, { d: 3 }, { d: 0 }] },
+    motown: { id: 'motown', label: '摩城经典', major: [{ d: 0 }, { d: 5 }, { d: 3 }, { d: 4 }], minor: [{ d: 0 }, { d: 6 }, { d: 5 }, { d: 4, forceDom7: true }], dorian: [{ d: 0 }, { d: 2 }, { d: 3 }, { d: 6 }], mixolydian: [{ d: 0 }, { d: 5 }, { d: 3 }, { d: 6 }] }
   };
 
   function normalizeModeId(rawMode) {
@@ -203,12 +154,17 @@
     return { pos, ring };
   }
 
+  const diatonicCache = new Map();
   function getDiatonicContext(rootInput, rawModeId = 'major', options = {}) {
     const modeId = normalizeModeId(rawModeId);
-    const mode = MODE_BY_ID[modeId];
     const rootPc = pcIndex(rootInput);
     const seventh = options.seventh !== false;
     const accidentalSetting = options.accidental || 'sharp';
+    const flat6Flag = options.flat6 === undefined ? '' : String(Boolean(options.flat6));
+    const cacheKey = `${rootPc}|${modeId}|${seventh ? 1 : 0}|${accidentalSetting}|${flat6Flag}`;
+    const hit = diatonicCache.get(cacheKey);
+    if (hit) return hit;
+    const mode = MODE_BY_ID[modeId];
 
     const parentMajorPc = (rootPc - mode.semitoneShift + 12) % 12;
     const parentPos = circlePosOfMajorPc(parentMajorPc);
@@ -308,7 +264,7 @@
     const rightSlot = getWheelSlotLabels((parentPos + 1) % 12, preferFlat6);
     const parentSlot = getWheelSlotLabels(parentPos, preferFlat6);
 
-    return {
+    const result = {
       rootPc,
       rootSharp: SHARP_PCS[rootPc],
       rootDisplay: scaleNotesDisplay[0],
@@ -331,6 +287,9 @@
       scaleNotesPc,
       chords
     };
+    if (diatonicCache.size > 512) diatonicCache.clear();
+    diatonicCache.set(cacheKey, result);
+    return result;
   }
 
   function resolveProgressionBar(ctx, spec) {
@@ -420,55 +379,21 @@
           { midi: rootMidi, role: 'R' }
         ];
       } else if (style === 'root5') {
-        rawBeats = [
-          { midi: rootMidi, role: 'R' },
-          { midi: fifthMidi, role: chord.fifthInterval === 6 ? '♭5' : '5' },
-          { midi: octaveMidi, role: octaveMidi === rootMidi + 12 ? '8' : '5' },
-          { midi: fifthMidi, role: chord.fifthInterval === 6 ? '♭5' : '5' }
-        ];
+        const fRole = chord.fifthInterval === 6 ? '♭5' : '5';
+        rawBeats = [{ midi: rootMidi, role: 'R' }, { midi: fifthMidi, role: fRole }, { midi: octaveMidi, role: octaveMidi === rootMidi + 12 ? '8' : '5' }, { midi: fifthMidi, role: fRole }];
       } else if (style === 'arpeggio') {
-        const lastMidi = ctx.seventh ? seventhMidi : octaveMidi;
-        const lastRole = ctx.seventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8';
         rawBeats = [
-          { midi: rootMidi, role: 'R' },
-          { midi: thirdMidi, role: chord.thirdInterval === 4 ? '3' : '♭3' },
+          { midi: rootMidi, role: 'R' }, { midi: thirdMidi, role: chord.thirdInterval === 4 ? '3' : '♭3' },
           { midi: fifthMidi, role: chord.fifthInterval === 6 ? '♭5' : '5' },
-          { midi: lastMidi, role: lastRole }
+          { midi: ctx.seventh ? seventhMidi : octaveMidi, role: ctx.seventh ? (chord.seventhInterval === 11 ? '7' : '♭7') : '8' }
         ];
       } else {
-        // Walking Bass: 1 = Root, 2 = 3rd, 3 = 5th, 4 = Chromatic Half-Step Approach to next Root
-        const below = nextRootMidi - 1;
-        const above = nextRootMidi + 1;
-        const candidates = [below, above].filter(m => m >= minPlayable && m !== fifthMidi);
-        let approachMidi = candidates[0] ?? below;
-        if (candidates.length === 2) {
-          approachMidi = Math.abs(candidates[0] - fifthMidi) <= Math.abs(candidates[1] - fifthMidi)
-            ? candidates[0]
-            : candidates[1];
-        } else if (!candidates.length) {
-          approachMidi = above >= minPlayable ? above : nextRootMidi + 1;
-        }
+        const below = nextRootMidi - 1, above = nextRootMidi + 1, cands = [below, above].filter(m => m >= minPlayable && m !== fifthMidi);
+        const approachMidi = cands.length === 2 ? (Math.abs(cands[0] - fifthMidi) <= Math.abs(cands[1] - fifthMidi) ? cands[0] : cands[1]) : (cands[0] ?? (above >= minPlayable ? above : below));
         const dir = approachMidi < nextRootMidi ? 'up' : 'down';
-        rawBeats = [
-          { midi: rootMidi, role: 'R' },
-          { midi: thirdMidi, role: chord.thirdInterval === 4 ? '3' : '♭3' },
-          { midi: fifthMidi, role: chord.fifthInterval === 6 ? '♭5' : '5' },
-          {
-            midi: approachMidi,
-            role: dir === 'up' ? '↗半音' : '↘半音',
-            isApproach: true,
-            approachDir: dir
-          }
-        ];
+        rawBeats = [{ midi: rootMidi, role: 'R' }, { midi: thirdMidi, role: chord.thirdInterval === 4 ? '3' : '♭3' }, { midi: fifthMidi, role: chord.fifthInterval === 6 ? '♭5' : '5' }, { midi: approachMidi, role: dir === 'up' ? '↗半音' : '↘半音', isApproach: true, approachDir: dir }];
       }
-
-      const beats = rawBeats.map((b, beatIdx) => ({
-        ...b,
-        beatIndex: beatIdx,
-        noteName: midiToDisplayName(b.midi, preferFlat),
-        shortName: formatPitchClass(((b.midi % 12) + 12) % 12, preferFlat ? 'flat' : 'sharp')
-      }));
-
+      const beats = rawBeats.map((b, beatIdx) => ({ ...b, beatIndex: beatIdx, noteName: midiToDisplayName(b.midi, preferFlat), shortName: formatPitchClass(((b.midi % 12) + 12) % 12, preferFlat ? 'flat' : 'sharp') }));
       return { barIndex: barIdx, chord, beats };
     });
   }
@@ -478,27 +403,15 @@
     for (let s = 0; s < tuningMidis.length; s++) {
       const fret = midi - tuningMidis[s];
       if (fret < 0 || fret > 15) continue;
-      // Prefer comfortable lower-mid neck (frets 1..9) and minimal hand travel
-      const shiftPenalty = Math.abs(fret - anchorFret);
-      const openPenalty = fret === 0 ? 0.65 : 0;
-      const highPenalty = fret > 9 ? (fret - 9) * 1.4 : 0;
-      const stringPenalty = s === 0 && fret < 5 ? 0.2 : 0;
-      const score = shiftPenalty + openPenalty + highPenalty + stringPenalty;
-      if (!best || score < best.score) {
-        best = { stringIndex: s + 1, fret, score };
-      }
+      const score = Math.abs(fret - anchorFret) + (fret === 0 ? 0.65 : 0) + (fret > 9 ? (fret - 9) * 1.4 : 0) + (s === 0 && fret < 5 ? 0.2 : 0);
+      if (!best || score < best.score) best = { stringIndex: s + 1, fret, score };
     }
-    if (best) return { stringIndex: best.stringIndex, fret: best.fret };
-    const lastIdx = tuningMidis.length - 1;
-    const clamped = Math.max(0, Math.min(24, midi - tuningMidis[lastIdx]));
-    return { stringIndex: tuningMidis.length, fret: clamped };
+    return best ? { stringIndex: best.stringIndex, fret: best.fret } : { stringIndex: tuningMidis.length, fret: Math.max(0, Math.min(24, midi - tuningMidis[tuningMidis.length - 1])) };
   }
 
   function mapNotesToBassTab(bars, tuningInput) {
     const tuning = tuningInput || { names: ['G', 'D', 'A', 'E', 'B'], midis: [43, 38, 33, 28, 23] };
-    const names = tuning.names || ['G', 'D', 'A', 'E'];
-    const midis = tuning.midis || [43, 38, 33, 28];
-
+    const names = tuning.names || ['G', 'D', 'A', 'E'], midis = tuning.midis || [43, 38, 33, 28];
     let anchorFret = 4;
     const positionedBars = bars.map(bar => ({
       ...bar,
@@ -508,25 +421,12 @@
         return { ...beat, stringIndex: pos.stringIndex, fret: pos.fret };
       })
     }));
-
-    const headerSegments = positionedBars.map(bar => ` ${bar.chord.symbol.padEnd(11, ' ')}`);
-    const header = `   |${headerSegments.join('|')}|`;
-
+    const header = `   |${positionedBars.map(b => ` ${b.chord.symbol.padEnd(11, ' ')}`).join('|')}|`;
     const lines = names.map((strName, strIdx) => {
-      const barCells = positionedBars.map(bar =>
-        bar.beats.map(beat => {
-          if (beat.stringIndex !== strIdx + 1) return '---';
-          const fStr = String(beat.fret);
-          return fStr.length === 1 ? `-${fStr}-` : `${fStr}-`;
-        }).join('')
-      );
-      return `${strName.padEnd(2, ' ')} |${barCells.join('|')}|`;
+      const cells = positionedBars.map(bar => bar.beats.map(b => b.stringIndex !== strIdx + 1 ? '---' : (b.fret < 10 ? `-${b.fret}-` : `${b.fret}-`)).join(''));
+      return `${strName.padEnd(2, ' ')} |${cells.join('|')}|`;
     });
-
-    return {
-      bars: positionedBars,
-      text: `${header}\n${lines.join('\n')}`
-    };
+    return { bars: positionedBars, text: `${header}\n${lines.join('\n')}` };
   }
 
   const OPEN_GUITAR_CHORDS = {
@@ -543,9 +443,19 @@
   };
 
   // Keep curated six-string grips; movable voicings use the tuning's two lowest strings.
+  const voicingCache = new Map();
   function buildGuitarChordVoicing(chord, style = 'strum', tuningInput) {
     const tuning = tuningInput || { names: ['e', 'B', 'G', 'D', 'A', 'E'], midis: [64, 59, 55, 50, 45, 40] };
     const midis = tuning.midis || [64, 59, 55, 50, 45, 40]; // idx 0 = high e (str 1), idx 5 = low E (str 6)
+    const vKey = `${chord.rootPc}|${chord.quality}|${style}|${midis.join(',')}`;
+    const cached = voicingCache.get(vKey);
+    if (cached) return cached;
+    const res = buildGuitarChordVoicingUncached(chord, style, midis);
+    if (voicingCache.size > 2048) voicingCache.clear();
+    voicingCache.set(vKey, res);
+    return res;
+  }
+  function buildGuitarChordVoicingUncached(chord, style, midis) {
 
     const standard = midis.length === 6 && [64, 59, 55, 50, 45, 40].every((midi, i) => midis[i] === midi);
     const fromFrets = frets => {
@@ -757,45 +667,7 @@
     }
   }
 
-  function renderTrebleClefStaff(ctx) {
-    staffSvg.replaceChildren();
-    // 5 staff lines: F5(16), D5(24), B4(32), G4(40), E4(48)
-    [16, 24, 32, 40, 48].forEach(y => {
-      staffSvg.append(svgEl('line', { x1: 8, y1: y, x2: 204, y2: y, class: 'cof-staff-line' }));
-    });
-    // Crisp vector Treble (G) Clef centered on G4 line (y=40)
-    const clefStem = svgEl('path', {
-      d: 'M 28 57 C 24 57, 22 54, 24 52 C 26 50, 29 52, 28 55 L 28 11 C 28 7, 34 7, 34 13 C 34 20, 21 27, 20 36 C 19 45, 28 49, 34 45 C 39 41, 38 33, 31 33 C 25 33, 24 39, 28 42',
-      class: 'cof-clef-stroke'
-    });
-    staffSvg.append(clefStem);
-
-    // Classical Treble Clef sharp/flat vertical coordinates
-    const sharpYs = [16, 28, 12, 24, 36, 20, 32];
-    const flatYs = [32, 20, 36, 24, 40, 28, 44];
-    const count = Math.abs(ctx.sigCount);
-    const isSharp = ctx.sigCount > 0;
-    const ys = isSharp ? sharpYs : flatYs;
-
-    for (let i = 0; i < count; i++) {
-      const x = 56 + i * 16;
-      const y = ys[i];
-      staffSvg.append(svgEl('text', {
-        x,
-        y: y + 5,
-        class: `cof-staff-acc ${isSharp ? 'sharp' : 'flat'}`,
-        'text-anchor': 'middle'
-      }, isSharp ? '♯' : '♭'));
-    }
-
-    if (ctx.sigCount === 0) {
-      staffSvg.append(svgEl('text', { x: 122, y: 36, class: 'cof-staff-empty', 'text-anchor': 'middle' }, '无升降号 · C / Am'));
-      sigTextNode.innerHTML = `<strong>调号：0 升降号</strong><small>母大调 ${ctx.parentMajorDisplay} · 全自然音</small>`;
-    } else {
-      const sym = isSharp ? '♯' : '♭';
-      sigTextNode.innerHTML = `<strong>调号：${count}${sym}（${ctx.accidentals.join(' ')}）</strong><small>同调号母大调 ${ctx.parentMajorDisplay} / ${ctx.relativeMinorDisplay}</small>`;
-    }
-  }
+  function renderTrebleClefStaff(ctx) { renderClefStaff(ctx, true); }
 
   // Export testable pure engine
   window.GuitarCircleEngine = window.BasslineCircleEngine = {
@@ -898,41 +770,23 @@
   panel.dataset.workspace = 'theory';
   panel.innerHTML = `
     <div class="circle-head">
-      <div>
-        <span class="circle-kicker">HARMONY &amp; BASS CHORD WHEEL</span>
-        <h2>五度圈与贝斯和声工作台</h2>
-        <p class="card-subtitle">外环大调 · 中环小调 · 内环减七。支持七大教会调式、低音谱号调号、和声功能映射与 Walking Bass 走线生成。</p>
-      </div>
+      <div><span class="circle-kicker">HARMONY &amp; BASS CHORD WHEEL</span><h2>五度圈与贝斯和声工作台</h2><p class="card-subtitle">外环大调 · 中环小调 · 内环减七。支持七大教会调式、低音谱号调号、和声功能映射与 Walking Bass 走线生成。</p></div>
       <div class="cof-toolbar">
-        <div class="cof-seg" role="group" aria-label="和弦叠置类型">
-          <button type="button" data-seventh="0" aria-pressed="false">三和弦</button>
-          <button type="button" data-seventh="1" aria-pressed="true">七和弦</button>
-        </div>
+        <div class="cof-seg" role="group" aria-label="和弦叠置类型"><button type="button" data-seventh="0" aria-pressed="false">三和弦</button><button type="button" data-seventh="1" aria-pressed="true">七和弦</button></div>
         <button type="button" id="cofFlat6Btn" hidden aria-pressed="false" title="在 6♯ (F♯) 与 6♭ (G♭) 等音调之间切换">F♯ / G♭</button>
         <button type="button" id="cofAuditionBtn" aria-pressed="true" title="点击调性或和弦时自动播放贝斯音色">🔊 点击试听</button>
       </div>
     </div>
-
     <div class="cof-grid">
-      <!-- Left: 3-Ring SVG Wheel + Bass Clef Key Signature + Function Filter -->
       <div class="cof-wheel-col">
         <div class="cof-wheel-controls">
           <button type="button" id="cofStepCCW" title="逆时针旋转一格（纯四度 / 下属方向）">← 纯四度 IV</button>
           <button type="button" id="cofRotateMode" aria-pressed="false" title="切换 C 固定在顶部或当前主调自动旋转置顶">🧭 C 置顶</button>
           <button type="button" id="cofStepCW" title="顺时针旋转一格（纯五度 / 属方向）">纯五度 V →</button>
         </div>
-
-        <div class="circle-stage" aria-label="互动三环五度圈">
-          <svg id="cofSvg" class="cof-svg" viewBox="0 0 460 460" role="img" aria-label="三环五度圈"></svg>
-          <button type="button" id="circleCore" class="circle-core" title="点击切换到关系大小调 / 母大调"></button>
-        </div>
-
+        <div class="circle-stage" aria-label="互动三环五度圈"><svg id="cofSvg" class="cof-svg" viewBox="0 0 460 460" role="img" aria-label="三环五度圈"></svg><button type="button" id="circleCore" class="circle-core" title="点击切换到关系大小调 / 母大调"></button></div>
         <div class="cof-meta-strip">
-          <div class="cof-staff-card">
-            <svg id="cofStaffSvg" class="cof-staff-svg" viewBox="0 0 212 68" aria-label="低音谱号调号五线谱"></svg>
-            <div id="cofSigText" class="cof-sig-text"></div>
-          </div>
-
+          <div class="cof-staff-card"><svg id="cofStaffSvg" class="cof-staff-svg" viewBox="0 0 212 68" aria-label="低音谱号调号五线谱"></svg><div id="cofSigText" class="cof-sig-text"></div></div>
           <div class="cof-func-bar" role="group" aria-label="按和声功能筛选高亮">
             <button type="button" class="cof-func-pill active" data-func="ALL" aria-pressed="true">全部功能</button>
             <button type="button" class="cof-func-pill" data-func="T" aria-pressed="false"><i class="dot-t"></i>T 主功能</button>
@@ -941,114 +795,53 @@
           </div>
         </div>
       </div>
-
-      <!-- Right: Modes + Harmony Insight + 7 Diatonic Chords + Bassline Progression Lab -->
       <div class="cof-studio-col">
         <div class="cof-modes" id="cofModes" role="group" aria-label="教会调式切换"></div>
-
         <div id="circleHint" class="circle-hint"></div>
-
         <div class="circle-chord-section">
-          <div class="cof-section-row">
-            <small class="circle-chord-label">顺阶和弦导航（点击映射指板并试听 · 右侧「+」加入下方走线）</small>
-            <button type="button" id="cofClearChord" class="cof-mini-btn" hidden>清除指板和弦</button>
-          </div>
+          <div class="cof-section-row"><small class="circle-chord-label">顺阶和弦导航（点击映射指板并试听 · 右侧「+」加入下方走线）</small><button type="button" id="cofClearChord" class="cof-mini-btn" hidden>清除指板和弦</button></div>
           <div id="circleChords" class="circle-chords" role="group" aria-label="当前调顺阶和弦"></div>
           <div id="cofActiveChord" class="cof-active-chord" hidden></div>
         </div>
-
         <div class="cof-prog-lab">
           <div class="cof-prog-head">
-            <div>
-              <strong>Bassline 进行与 Walking Bass 实验室</strong>
-              <small>点选经典和弦套路或从上方「+」自由拼接（最多 8 小节），自动生成四分低音走线与实时 TAB</small>
-            </div>
+            <div><strong>Bassline 进行与 Walking Bass 实验室</strong><small>点选经典和弦套路或从上方「+」自由拼接（最多 8 小节），自动生成四分低音走线与实时 TAB</small></div>
             <div class="cof-prog-presets" id="cofPresets" role="group" aria-label="和弦进行套路预设"></div>
           </div>
-
           <div class="cof-prog-transport">
             <button type="button" id="cofProgPlay" class="cof-play-btn" aria-pressed="false">▶ 播放走线</button>
             <div class="cof-style-group" id="cofStyleGroup" role="group" aria-label="贝斯走线律动风格">
-              <button type="button" data-style="root" aria-pressed="false">根音稳拍</button>
-              <button type="button" data-style="root5" aria-pressed="false">根音+五度</button>
-              <button type="button" data-style="arpeggio" aria-pressed="false">和弦琶音</button>
-              <button type="button" data-style="walking" aria-pressed="true">Walking 趋近</button>
+              <button type="button" data-style="root" aria-pressed="false">根音稳拍</button><button type="button" data-style="root5" aria-pressed="false">根音+五度</button>
+              <button type="button" data-style="arpeggio" aria-pressed="false">和弦琶音</button><button type="button" data-style="walking" aria-pressed="true">Walking 趋近</button>
             </div>
-            <label class="cof-pad-toggle" title="播放低音走线时叠加柔和的电钢琴和弦铺底">
-              <input type="checkbox" id="cofPadToggle" checked> 和声伴奏
-            </label>
+            <label class="cof-pad-toggle" title="播放低音走线时叠加柔和的电钢琴和弦铺底"><input type="checkbox" id="cofPadToggle" checked> 和声伴奏</label>
             <button type="button" id="cofBpmBadge" class="cof-bpm-chip" title="点击快速切换常用速度（75/90/105/120/135 BPM，自动同步节拍器）"></button>
-            <button type="button" id="cofProgReset" class="cof-mini-btn">重置</button>
-            <button type="button" id="cofProgClear" class="cof-mini-btn">清空</button>
+            <button type="button" id="cofProgReset" class="cof-mini-btn">重置</button><button type="button" id="cofProgClear" class="cof-mini-btn">清空</button>
           </div>
-
           <div id="cofProgBars" class="cof-prog-bars" role="group" aria-label="和弦进行小节列表"></div>
-
-          <div class="cof-tab-box">
-            <div class="cof-tab-head">
-              <span id="cofTabTitle">实时贝斯 TAB</span>
-              <span id="cofTabHint">Beat 4 橙标 = 半音趋近音（Chromatic Approach）</span>
-            </div>
-            <pre id="cofTabPre" class="cof-tab-pre" aria-live="polite"></pre>
-          </div>
+          <div class="cof-tab-box"><div class="cof-tab-head"><span id="cofTabTitle">实时贝斯 TAB</span><span id="cofTabHint">Beat 4 橙标 = 半音趋近音（Chromatic Approach）</span></div><pre id="cofTabPre" class="cof-tab-pre" aria-live="polite"></pre></div>
         </div>
-
         <details class="cof-guide">
           <summary>贝斯手实战：为什么五度圈直接对应贝斯指板与 Walking Bass？</summary>
           <p><strong>1. 琴弦即五度圈：</strong>标准五弦贝斯从高到低 <b>G → D → A → E → B</b> 正是五度圈顺时针连续五格；反过来从低音弦向高音弦 <b>B → E → A → D → G</b> 则是逆时针纯四度进行——流行与爵士最核心的 <b>iii–vi–ii–V–I</b> 套路在指板上只需垂直跨弦即可走完。</p>
           <p><strong>2. T / S / D 功能推进：</strong><span class="tag-t">T 主功能</span>稳住调性归属，<span class="tag-s">S 下属功能</span>制造离开家门的推进感，<span class="tag-d">D 属功能</span>通过三全音张力强烈指向主和弦。在 <b>Walking 趋近</b>模式下，每小节第 4 拍会自动生成下一小节根音上下半音的趋近音。</p>
         </details>
       </div>
-    </div>
-  `;
+    </div>`;
 
   const anchor = document.querySelector('.practice-zone');
-  if (anchor) anchor.after(panel);
-  else main.append(panel);
+  if (anchor) anchor.after(panel); else main.append(panel);
+  const $ = s => panel.querySelector(s);
+  const cofSvg = $('#cofSvg'), coreNode = $('#circleCore'), staffSvg = $('#cofStaffSvg'), sigTextNode = $('#cofSigText'),
+    modesNode = $('#cofModes'), hintNode = $('#circleHint'), chordsNode = $('#circleChords'), activeChordNode = $('#cofActiveChord'),
+    clearChordBtn = $('#cofClearChord'), flat6Btn = $('#cofFlat6Btn'), auditionBtn = $('#cofAuditionBtn'), rotateModeBtn = $('#cofRotateMode'),
+    presetsNode = $('#cofPresets'), progPlayBtn = $('#cofProgPlay'), styleGroup = $('#cofStyleGroup'), padToggle = $('#cofPadToggle'),
+    bpmBadge = $('#cofBpmBadge'), progBarsNode = $('#cofProgBars'), tabTitleNode = $('#cofTabTitle'), tabPreNode = $('#cofTabPre');
 
-  // DOM Handles
-  const cofSvg = panel.querySelector('#cofSvg');
-  const coreNode = panel.querySelector('#circleCore');
-  const staffSvg = panel.querySelector('#cofStaffSvg');
-  const sigTextNode = panel.querySelector('#cofSigText');
-  const modesNode = panel.querySelector('#cofModes');
-  const hintNode = panel.querySelector('#circleHint');
-  const chordsNode = panel.querySelector('#circleChords');
-  const activeChordNode = panel.querySelector('#cofActiveChord');
-  const clearChordBtn = panel.querySelector('#cofClearChord');
-  const flat6Btn = panel.querySelector('#cofFlat6Btn');
-  const auditionBtn = panel.querySelector('#cofAuditionBtn');
-  const rotateModeBtn = panel.querySelector('#cofRotateMode');
-  const presetsNode = panel.querySelector('#cofPresets');
-  const progPlayBtn = panel.querySelector('#cofProgPlay');
-  const styleGroup = panel.querySelector('#cofStyleGroup');
-  const padToggle = panel.querySelector('#cofPadToggle');
-  const bpmBadge = panel.querySelector('#cofBpmBadge');
-  const progBarsNode = panel.querySelector('#cofProgBars');
-  const tabTitleNode = panel.querySelector('#cofTabTitle');
-  const tabPreNode = panel.querySelector('#cofTabPre');
-
-  // Component State
   const state = {
-    rootPc: 0,
-    modeId: 'major',
-    seventh: true,
-    flat6: false,
-    rotateToTop: false,
-    funcFilter: 'ALL',
-    activeDegree: -1,
-    auditionOnClick: true,
-    progPreset: 'pop',
-    progSpecs: [...PROG_PRESETS.pop.major],
-    bassStyle: 'walking',
-    guitarStyle: 'strum',
-    padEnabled: true,
-    playing: false,
-    playStep: 0,
-    playNextTime: 0,
-    playTimer: 0,
-    activeTimers: new Set(),
-    activePadNodes: new Set()
+    rootPc: 0, modeId: 'major', seventh: true, flat6: false, rotateToTop: false, funcFilter: 'ALL', activeDegree: -1,
+    auditionOnClick: true, progPreset: 'pop', progSpecs: [...PROG_PRESETS.pop.major], bassStyle: 'walking', guitarStyle: 'strum',
+    padEnabled: true, playing: false, playStep: 0, playNextTime: 0, playTimer: 0, activeTimers: new Set(), activePadNodes: new Set()
   };
 
   const storageKey = 'circle.state';
@@ -1217,158 +1010,68 @@
 
   function buildStaticWheelSvg() {
     cofSvg.replaceChildren();
-
-    const defs = svgEl('defs');
-    const glow = svgEl('filter', { id: 'cofKeyholeGlow', x: '-20%', y: '-20%', width: '140%', height: '140%' });
+    const defs = svgEl('defs'), glow = svgEl('filter', { id: 'cofKeyholeGlow', x: '-20%', y: '-20%', width: '140%', height: '140%' });
     glow.append(svgEl('feDropShadow', { dx: '0', dy: '0', stdDeviation: '3.2', 'flood-color': 'currentColor', 'flood-opacity': '0.45' }));
     defs.append(glow);
-    cofSvg.append(defs);
-
-    // Outer static directional cue & background ring
-    cofSvg.append(svgEl('circle', { cx: CX, cy: CY, r: 224, class: 'cof-outer-bezel' }));
-    cofSvg.append(svgEl('circle', { cx: CX, cy: CY, r: 202, class: 'cof-inner-well' }));
-
-    // Static top guide markers
-    const arrowLeft = svgEl('text', { x: 36, y: 22, class: 'cof-dir-hint', 'text-anchor': 'start' }, '↺ 四度 IV');
-    const arrowRight = svgEl('text', { x: 424, y: 22, class: 'cof-dir-hint', 'text-anchor': 'end' }, '五度 V ↻');
-    cofSvg.append(arrowLeft, arrowRight);
-
-    rotatorGroup = svgEl('g', { class: 'cof-rotator' });
-    cofSvg.append(rotatorGroup);
-
-    const ringDefs = [
-      { ring: 'major', rIn: R_MAJ_IN, rOut: R_MAJ_OUT, rMid: (R_MAJ_IN + R_MAJ_OUT) / 2 },
-      { ring: 'minor', rIn: R_MIN_IN, rOut: R_MIN_OUT, rMid: (R_MIN_IN + R_MIN_OUT) / 2 },
-      { ring: 'dim', rIn: R_DIM_IN, rOut: R_DIM_OUT, rMid: (R_DIM_IN + R_DIM_OUT) / 2 }
-    ];
-
-    const sliceGapDeg = 1.1;
-
+    cofSvg.append(defs, svgEl('circle', { cx: CX, cy: CY, r: 224, class: 'cof-outer-bezel' }), svgEl('circle', { cx: CX, cy: CY, r: 202, class: 'cof-inner-well' }),
+      svgEl('text', { x: 36, y: 22, class: 'cof-dir-hint', 'text-anchor': 'start' }, '↺ 四度 IV'),
+      svgEl('text', { x: 424, y: 22, class: 'cof-dir-hint', 'text-anchor': 'end' }, '五度 V ↻'));
+    rotatorGroup = svgEl('g', { class: 'cof-rotator' }); cofSvg.append(rotatorGroup);
+    const ringDefs = [{ ring: 'major', rIn: R_MAJ_IN, rOut: R_MAJ_OUT, rMid: (R_MAJ_IN + R_MAJ_OUT) / 2 }, { ring: 'minor', rIn: R_MIN_IN, rOut: R_MIN_OUT, rMid: (R_MIN_IN + R_MIN_OUT) / 2 }, { ring: 'dim', rIn: R_DIM_IN, rOut: R_DIM_OUT, rMid: (R_DIM_IN + R_DIM_OUT) / 2 }];
     for (let pos = 0; pos < 12; pos++) {
-      const centerAngle = pos * 30;
-      const aStart = centerAngle - 15 + sliceGapDeg / 2;
-      const aEnd = centerAngle + 15 - sliceGapDeg / 2;
-
-      // Key signature badge on outer rim inside rotator
-      const rimPos = polar(CX, CY, R_RIM_MID, centerAngle);
+      const centerAngle = pos * 30, aStart = centerAngle - 14.45, aEnd = centerAngle + 14.45, rimPos = polar(CX, CY, R_RIM_MID, centerAngle);
       const rimWrap = svgEl('g', { class: 'cof-label-wrap cof-rim-wrap', 'data-pos': pos });
       const rimText = svgEl('text', { x: 0, y: 3.5, class: 'cof-rim-text', 'text-anchor': 'middle' });
-      rimWrap.append(rimText);
-      rimWrap.dataset.tx = rimPos.x.toFixed(2);
-      rimWrap.dataset.ty = rimPos.y.toFixed(2);
-      rotatorGroup.append(rimWrap);
-
+      rimWrap.append(rimText); rimWrap.dataset.tx = rimPos.x.toFixed(2); rimWrap.dataset.ty = rimPos.y.toFixed(2); rotatorGroup.append(rimWrap);
       ringDefs.forEach(({ ring, rIn, rOut, rMid }) => {
-        const g = svgEl('g', {
-          class: `cof-wedge cof-ring-${ring}`,
-          role: 'button',
-          tabindex: '0',
-          'data-pos': pos,
-          'data-ring': ring
-        });
-
-        const path = svgEl('path', { d: wedgePath(CX, CY, rIn, rOut, aStart, aEnd), class: 'cof-wedge-bg' });
-        const labelPos = polar(CX, CY, rMid, centerAngle);
-        const labelWrap = svgEl('g', { class: 'cof-label-wrap' });
-        const textMain = svgEl('text', {
-          x: 0,
-          y: ring === 'dim' ? 3.5 : -2,
-          class: 'cof-wedge-main',
-          'text-anchor': 'middle'
-        });
-        const textSub = ring === 'dim'
-          ? null
-          : svgEl('text', { x: 0, y: 12, class: 'cof-wedge-sub', 'text-anchor': 'middle' });
-
-        labelWrap.append(textMain);
-        if (textSub) labelWrap.append(textSub);
-        g.append(path, labelWrap);
-
+        const g = svgEl('g', { class: `cof-wedge cof-ring-${ring}`, role: 'button', tabindex: '0', 'data-pos': pos, 'data-ring': ring });
+        const path = svgEl('path', { d: wedgePath(CX, CY, rIn, rOut, aStart, aEnd), class: 'cof-wedge-bg' }), labelPos = polar(CX, CY, rMid, centerAngle);
+        const labelWrap = svgEl('g', { class: 'cof-label-wrap' }), textMain = svgEl('text', { x: 0, y: ring === 'dim' ? 3.5 : -2, class: 'cof-wedge-main', 'text-anchor': 'middle' });
+        const textSub = ring === 'dim' ? null : svgEl('text', { x: 0, y: 12, class: 'cof-wedge-sub', 'text-anchor': 'middle' });
+        labelWrap.append(textMain); if (textSub) labelWrap.append(textSub); g.append(path, labelWrap);
         const activateWedge = e => {
-          e.preventDefault();
-          const slot = getWheelSlotLabels(pos, state.flat6);
-          if (ring === 'major') {
-            setKeyAndMode(slot.majorPc, 'major', { audition: true });
-          } else if (ring === 'minor') {
-            setKeyAndMode(slot.minorPc, 'minor', { audition: true });
-          } else {
-            // Clicking diminished ring switches to its parent major if not already in it, and highlights vii°
+          e.preventDefault(); const slot = getWheelSlotLabels(pos, state.flat6);
+          if (ring === 'major') setKeyAndMode(slot.majorPc, 'major', { audition: true });
+          else if (ring === 'minor') setKeyAndMode(slot.minorPc, 'minor', { audition: true });
+          else {
             setKeyAndMode(slot.majorPc, 'major', { audition: false });
-            const ctx = currentContext();
-            const dimIdx = ctx.chords.findIndex(c => c.wheelPos === pos && c.wheelRing === 'dim');
+            const dimIdx = currentContext().chords.findIndex(c => c.wheelPos === pos && c.wheelRing === 'dim');
             if (dimIdx >= 0) selectDiatonicChord(dimIdx, { audition: true });
           }
         };
-
         g.addEventListener('click', activateWedge);
-        g.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') activateWedge(e);
-        });
-
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') activateWedge(e); });
         rotatorGroup.append(g);
-        wedgeGroups.push({
-          pos,
-          ring,
-          group: g,
-          path,
-          labelWrap,
-          textMain,
-          textSub,
-          tx: labelPos.x,
-          ty: labelPos.y,
-          rimWrap,
-          rimText
-        });
+        wedgeGroups.push({ pos, ring, group: g, path, labelWrap, textMain, textSub, tx: labelPos.x, ty: labelPos.y, rimWrap, rimText });
       });
     }
-
-    // Progression arc overlay & Diatonic keyhole contour above wedges
-    progOverlayGroup = svgEl('g', { class: 'cof-prog-overlay' });
-    keyholePathEl = svgEl('path', { class: 'cof-keyhole', filter: 'url(#cofKeyholeGlow)' });
+    progOverlayGroup = svgEl('g', { class: 'cof-prog-overlay' }); keyholePathEl = svgEl('path', { class: 'cof-keyhole', filter: 'url(#cofKeyholeGlow)' });
     rotatorGroup.append(progOverlayGroup, keyholePathEl);
   }
 
-  function renderBassClefStaff(ctx) {
+  function renderClefStaff(ctx, treble = false) {
     staffSvg.replaceChildren();
-    // 5 staff lines (G2, B2, D3, F3, A3)
-    [16, 24, 32, 40, 48].forEach(y => {
-      staffSvg.append(svgEl('line', { x1: 8, y1: y, x2: 204, y2: y, class: 'cof-staff-line' }));
-    });
-    // Crisp vector Bass Clef (F3 on y=24)
-    const clefPath = svgEl('path', {
-      d: 'M 20 26 C 20 17, 32 15, 36 22 C 40 29, 34 40, 21 47',
-      class: 'cof-clef-stroke'
-    });
-    const clefDotMain = svgEl('circle', { cx: 22.5, cy: 25.5, r: 2.8, class: 'cof-clef-fill' });
-    const clefDotUp = svgEl('circle', { cx: 42, cy: 20, r: 2, class: 'cof-clef-fill' });
-    const clefDotDown = svgEl('circle', { cx: 42, cy: 28, r: 2, class: 'cof-clef-fill' });
-    staffSvg.append(clefPath, clefDotMain, clefDotUp, clefDotDown);
-
-    // Sharp/Flat accidental Y positions in Bass Clef
-    const sharpYs = [24, 36, 20, 32, 44, 28, 40];
-    const flatYs = [40, 28, 44, 32, 48, 36, 52];
-    const count = Math.abs(ctx.sigCount);
-    const isSharp = ctx.sigCount > 0;
-    const ys = isSharp ? sharpYs : flatYs;
-
-    for (let i = 0; i < count; i++) {
-      const x = 58 + i * 16;
-      const y = ys[i];
-      const glyph = svgEl('text', {
-        x,
-        y: y + 5,
-        class: `cof-staff-acc ${isSharp ? 'sharp' : 'flat'}`,
-        'text-anchor': 'middle'
-      }, isSharp ? '♯' : '♭');
-      staffSvg.append(glyph);
+    [16, 24, 32, 40, 48].forEach(y => staffSvg.append(svgEl('line', { x1: 8, y1: y, x2: 204, y2: y, class: 'cof-staff-line' })));
+    if (treble) {
+      staffSvg.append(svgEl('path', { d: 'M 28 57 C 24 57, 22 54, 24 52 C 26 50, 29 52, 28 55 L 28 11 C 28 7, 34 7, 34 13 C 34 20, 21 27, 20 36 C 19 45, 28 49, 34 45 C 39 41, 38 33, 31 33 C 25 33, 24 39, 28 42', class: 'cof-clef-stroke' }));
+    } else {
+      staffSvg.append(
+        svgEl('path', { d: 'M 20 26 C 20 17, 32 15, 36 22 C 40 29, 34 40, 21 47', class: 'cof-clef-stroke' }),
+        svgEl('circle', { cx: 22.5, cy: 25.5, r: 2.8, class: 'cof-clef-fill' }),
+        svgEl('circle', { cx: 42, cy: 20, r: 2, class: 'cof-clef-fill' }),
+        svgEl('circle', { cx: 42, cy: 28, r: 2, class: 'cof-clef-fill' })
+      );
     }
-
+    const isSharp = ctx.sigCount > 0, count = Math.abs(ctx.sigCount);
+    const ys = treble ? (isSharp ? [16, 28, 12, 24, 36, 20, 32] : [32, 20, 36, 24, 40, 28, 44]) : (isSharp ? [24, 36, 20, 32, 44, 28, 40] : [40, 28, 44, 32, 48, 36, 52]);
+    for (let i = 0; i < count; i++) {
+      staffSvg.append(svgEl('text', { x: (treble ? 56 : 58) + i * 16, y: ys[i] + 5, class: `cof-staff-acc ${isSharp ? 'sharp' : 'flat'}`, 'text-anchor': 'middle' }, isSharp ? '♯' : '♭'));
+    }
     if (ctx.sigCount === 0) {
       staffSvg.append(svgEl('text', { x: 122, y: 36, class: 'cof-staff-empty', 'text-anchor': 'middle' }, '无升降号 · C / Am'));
       sigTextNode.innerHTML = `<strong>调号：0 升降号</strong><small>母大调 ${ctx.parentMajorDisplay} · 全自然音</small>`;
     } else {
-      const sym = isSharp ? '♯' : '♭';
-      sigTextNode.innerHTML = `<strong>调号：${count}${sym}（${ctx.accidentals.join(' ')}）</strong><small>同调号母大调 ${ctx.parentMajorDisplay} / ${ctx.relativeMinorDisplay}</small>`;
+      sigTextNode.innerHTML = `<strong>调号：${count}${isSharp ? '♯' : '♭'}（${ctx.accidentals.join(' ')}）</strong><small>同调号母大调 ${ctx.parentMajorDisplay} / ${ctx.relativeMinorDisplay}</small>`;
     }
   }
 
@@ -1402,212 +1105,109 @@
   }
 
   function renderWheel(ctx) {
-    const rawAngle = -(ctx.parentPos * 30);
-    const wheelAngle = state.rotateToTop ? (((rawAngle % 360) + 540) % 360 - 180) : 0;
+    const rawAngle = -(ctx.parentPos * 30), wheelAngle = state.rotateToTop ? (((rawAngle % 360) + 540) % 360 - 180) : 0;
     rotatorGroup.style.transform = `rotate(${wheelAngle}deg)`;
-
-    const chordByWheelKey = new Map();
-    ctx.chords.forEach(c => {
-      chordByWheelKey.set(`${c.wheelPos}:${c.wheelRing}`, c);
-    });
-
+    const chordByWheelKey = new Map(ctx.chords.map(c => [`${c.wheelPos}:${c.wheelRing}`, c]));
     const activeChord = state.activeDegree >= 0 ? ctx.chords[state.activeDegree] : null;
-    const playingBar = state.playing ? state.generatedBars?.[Math.floor(state.playStep / 4)] : null;
-    const playingChord = playingBar?.chord || null;
+    const playingChord = state.playing ? state.generatedBars?.[Math.floor(state.playStep / 4)]?.chord || null : null;
 
     wedgeGroups.forEach(item => {
-      const slot = getWheelSlotLabels(item.pos, state.flat6);
-      const key = `${item.pos}:${item.ring}`;
-      const diatonicChord = chordByWheelKey.get(key);
-
-      const baseLabel = item.ring === 'major'
-        ? slot.majorDisplay
-        : item.ring === 'minor'
-          ? slot.minorDisplay
-          : slot.dimDisplay;
-
+      const slot = getWheelSlotLabels(item.pos, state.flat6), diatonicChord = chordByWheelKey.get(`${item.pos}:${item.ring}`);
+      const baseLabel = item.ring === 'major' ? slot.majorDisplay : item.ring === 'minor' ? slot.minorDisplay : slot.dimDisplay;
       item.textMain.textContent = diatonicChord ? diatonicChord.symbol : baseLabel;
-      if (item.textSub) {
-        item.textSub.textContent = diatonicChord ? diatonicChord.roman : '';
-      }
-
+      if (item.textSub) item.textSub.textContent = diatonicChord ? diatonicChord.roman : '';
       if (item.ring === 'major') {
         item.rimText.textContent = slot.sigBadge;
         item.rimWrap.setAttribute('transform', `translate(${item.rimWrap.dataset.tx}, ${item.rimWrap.dataset.ty}) rotate(${-wheelAngle})`);
         item.rimWrap.classList.toggle('is-parent', item.pos === ctx.parentPos);
       }
-
       item.labelWrap.setAttribute('transform', `translate(${item.tx.toFixed(2)}, ${item.ty.toFixed(2)}) rotate(${-wheelAngle})`);
-
-      const isDiatonic = Boolean(diatonicChord);
-      const isTonic = Boolean(diatonicChord && diatonicChord.degreeIndex === 0);
-      const isSelectedChord = Boolean(activeChord && diatonicChord && activeChord.degreeIndex === diatonicChord.degreeIndex);
-      const isPlayingChord = Boolean(playingChord && playingChord.wheelPos === item.pos && playingChord.wheelRing === item.ring);
-      const isFuncMatch = state.funcFilter === 'ALL' || (diatonicChord && diatonicChord.func === state.funcFilter);
-
+      const isDiatonic = Boolean(diatonicChord), isFuncMatch = state.funcFilter === 'ALL' || (diatonicChord && diatonicChord.func === state.funcFilter);
       item.group.classList.toggle('is-diatonic', isDiatonic);
-      item.group.classList.toggle('is-tonic', isTonic);
-      item.group.classList.toggle('is-selected-chord', isSelectedChord);
-      item.group.classList.toggle('is-playing-chord', isPlayingChord);
+      item.group.classList.toggle('is-tonic', Boolean(diatonicChord && diatonicChord.degreeIndex === 0));
+      item.group.classList.toggle('is-selected-chord', Boolean(activeChord && diatonicChord && activeChord.degreeIndex === diatonicChord.degreeIndex));
+      item.group.classList.toggle('is-playing-chord', Boolean(playingChord && playingChord.wheelPos === item.pos && playingChord.wheelRing === item.ring));
       item.group.classList.toggle('is-func-dim', isDiatonic && !isFuncMatch);
-
       if (diatonicChord) {
         item.group.setAttribute('data-func', diatonicChord.func);
         item.group.setAttribute('aria-label', `${diatonicChord.symbol}（${diatonicChord.roman} · ${diatonicChord.funcLabel}）`);
       } else {
         item.group.removeAttribute('data-func');
-        const ringDesc = item.ring === 'major' ? '大调' : item.ring === 'minor' ? '小调' : '减和弦';
-        item.group.setAttribute('aria-label', `切换到 ${baseLabel} ${ringDesc}`);
+        item.group.setAttribute('aria-label', `切换到 ${baseLabel} ${item.ring === 'major' ? '大调' : item.ring === 'minor' ? '小调' : '减和弦'}`);
       }
     });
-
     keyholePathEl.setAttribute('d', keyholePath(CX, CY, ctx.parentPos));
-
-    // Progression visual path on the circle
     progOverlayGroup.replaceChildren();
-    const bars = state.generatedBars || [];
-    const ringRadius = { major: (R_MAJ_IN + R_MAJ_OUT) / 2, minor: (R_MIN_IN + R_MIN_OUT) / 2, dim: (R_DIM_IN + R_DIM_OUT) / 2 };
+    const bars = state.generatedBars || [], ringRadius = { major: (R_MAJ_IN + R_MAJ_OUT) / 2, minor: (R_MIN_IN + R_MIN_OUT) / 2, dim: (R_DIM_IN + R_DIM_OUT) / 2 };
     for (let i = 0; i < bars.length - 1; i++) {
-      const a = bars[i].chord;
-      const b = bars[i + 1].chord;
+      const a = bars[i].chord, b = bars[i + 1].chord;
       const pa = polar(CX, CY, ringRadius[a.wheelRing] || R_MAJ_OUT - 24, a.wheelPos * 30);
       const pb = polar(CX, CY, ringRadius[b.wheelRing] || R_MAJ_OUT - 24, b.wheelPos * 30);
       if (Math.hypot(pa.x - pb.x, pa.y - pb.y) < 3) continue;
-      const ctrlX = (pa.x + pb.x) / 2 * 0.72 + CX * 0.28;
-      const ctrlY = (pa.y + pb.y) / 2 * 0.72 + CY * 0.28;
-      progOverlayGroup.append(svgEl('path', {
-        d: `M ${pa.x.toFixed(1)} ${pa.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`,
-        class: 'cof-prog-arc'
-      }));
+      const ctrlX = (pa.x + pb.x) / 2 * 0.72 + CX * 0.28, ctrlY = (pa.y + pb.y) / 2 * 0.72 + CY * 0.28;
+      progOverlayGroup.append(svgEl('path', { d: `M ${pa.x.toFixed(1)} ${pa.y.toFixed(1)} Q ${ctrlX.toFixed(1)} ${ctrlY.toFixed(1)} ${pb.x.toFixed(1)} ${pb.y.toFixed(1)}`, class: 'cof-prog-arc' }));
     }
-
-    // Hub badge
-    const relTargetLabel = ctx.modeId === 'major'
-      ? `关系小调 ${ctx.relativeMinorDisplay} ↻`
-      : `母大调 ${ctx.parentMajorDisplay} ↻`;
-    coreNode.innerHTML = `
-      <b>${ctx.rootDisplay} ${ctx.mode.short}</b>
-      <small>${relTargetLabel}</small>
-    `;
+    coreNode.innerHTML = `<b>${ctx.rootDisplay} ${ctx.mode.short}</b><small>${ctx.modeId === 'major' ? `关系小调 ${ctx.relativeMinorDisplay} ↻` : `母大调 ${ctx.parentMajorDisplay} ↻`}</small>`;
   }
 
   function renderModes(ctx) {
-    modesNode.replaceChildren();
-    MODES.forEach(m => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cof-mode-btn';
+    modesNode.replaceChildren(...MODES.map(m => {
+      const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'cof-mode-btn', textContent: m.short, title: `${m.label}：${m.colorTag}` });
       btn.setAttribute('aria-pressed', String(m.id === ctx.modeId));
-      btn.textContent = m.short;
-      btn.title = `${m.label}：${m.colorTag}`;
-      btn.addEventListener('click', () => {
-        setKeyAndMode(state.rootPc, m.id, { audition: state.auditionOnClick });
-      });
-      modesNode.append(btn);
-    });
+      btn.addEventListener('click', () => setKeyAndMode(state.rootPc, m.id, { audition: state.auditionOnClick }));
+      return btn;
+    }));
   }
 
   function renderHint(ctx) {
     const sigText = ctx.sigCount === 0 ? '无升降号' : `${ctx.sigBadge}（${ctx.accidentals.join(' ')}）`;
-    hintNode.innerHTML = `
-      <div class="cof-hint-top">
-        <b>${ctx.rootDisplay} ${ctx.mode.label}</b>
-        <span class="cof-mode-tag">${ctx.mode.colorTag}</span>
-      </div>
+    hintNode.innerHTML = `<div class="cof-hint-top"><b>${ctx.rootDisplay} ${ctx.mode.label}</b><span class="cof-mode-tag">${ctx.mode.colorTag}</span></div>
       <div class="cof-hint-notes">音阶构成：<b>${ctx.scaleNotesDisplay.join(' · ')}</b> ｜ 调号：${sigText} ｜ 四度下属 <b>${ctx.leftSlot.majorDisplay}</b> · 五度属 <b>${ctx.rightSlot.majorDisplay}</b></div>
-      <div class="cof-hint-tip">🎸 贝斯思路：${ctx.mode.tip}</div>
-    `;
+      <div class="cof-hint-tip">🎸 贝斯思路：${ctx.mode.tip}</div>`;
   }
 
   function renderChords(ctx) {
-    chordsNode.replaceChildren();
-    ctx.chords.forEach(chord => {
-      const isSelected = state.activeDegree === chord.degreeIndex;
-      const isDimmed = state.funcFilter !== 'ALL' && chord.func !== state.funcFilter;
-
+    chordsNode.replaceChildren(...ctx.chords.map(chord => {
+      const isSelected = state.activeDegree === chord.degreeIndex, isDimmed = state.funcFilter !== 'ALL' && chord.func !== state.funcFilter;
       const card = document.createElement('div');
       card.className = `circle-chord-card${isSelected ? ' active' : ''}${isDimmed ? ' func-dim' : ''}`;
       card.dataset.func = chord.func;
-
-      const mainBtn = document.createElement('button');
-      mainBtn.type = 'button';
-      mainBtn.className = 'circle-chord-chip';
+      const mainBtn = Object.assign(document.createElement('button'), {
+        type: 'button', className: 'circle-chord-chip',
+        title: `${chord.symbol}（${chord.roman} · ${chord.funcLabel}）：${chord.tonesDisplay.join(' ')}`,
+        innerHTML: `<span class="chord-card-top"><small class="chord-roman">${chord.roman}</small><i class="chord-func-tag" data-func="${chord.func}">${chord.func}</i></span><b class="chord-symbol">${chord.symbol}</b><span class="chord-tones">${chord.tonesDisplay.join('·')}</span>`
+      });
       mainBtn.setAttribute('aria-pressed', String(isSelected));
-      mainBtn.innerHTML = `
-        <span class="chord-card-top">
-          <small class="chord-roman">${chord.roman}</small>
-          <i class="chord-func-tag" data-func="${chord.func}">${chord.func}</i>
-        </span>
-        <b class="chord-symbol">${chord.symbol}</b>
-        <span class="chord-tones">${chord.tonesDisplay.join('·')}</span>
-      `;
-      mainBtn.title = `${chord.symbol}（${chord.roman} · ${chord.funcLabel}）：${chord.tonesDisplay.join(' ')}`;
-      mainBtn.addEventListener('click', () => {
-        if (state.activeDegree === chord.degreeIndex) {
-          clearSelectedChord();
-        } else {
-          selectDiatonicChord(chord.degreeIndex, { audition: state.auditionOnClick });
-        }
-      });
-
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'chord-add-btn';
-      addBtn.textContent = '+';
-      addBtn.title = `将 ${chord.symbol} 加入下方贝斯进行（最多 8 小节）`;
+      mainBtn.addEventListener('click', () => state.activeDegree === chord.degreeIndex ? clearSelectedChord() : selectDiatonicChord(chord.degreeIndex, { audition: state.auditionOnClick }));
+      const addBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'chord-add-btn', textContent: '+', title: `将 ${chord.symbol} 加入下方贝斯进行（最多 8 小节）` });
       addBtn.setAttribute('aria-label', `将 ${chord.symbol} 加入下方和弦进行`);
-      addBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        appendChordToProgression(chord.degreeIndex);
-      });
-
+      addBtn.addEventListener('click', e => { e.stopPropagation(); appendChordToProgression(chord.degreeIndex); });
       card.append(mainBtn, addBtn);
-      chordsNode.append(card);
-    });
+      return card;
+    }));
 
     const activeChord = state.activeDegree >= 0 ? ctx.chords[state.activeDegree] : null;
     clearChordBtn.hidden = !activeChord;
-    if (!activeChord) {
-      activeChordNode.hidden = true;
-      activeChordNode.replaceChildren();
-    } else {
-      activeChordNode.hidden = false;
-      const voicing = isGuitar() ? buildGuitarChordVoicing(activeChord, 'strum', getTuning()) : null;
-      const shapeHint = voicing ? `${voicing.bassString} 弦 ${voicing.bassFret} 品起手` : activeChord.thirdInterval === 4
-        ? '大三度（高一弦 −1 品）+ 纯五度（高一弦 +2 品）'
-        : activeChord.fifthInterval === 6
-          ? '小三度（高一弦 −2 品）+ 减五度（高一弦 +1 品）'
-          : '小三度（高一弦 −2 品）+ 纯五度（高一弦 +2 品）';
-
-      activeChordNode.innerHTML = `
-        <div class="cof-ac-info">
-          <span class="cof-ac-badge" data-func="${activeChord.func}">${activeChord.symbol} · ${activeChord.roman}</span>
-          <span>组成音：<b>${activeChord.tonesDisplay.join(' – ')}</b></span>
-          <small>指板几何：${shapeHint}</small>
-        </div>
-        <div class="cof-ac-actions">
-          <button type="button" data-action="arp">🎸 琶音试听</button>
-          <button type="button" data-action="pad">🎹 和弦试听 / 扫弦</button>
-          <button type="button" data-action="add">➕ 加入进行</button>
-        </div>
-      `;
-      activeChordNode.querySelector('[data-action="arp"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'arpeggio') : auditionChordArpeggio(activeChord, false));
-      activeChordNode.querySelector('[data-action="pad"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'strum') : playChordPad(activeChord, 1.4));
-      activeChordNode.querySelector('[data-action="add"]').addEventListener('click', () => appendChordToProgression(activeChord.degreeIndex));
-    }
+    if (!activeChord) { activeChordNode.hidden = true; activeChordNode.replaceChildren(); return; }
+    activeChordNode.hidden = false;
+    const voicing = isGuitar() ? buildGuitarChordVoicing(activeChord, 'strum', getTuning()) : null;
+    const shapeHint = voicing ? `${voicing.bassString} 弦 ${voicing.bassFret} 品起手`
+      : activeChord.thirdInterval === 4 ? '大三度（高一弦 −1 品）+ 纯五度（高一弦 +2 品）'
+      : activeChord.fifthInterval === 6 ? '小三度（高一弦 −2 品）+ 减五度（高一弦 +1 品）' : '小三度（高一弦 −2 品）+ 纯五度（高一弦 +2 品）';
+    activeChordNode.innerHTML = `<div class="cof-ac-info"><span class="cof-ac-badge" data-func="${activeChord.func}">${activeChord.symbol} · ${activeChord.roman}</span><span>组成音：<b>${activeChord.tonesDisplay.join(' – ')}</b></span><small>指板几何：${shapeHint}</small></div>
+      <div class="cof-ac-actions"><button type="button" data-action="arp">🎸 琶音试听</button><button type="button" data-action="pad">🎹 和弦试听 / 扫弦</button><button type="button" data-action="add">➕ 加入进行</button></div>`;
+    activeChordNode.querySelector('[data-action="arp"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'arpeggio') : auditionChordArpeggio(activeChord, false));
+    activeChordNode.querySelector('[data-action="pad"]').addEventListener('click', () => isGuitar() ? auditionChord(activeChord, 'strum') : playChordPad(activeChord, 1.4));
+    activeChordNode.querySelector('[data-action="add"]').addEventListener('click', () => appendChordToProgression(activeChord.degreeIndex));
   }
 
   function renderPresets() {
-    presetsNode.replaceChildren();
-    Object.values(PROG_PRESETS).forEach(preset => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cof-preset-btn';
+    presetsNode.replaceChildren(...Object.values(PROG_PRESETS).map(preset => {
+      const btn = Object.assign(document.createElement('button'), { type: 'button', className: 'cof-preset-btn', textContent: preset.label });
       btn.setAttribute('aria-pressed', String(state.progPreset === preset.id));
-      btn.textContent = preset.label;
       btn.addEventListener('click', () => loadPreset(preset.id));
-      presetsNode.append(btn);
-    });
+      return btn;
+    }));
   }
 
   function renderProgressionAndTab(ctx) {
@@ -1615,68 +1215,34 @@
     const bars = isGuitar() ? generateGuitarBars(ctx, state.progSpecs, state.guitarStyle, tuning) : generateBasslineBars(ctx, state.progSpecs, state.bassStyle, tuning);
     const tabbed = isGuitar() ? mapGuitarBarsToTab(bars, state.guitarStyle, tuning) : mapNotesToBassTab(bars, tuning);
     state.generatedBars = tabbed.bars;
-
     tabTitleNode.textContent = `实时${window.InstrumentProfile.shortLabel} TAB（${tuning.names.slice().reverse().join('')}）`;
     bpmBadge.textContent = `${currentBpm()} BPM`;
-
     progBarsNode.replaceChildren();
     if (!tabbed.bars.length) {
-      const empty = document.createElement('div');
-      empty.className = 'cof-prog-empty';
-      empty.textContent = '当前进行为空 — 点击上方套路预设或任意顺阶和弦卡片右上角「+」添加小节。';
-      progBarsNode.append(empty);
+      progBarsNode.append(Object.assign(document.createElement('div'), { className: 'cof-prog-empty', textContent: '当前进行为空 — 点击上方套路预设或任意顺阶和弦卡片右上角「+」添加小节。' }));
       tabPreNode.textContent = '（添加和弦小节后自动生成实时贝斯走线与 TAB）';
       return;
     }
-
     tabbed.bars.forEach((bar, barIdx) => {
       const card = document.createElement('div');
-      const isPlayingBar = state.playing && Math.floor(state.playStep / 4) === barIdx;
-      card.className = `cof-bar-card${isPlayingBar ? ' is-playing' : ''}`;
+      card.className = `cof-bar-card${state.playing && Math.floor(state.playStep / 4) === barIdx ? ' is-playing' : ''}`;
       card.dataset.func = bar.chord.func;
-
-      const head = document.createElement('div');
-      head.className = 'cof-bar-head';
-      head.innerHTML = `
-        <span class="cof-bar-num">#${barIdx + 1}</span>
-        <b class="cof-bar-chord">${bar.chord.symbol}</b>
-        <small class="cof-bar-roman">${bar.chord.roman}</small>
-      `;
-
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'cof-bar-del';
-      delBtn.textContent = '×';
-      delBtn.title = `删除第 ${barIdx + 1} 小节`;
-      delBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        stopProgression();
-        state.progPreset = '';
-        state.progSpecs.splice(barIdx, 1);
-        renderAll(false);
-      });
+      const head = Object.assign(document.createElement('div'), { className: 'cof-bar-head', innerHTML: `<span class="cof-bar-num">#${barIdx + 1}</span><b class="cof-bar-chord">${bar.chord.symbol}</b><small class="cof-bar-roman">${bar.chord.roman}</small>` });
+      const delBtn = Object.assign(document.createElement('button'), { type: 'button', className: 'cof-bar-del', textContent: '×', title: `删除第 ${barIdx + 1} 小节` });
+      delBtn.addEventListener('click', e => { e.stopPropagation(); stopProgression(); state.progPreset = ''; state.progSpecs.splice(barIdx, 1); renderAll(false); });
       head.append(delBtn);
-
-      const beatsRow = document.createElement('div');
-      beatsRow.className = 'cof-bar-beats';
+      const beatsRow = Object.assign(document.createElement('div'), { className: 'cof-bar-beats' });
       bar.beats.forEach((beat, beatIdx) => {
-        const isCurrentBeat = state.playing && state.playStep === barIdx * 4 + beatIdx;
-        const pill = document.createElement('span');
-        pill.className = `cof-beat-pill${(beat.isApproach || beat.upstroke) ? ' is-approach' : ''}${isCurrentBeat ? ' is-now' : ''}`;
-        pill.innerHTML = `<b>${beat.shortName || beat.label}</b><small>${beat.role}</small>`;
-        pill.title = `${beat.noteName || beat.label} · ${beat.stringIndex}弦${beat.fret}品（${beat.role}）`;
+        const pill = Object.assign(document.createElement('span'), {
+          className: `cof-beat-pill${(beat.isApproach || beat.upstroke) ? ' is-approach' : ''}${state.playing && state.playStep === barIdx * 4 + beatIdx ? ' is-now' : ''}`,
+          innerHTML: `<b>${beat.shortName || beat.label}</b><small>${beat.role}</small>`,
+          title: `${beat.noteName || beat.label} · ${beat.stringIndex}弦${beat.fret}品（${beat.role}）`
+        });
         beatsRow.append(pill);
       });
-
-      card.addEventListener('click', () => {
-        selectDiatonicChord(bar.chord.degreeIndex, { audition: false });
-        if (isGuitar()) auditionChord(bar.chord, state.guitarStyle); else auditionBar(bar);
-      });
-
-      card.append(head, beatsRow);
-      progBarsNode.append(card);
+      card.addEventListener('click', () => { selectDiatonicChord(bar.chord.degreeIndex, { audition: false }); if (isGuitar()) auditionChord(bar.chord, state.guitarStyle); else auditionBar(bar); });
+      card.append(head, beatsRow); progBarsNode.append(card);
     });
-
     tabPreNode.textContent = tabbed.text;
   }
 
@@ -1699,7 +1265,7 @@
     renderChords(ctx);
     renderPresets();
     renderProgressionAndTab(ctx);
-    if (isGuitar()) renderTrebleClefStaff(ctx); else renderBassClefStaff(ctx);
+    renderClefStaff(ctx, isGuitar());
     renderWheel(ctx);
 
     if (syncBoard) syncToFretboard(ctx);
@@ -1830,88 +1396,53 @@
   }
 
   function scheduleProgression() {
-    const engine = window.InstrumentSampleEngine;
-    const ctxAudio = engine?.context || (isGuitar() ? getAudioContext() : null);
-    const bars = state.generatedBars || [];
-    const totalSteps = bars.length * 4;
-    if (!ctxAudio || !totalSteps) {
-      stopProgression();
-      return;
-    }
-
+    const engine = window.InstrumentSampleEngine, ctxAudio = engine?.context || (isGuitar() ? getAudioContext() : null);
+    const bars = state.generatedBars || [], totalSteps = bars.length * 4;
+    if (!ctxAudio || !totalSteps) { stopProgression(); return; }
     const stepSec = 60 / currentBpm();
     while (state.playNextTime < ctxAudio.currentTime + 0.14) {
-      const step = state.playStep % totalSteps;
-      const barIdx = Math.floor(step / 4);
-      const beatIdx = step % 4;
-      const bar = bars[barIdx];
-      const beat = bar?.beats[beatIdx];
-
+      const step = state.playStep % totalSteps, bar = bars[Math.floor(step / 4)], beatIdx = step % 4, beat = bar?.beats[beatIdx];
       if (beat) {
         if (isGuitar()) {
-          playGuitarNotes(beat.notes, {
-            duration: stepSec * (state.guitarStyle === 'arpeggio' ? 1.15 : beat.muted ? 0.35 : 0.92),
-            when: state.playNextTime, strumGap: state.guitarStyle === 'arpeggio' ? 0 : 0.02,
-            upstroke: Boolean(beat.upstroke), gainScale: beat.muted ? 0.55 : 0.9
-          });
+          playGuitarNotes(beat.notes, { duration: stepSec * (state.guitarStyle === 'arpeggio' ? 1.15 : beat.muted ? 0.35 : 0.92), when: state.playNextTime, strumGap: state.guitarStyle === 'arpeggio' ? 0 : 0.02, upstroke: Boolean(beat.upstroke), gainScale: beat.muted ? 0.55 : 0.9 });
         } else {
           playBassMidi(beat.midi, stepSec * 0.9, state.playNextTime);
           if (beatIdx === 0 && state.padEnabled) playChordPad(bar.chord, stepSec * 3.85, state.playNextTime);
         }
-        const delayMs = Math.max(0, (state.playNextTime - ctxAudio.currentTime) * 1000);
-        const timerId = setTimeout(() => {
-          state.activeTimers.delete(timerId);
-          highlightPlaybackStep(step);
-        }, delayMs);
+        const timerId = setTimeout(() => { state.activeTimers.delete(timerId); highlightPlaybackStep(step); }, Math.max(0, (state.playNextTime - ctxAudio.currentTime) * 1000));
         state.activeTimers.add(timerId);
       }
-
-      state.playNextTime += stepSec;
-      state.playStep = (step + 1) % totalSteps;
+      state.playNextTime += stepSec; state.playStep = (step + 1) % totalSteps;
     }
   }
 
   async function startProgression() {
     if (state.playing) return;
-    const ctx = currentContext();
-    const bars = isGuitar() ? generateGuitarBars(ctx, state.progSpecs, state.guitarStyle, getTuning()) : generateBasslineBars(ctx, state.progSpecs, state.bassStyle, getTuning());
+    const ctx = currentContext(), bars = isGuitar() ? generateGuitarBars(ctx, state.progSpecs, state.guitarStyle, getTuning()) : generateBasslineBars(ctx, state.progSpecs, state.bassStyle, getTuning());
     if (!bars.length) return;
     state.generatedBars = isGuitar() ? mapGuitarBarsToTab(bars, state.guitarStyle, getTuning()).bars : mapNotesToBassTab(bars, getTuning()).bars;
     const engine = window.InstrumentSampleEngine;
-    state.playbackDegree = state.activeDegree;
-    state.playing = true;
+    state.playbackDegree = state.activeDegree; state.playing = true;
     const session = state.playSession = (state.playSession || 0) + 1;
-    progPlayBtn.setAttribute('aria-pressed', 'true');
-    progPlayBtn.textContent = '■ 停止走线';
+    progPlayBtn.setAttribute('aria-pressed', 'true'); progPlayBtn.textContent = '■ 停止走线';
     if (engine?.unlock) await engine.unlock().catch(() => {});
     if (!state.playing || state.playSession !== session) return;
     const audioCtx = engine?.context || (isGuitar() ? getAudioContext() : null);
     if (!audioCtx) { stopProgression(); return; }
-    state.playStep = 0;
-    state.playNextTime = audioCtx.currentTime + 0.05;
-    progPlayBtn.textContent = '■ 停止走线';
-    progPlayBtn.setAttribute('aria-pressed', 'true');
-    clearInterval(state.playTimer);
-    state.playTimer = setInterval(scheduleProgression, 25);
-    scheduleProgression();
+    state.playStep = 0; state.playNextTime = audioCtx.currentTime + 0.05;
+    progPlayBtn.textContent = '■ 停止走线'; progPlayBtn.setAttribute('aria-pressed', 'true');
+    clearInterval(state.playTimer); state.playTimer = setInterval(scheduleProgression, 25); scheduleProgression();
   }
 
   function stopProgression() {
     if (!state.playing && !state.playTimer) return;
-    clearInterval(state.playTimer);
-    state.playTimer = 0;
-    state.playing = false;
-    state.playStep = 0;
-    clearScheduledTimers();
-    progPlayBtn.textContent = '▶ 播放走线';
-    progPlayBtn.setAttribute('aria-pressed', 'false');
+    clearInterval(state.playTimer); state.playTimer = 0; state.playing = false; state.playStep = 0; clearScheduledTimers();
+    progPlayBtn.textContent = '▶ 播放走线'; progPlayBtn.setAttribute('aria-pressed', 'false');
     progBarsNode.querySelectorAll('.cof-bar-card').forEach(c => c.classList.remove('is-playing'));
     progBarsNode.querySelectorAll('.cof-beat-pill').forEach(p => p.classList.remove('is-now'));
     wedgeGroups.forEach(item => item.group.classList.remove('is-playing-chord'));
-    const degree = state.playbackDegree ?? -1;
-    state.playbackDegree = -1;
-    if (degree >= 0) selectDiatonicChord(degree, { audition: false });
-    else window.dispatchEvent(new CustomEvent('basslinechordclear'));
+    const degree = state.playbackDegree ?? -1; state.playbackDegree = -1;
+    if (degree >= 0) selectDiatonicChord(degree, { audition: false }); else window.dispatchEvent(new CustomEvent('basslinechordclear'));
   }
 
   // ==========================================
@@ -1919,158 +1450,66 @@
   // ==========================================
   buildStaticWheelSvg();
 
-  panel.querySelectorAll('[data-seventh]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      stopProgression();
-      state.seventh = btn.dataset.seventh === '1';
-      panel.querySelectorAll('[data-seventh]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      if (state.activeDegree >= 0) selectDiatonicChord(state.activeDegree, { audition: false });
-      else renderAll(false);
-    });
-  });
-
-  flat6Btn.addEventListener('click', () => {
-    state.flat6 = !state.flat6;
-    renderAll(false);
-  });
-
+  panel.querySelectorAll('[data-seventh]').forEach(btn => btn.addEventListener('click', () => {
+    stopProgression(); state.seventh = btn.dataset.seventh === '1';
+    panel.querySelectorAll('[data-seventh]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    if (state.activeDegree >= 0) selectDiatonicChord(state.activeDegree, { audition: false }); else renderAll(false);
+  }));
+  flat6Btn.addEventListener('click', () => { state.flat6 = !state.flat6; renderAll(false); });
   auditionBtn.addEventListener('click', () => {
     state.auditionOnClick = !state.auditionOnClick;
     auditionBtn.setAttribute('aria-pressed', String(state.auditionOnClick));
     auditionBtn.textContent = state.auditionOnClick ? '🔊 点击试听' : '🔇 静音浏览';
     saveState();
   });
-
   rotateModeBtn.addEventListener('click', () => {
     state.rotateToTop = !state.rotateToTop;
     rotateModeBtn.setAttribute('aria-pressed', String(state.rotateToTop));
     rotateModeBtn.textContent = state.rotateToTop ? '🎯 主调置顶' : '🧭 C 置顶';
-    renderWheel(currentContext());
-    saveState();
+    renderWheel(currentContext()); saveState();
   });
-
-  panel.querySelector('#cofStepCCW').addEventListener('click', () => {
-    setKeyAndMode((state.rootPc + 5) % 12, state.modeId, { audition: true });
-  });
-
-  panel.querySelector('#cofStepCW').addEventListener('click', () => {
-    setKeyAndMode((state.rootPc + 7) % 12, state.modeId, { audition: true });
-  });
-
+  panel.querySelector('#cofStepCCW').addEventListener('click', () => setKeyAndMode((state.rootPc + 5) % 12, state.modeId, { audition: true }));
+  panel.querySelector('#cofStepCW').addEventListener('click', () => setKeyAndMode((state.rootPc + 7) % 12, state.modeId, { audition: true }));
   coreNode.addEventListener('click', () => {
     const ctx = currentContext();
-    if (ctx.modeId === 'major') {
-      setKeyAndMode(ctx.relativeMinorSharp, 'minor', { audition: true });
-    } else {
-      setKeyAndMode(ctx.parentMajorSharp, 'major', { audition: true });
-    }
+    setKeyAndMode(ctx.modeId === 'major' ? ctx.relativeMinorSharp : ctx.parentMajorSharp, ctx.modeId === 'major' ? 'minor' : 'major', { audition: true });
   });
-
-  panel.querySelectorAll('.cof-func-pill').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.funcFilter = btn.dataset.func || 'ALL';
-      panel.querySelectorAll('.cof-func-pill').forEach(b => {
-        const active = b === btn;
-        b.classList.toggle('active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-      const ctx = currentContext();
-      renderChords(ctx);
-      renderWheel(ctx);
-    });
-  });
-
+  panel.querySelectorAll('.cof-func-pill').forEach(btn => btn.addEventListener('click', () => {
+    state.funcFilter = btn.dataset.func || 'ALL';
+    panel.querySelectorAll('.cof-func-pill').forEach(b => { const on = b === btn; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+    const ctx = currentContext(); renderChords(ctx); renderWheel(ctx);
+  }));
   clearChordBtn.addEventListener('click', clearSelectedChord);
-
-  function bindStyleButtons() { styleGroup.querySelectorAll('[data-style]').forEach(btn => btn.addEventListener('click', () => {
-    stopProgression();
-    state[isGuitar() ? 'guitarStyle' : 'bassStyle'] = btn.dataset.style;
-    renderAll(false);
-  })); }
-
-  padToggle.addEventListener('change', () => {
-    state.padEnabled = padToggle.checked;
-    saveState();
-  });
-
+  function bindStyleButtons() { styleGroup.querySelectorAll('[data-style]').forEach(btn => btn.addEventListener('click', () => { stopProgression(); state[isGuitar() ? 'guitarStyle' : 'bassStyle'] = btn.dataset.style; renderAll(false); })); }
+  padToggle.addEventListener('change', () => { state.padEnabled = padToggle.checked; saveState(); });
   bpmBadge.addEventListener('click', e => {
-    const cur = currentBpm();
-    const presets = [75, 90, 105, 120, 135];
-    const next = e.shiftKey
-      ? Math.max(40, cur - 5)
-      : (presets.find(v => v > cur) ?? presets[0]);
-    if (typeof window.setMetronomeBpm === 'function') {
-      window.setMetronomeBpm(next);
-    } else {
-      const input = document.querySelector('#metroBpm');
-      if (input) {
-        input.value = String(next);
-        input.dispatchEvent(new Event('change'));
-      }
-    }
+    const cur = currentBpm(), presets = [75, 90, 105, 120, 135], next = e.shiftKey ? Math.max(40, cur - 5) : (presets.find(v => v > cur) ?? presets[0]);
+    if (typeof window.setMetronomeBpm === 'function') window.setMetronomeBpm(next);
+    else { const i = document.querySelector('#metroBpm'); if (i) { i.value = String(next); i.dispatchEvent(new Event('change')); } }
     bpmBadge.textContent = `${currentBpm()} BPM`;
   });
+  progPlayBtn.addEventListener('click', () => (state.playing ? stopProgression() : startProgression()));
+  panel.querySelector('#cofProgReset').addEventListener('click', () => loadPreset(state.progPreset || 'pop'));
+  panel.querySelector('#cofProgClear').addEventListener('click', () => { stopProgression(); state.progPreset = ''; state.progSpecs = []; renderAll(false); });
 
-  progPlayBtn.addEventListener('click', () => {
-    if (state.playing) stopProgression();
-    else startProgression();
-  });
-
-  panel.querySelector('#cofProgReset').addEventListener('click', () => {
-    loadPreset(state.progPreset || 'pop');
-  });
-
-  panel.querySelector('#cofProgClear').addEventListener('click', () => {
-    stopProgression();
-    state.progPreset = '';
-    state.progSpecs = [];
-    renderAll(false);
-  });
-
-  // External Studio Listeners
-  const keySelect = document.querySelector('#key');
-  const modeSelect = document.querySelector('#mode');
+  const keySelect = document.querySelector('#key'), modeSelect = document.querySelector('#mode');
   const handleExternalKeyMode = () => {
     if (!keySelect) return;
-    const nextPc = pcIndex(keySelect.value);
-    const nextMode = normalizeModeId(modeSelect?.value || 'major');
-    if (nextPc !== state.rootPc || nextMode !== state.modeId) {
-      setKeyAndMode(nextPc, nextMode, { audition: false, syncBoard: false });
-    }
+    const nextPc = pcIndex(keySelect.value), nextMode = normalizeModeId(modeSelect?.value || 'major');
+    if (nextPc !== state.rootPc || nextMode !== state.modeId) setKeyAndMode(nextPc, nextMode, { audition: false, syncBoard: false });
   };
   keySelect?.addEventListener('change', handleExternalKeyMode);
   modeSelect?.addEventListener('change', handleExternalKeyMode);
-
-  window.addEventListener('basslinechordclear', () => {
-    if (state.activeDegree >= 0) {
-      state.activeDegree = -1;
-      renderAll(false);
-    }
-  });
-
+  window.addEventListener('basslinechordclear', () => { if (state.activeDegree >= 0) { state.activeDegree = -1; renderAll(false); } });
   window.addEventListener('basslinechordaudition', () => {
-    const ctx = currentContext();
-    const chord = state.activeDegree >= 0 ? ctx.chords[state.activeDegree] : null;
+    const chord = state.activeDegree >= 0 ? currentContext().chords[state.activeDegree] : null;
     if (chord) { if (isGuitar()) auditionChord(chord, 'strum'); else auditionChordArpeggio(chord, false); }
   });
-
   window.addEventListener('basslinetuningchange', () => renderAll(false));
-  window.addEventListener('basslinesettingschange', () => {
-    state.flat6 = window.basslineSettings?.accidental === 'flat';
-    renderAll(false);
-  });
-
-  const metroBpmInput = document.querySelector('#metroBpm');
-  metroBpmInput?.addEventListener('change', () => {
-    bpmBadge.textContent = `${currentBpm()} BPM`;
-  });
-  new MutationObserver(() => {
-    bpmBadge.textContent = `${currentBpm()} BPM`;
-  }).observe(document.querySelector('#metroPillText') || document.body, { childList: true, characterData: true, subtree: true });
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && state.playing) stopProgression();
-  });
+  window.addEventListener('basslinesettingschange', () => { state.flat6 = window.basslineSettings?.accidental === 'flat'; renderAll(false); });
+  document.querySelector('#metroBpm')?.addEventListener('change', () => { bpmBadge.textContent = `${currentBpm()} BPM`; });
+  new MutationObserver(() => { bpmBadge.textContent = `${currentBpm()} BPM`; }).observe(document.querySelector('#metroPillText') || document.body, { childList: true, characterData: true, subtree: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && state.playing) stopProgression(); });
 
 
   function updateProfileUI() {
